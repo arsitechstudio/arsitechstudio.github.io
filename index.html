@@ -296,8 +296,8 @@
   <header id="site-header" class="fixed top-0 inset-x-0 z-40 header-over-hero">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
       <div class="flex items-center justify-between h-16 md:h-20">
-        <!-- Architectural Monogram & Aligned Wordmark -->
-        <a href="#hero" class="flex items-center gap-3.5 group shrink-0" aria-label="ARSITECH STUDIO Beranda">
+        <!-- Architectural Monogram & Flush-Aligned Wordmark -->
+        <a href="#hero" class="flex items-center gap-3.5 group shrink-0" aria-label="Beranda Studio">
           <span class="w-9 h-9 flex items-center justify-center shrink-0 brand-ink">
             <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M4 15V4h11M33 4h11v11M44 33v11H33M15 44H4V33" stroke="currentColor" stroke-width="1.35" />
@@ -306,9 +306,9 @@
               <line x1="17.5" y1="30.2" x2="30.5" y2="30.2" class="brand-accent-stroke" stroke-width="1.7" />
             </svg>
           </span>
-          <div id="brand-lockup" class="leading-none flex flex-col justify-center">
-            <span id="brand-name-nav" class="block text-[13px] sm:text-[15px] font-medium tracking-[0.26em] uppercase whitespace-nowrap brand-ink">ARSITECH STUDIO</span>
-            <span id="brand-subtitle-nav" class="block text-[8px] sm:text-[8.5px] font-normal tracking-[0.14em] uppercase mt-1.5 whitespace-nowrap brand-sub">Architecture &bull; Interior &bull; Intelligent Build</span>
+          <div id="brand-lockup" class="leading-none inline-flex flex-col items-start justify-center">
+            <span id="brand-name-nav" class="inline-block text-[13px] sm:text-[15px] font-medium tracking-[0.26em] uppercase whitespace-nowrap brand-ink">ARSITECH STUDIO</span>
+            <span id="brand-subtitle-nav" class="inline-block text-[8px] sm:text-[8.5px] font-normal tracking-[0.14em] uppercase mt-1.5 whitespace-nowrap brand-sub">Architecture &bull; Interior &bull; Intelligent Build</span>
           </div>
         </a>
 
@@ -343,7 +343,7 @@
           <path d="M24 10.5L12.5 37.5h4.3l2.6-6.3h9.2l2.6 6.3h4.3L24 10.5zm-3.1 17.2L24 20.1l3.1 7.6h-6.2z" stroke="currentColor" stroke-width="1.35" />
           <line x1="17.5" y1="30.2" x2="30.5" y2="30.2" stroke="#C9AE8B" stroke-width="1.7" />
         </svg>
-        <span class="text-xs font-medium tracking-[0.26em] uppercase text-alabaster">ARSITECH STUDIO</span>
+        <span id="drawer-brand" class="text-xs font-medium tracking-[0.26em] uppercase text-alabaster">ARSITECH STUDIO</span>
       </a>
       <button id="mobile-drawer-close" type="button" aria-label="Tutup menu navigasi" class="w-10 h-10 border border-alabaster/20 hover:border-bronzeLight text-alabaster hover:text-bronzeLight flex items-center justify-center transition-colors">
         <i data-lucide="x" class="w-4 h-4"></i>
@@ -1017,37 +1017,44 @@
 
     // ==============================
     // PIXEL-EXACT BRAND LOCKUP ALIGNMENT
+    // Menyamakan panjang baris atas (#brand-name-nav) dengan baris bawah (#brand-subtitle-nav)
     // ==============================
     function alignBrandLockup() {
       const nameEl = document.getElementById('brand-name-nav');
       const subEl = document.getElementById('brand-subtitle-nav');
       if (!nameEl || !subEl) return;
 
+      const nameText = (nameEl.textContent || '').trim();
+      const subText = (subEl.textContent || '').trim();
+      if (nameText.length < 2 || !subText) return;
+
+      // Reset style inline sebelum mengukur
       nameEl.style.letterSpacing = '';
+      nameEl.style.marginRight = '0px';
       subEl.style.letterSpacing = '';
+      subEl.style.marginRight = '0px';
       subEl.style.fontSize = '';
 
-      const nameWidth = nameEl.getBoundingClientRect().width;
-      const subText = (subEl.textContent || '').trim();
-      if (!nameWidth || subText.length < 2) return;
+      const subRect = subEl.getBoundingClientRect();
+      if (subRect.width <= 0) return;
 
-      subEl.style.letterSpacing = '0px';
-      let baseSubWidth = subEl.getBoundingClientRect().width;
+      // Lebar visual asli baris bawah (dikurangi trailing letter-spacing huruf terakhir)
+      const subTracking = parseFloat(window.getComputedStyle(subEl).letterSpacing) || 0;
+      const targetWidth = subRect.width - subTracking;
 
-      if (baseSubWidth > nameWidth) {
-        const currentSize = parseFloat(window.getComputedStyle(subEl).fontSize) || 8.5;
-        const ratio = (nameWidth / baseSubWidth) * 0.985;
-        subEl.style.fontSize = `${Math.max(5.8, currentSize * ratio).toFixed(2)}px`;
-        baseSubWidth = subEl.getBoundingClientRect().width;
-      }
+      // Ukur lebar dasar baris atas tanpa letter-spacing
+      nameEl.style.letterSpacing = '0px';
+      const baseNameWidth = nameEl.getBoundingClientRect().width;
+      const gaps = nameText.length - 1;
 
-      const gap = nameWidth - baseSubWidth;
-      if (gap > 0) {
-        const spacing = gap / (subText.length - 1);
-        subEl.style.letterSpacing = `${spacing.toFixed(3)}px`;
-        subEl.style.marginRight = `-${spacing.toFixed(3)}px`;
+      if (targetWidth > baseNameWidth && gaps > 0) {
+        const spacing = (targetWidth - baseNameWidth) / gaps;
+        nameEl.style.letterSpacing = `${spacing.toFixed(3)}px`;
+        // Kompensasi trailing letter-spacing huruf terakhir agar ujung kanan rata persis
+        nameEl.style.marginRight = `-${spacing.toFixed(3)}px`;
       } else {
-        subEl.style.marginRight = '0px';
+        nameEl.style.letterSpacing = '';
+        nameEl.style.marginRight = '0px';
       }
     }
 
@@ -1161,6 +1168,8 @@
       if (siteData.pageTitle) document.title = siteData.pageTitle;
       document.getElementById('brand-name-nav').textContent = brandName;
       document.getElementById('brand-subtitle-nav').textContent = siteData.brandSubtitle || 'Architecture • Interior • Intelligent Build';
+      const drawerBrandEl = document.getElementById('drawer-brand');
+      if (drawerBrandEl) drawerBrandEl.textContent = brandName;
       document.getElementById('hero-eyebrow').textContent = siteData.heroEyebrow || 'Architecture • Interior • Intelligent Build';
       document.getElementById('hero-headline').innerHTML =
         `${escapeHtml(siteData.heroHeadlineLine1)}<br />` +
@@ -1702,6 +1711,7 @@
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(alignBrandLockup);
       }
+      window.addEventListener('load', alignBrandLockup);
       window.addEventListener('resize', alignBrandLockup);
 
       // Mobile drawer events
