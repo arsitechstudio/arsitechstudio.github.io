@@ -1,0 +1,19 @@
+{
+  "buildRatesPerSqm": {
+    "essential": 4500000,
+    "signature": 6800000,
+    "bespoke": 10800000
+  },
+  "designRatesPerSqm": {
+    "essential": 380000,
+    "signature": 580000,
+    "bespoke": 880000
+  },
+  "typeMultipliers": {
+    "residensial": 1.0,
+    "apartemen": 1.08,
+    "kantor": 0.96,
+    "komersial": 1.12
+  },
+  "disclaimer": "Mencakup sesi telaah awal referensi visual bersama arsitek. Nilai RAB final disusun rinci per item setelah survei pengukuran laser di lokasi."
+}

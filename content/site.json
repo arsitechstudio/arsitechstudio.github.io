@@ -1,0 +1,47 @@
+{
+  "brandName": "ARSA ATELIER",
+  "brandMonogram": "A",
+  "brandSubtitle": "Architecture & Interior Build",
+  "pageTitle": "ARSA ATELIER — Architecture, Interior & Design-Build",
+  "metaDescription": "Studio arsitektur, desain interior, dan konstruksi terintegrasi dari perencanaan hingga serah terima.",
+  "heroEyebrow": "Architecture • Interior • Precision Build",
+  "heroHeadlineLine1": "AI Menghasilkan Gambar.",
+  "heroHeadlineLine2Before": "Kami Mewujudkan ",
+  "heroHeadlineHighlight": "Ruang",
+  "heroHeadlineLine2After": " yang Abadi.",
+  "heroSummary": "Studio perencanaan hingga konstruksi interior satu pintu. Menerjemahkan visi arsitektural—termasuk referensi AI Anda—menjadi ruang nyata yang terukur secara struktur, iklim tropis, dan anggaran.",
+  "heroImage": "assets/images/hero-courtyard.jpg",
+  "manifestoTitle": "Keindahan Tanpa Rekayasa Hanyalah Ilusi Piksel.",
+  "manifestoParagraph1": "Ketika kecerdasan buatan mampu memproduksi puluhan visual interior dalam hitungan detik, wajar bila muncul pertanyaan mendasar: mengapa kehadiran arsitek dan tim build profesional tetap tak tergantikan?",
+  "manifestoParagraph2": "Karena arsitektur sejati hidup di dalam dimensi yang tidak terlihat pada layar. Ia ditentukan oleh arah jatuh cahaya matahari tropis, jalur gravitasi pipa air, ketenangan akustik ruang, keawetan sambungan kayu terhadap kelembapan, serta akuntabilitas hukum dan biaya di lapangan.",
+  "pillars": [
+    {
+      "roman": "I.",
+      "title": "Presisi Gambar Kerja",
+      "description": "Setiap konsep diterjemahkan menjadi dokumen DED & koordinasi MEP yang siap dieksekusi tanpa tebakan tukang."
+    },
+    {
+      "roman": "II.",
+      "title": "Kejujuran Material Tropis",
+      "description": "Kurasi kayu solid, batu alam, dan kaca arsitektural yang teruji menghadapi panas dan kelembapan Indonesia."
+    },
+    {
+      "roman": "III.",
+      "title": "Fabrikasi Workshop In-House",
+      "description": "Kontrol ketelitian joinery hingga toleransi milimeter untuk furnitur built-in dan panel dinding presisi."
+    },
+    {
+      "roman": "IV.",
+      "title": "Transparansi & Garansi",
+      "description": "RAB tertulis tanpa biaya tersembunyi, pelaporan berkala, dan jaminan retensi pemeliharaan resmi."
+    }
+  ],
+  "contact": {
+    "whatsappNumber": "6281200000000",
+    "email": "studio@arsaatelier.id",
+    "serviceArea": "Jabodetabek, Banten, Bandung, Bali, serta konsultasi desain jarak jauh di seluruh Indonesia.",
+    "initialSessionNote": "Konsultasi 45 menit mencakup bedah potensi ruang, audit kelayakan referensi visual, dan peta jalan anggaran.",
+    "footerTagline": "Arsitektur, desain interior, dan konstruksi terintegrasi. Menghadirkan ruang yang tenang, presisi, dan bertahan melampaui tren.",
+    "copyright": "© 2026 ARSA ATELIER. Architecture & Interior Design-Build."
+  }
+}

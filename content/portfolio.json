@@ -1,0 +1,84 @@
+{
+  "projects": [
+    {
+      "id": "villa-courtyard",
+      "title": "Villa Courtyard Tropis",
+      "category": "residensial",
+      "categoryLabel": "Residensial",
+      "location": "BSD / Serpong",
+      "area": "380 m²",
+      "duration": "9 Bulan",
+      "scope": "Architecture & Interior Build",
+      "image": "assets/images/hero-courtyard.jpg",
+      "subtitle": "Hunian dua lantai dengan ruang tamu double-height dan taman dalam berventilasi silang.",
+      "challenge": "Klien membawa referensi visual bergaya kaca penuh yang berisiko memicu panas berlebih (solar heat gain) di sisi barat serta gema suara pada plafon tinggi 6,2 meter.",
+      "solution": "Kami merancang overstek terukur, mengganti kaca biasa dengan laminated Low-E glass berbingkai baja tipis, serta mengintegrasikan plafon kisi kayu jati berpelapis peredam akustik tersembunyi.",
+      "materials": [
+        "Batu Travertine Honed",
+        "Kayu Jati Kiln-Dried",
+        "Baja Hitam Matte",
+        "Kaca Low-E Laminated"
+      ]
+    },
+    {
+      "id": "monolith-kitchen",
+      "title": "Monolith Travertine Kitchen",
+      "category": "dapur",
+      "categoryLabel": "Dapur & Dining",
+      "location": "Menteng, Jakarta",
+      "area": "64 m²",
+      "duration": "10 Minggu",
+      "scope": "Interior, MEP & Custom Joinery",
+      "image": "assets/images/portfolio-kitchen.jpg",
+      "subtitle": "Dapur bersih sekaligus ruang makan keluarga dengan pulau batu monolitik dan kabinet fluted oak.",
+      "challenge": "Penempatan sink pada island tengah lantai dua membutuhkan elevasi drainase baru tanpa merusak pelat beton eksisting dan tetap menyembunyikan saluran exhaust cooker hood.",
+      "solution": "Kami merekayasa jalur pipa bergradien presisi melalui coring terukur dengan waterproofing berlapis, sistem exhaust ducting tersembunyi di drop ceiling, serta sealer anti-noda khusus batu alam.",
+      "materials": [
+        "Travertine Vein-Cut",
+        "Fluted White Oak Veneer",
+        "Hidden Linear LED 3000K",
+        "Hardware Blum Soft-Close"
+      ]
+    },
+    {
+      "id": "executive-atelier",
+      "title": "Executive Atelier & Boardroom",
+      "category": "komersial",
+      "categoryLabel": "Komersial",
+      "location": "SCBD, Jakarta",
+      "area": "210 m²",
+      "duration": "14 Minggu",
+      "scope": "Workspace Design & Build",
+      "image": "assets/images/portfolio-office.jpg",
+      "subtitle": "Ruang kerja eksekutif dan ruang rapat strategis dengan privasi akustik kelas tinggi.",
+      "challenge": "Ruang eksisting gedung bertingkat memiliki kebocoran suara antar ruangan dan keterbatasan tinggi plafon akibat jalur sprinkler serta ducting AC sentral.",
+      "solution": "Kami menerapkan partisi kaca double-glazed akustik, dinding kisi walnut dengan insulasi rockwool, serta profil cove ceiling yang menyamarkan jalur MEP sambil menjaga kesan ruang tetap lega.",
+      "materials": [
+        "American Walnut Veneer",
+        "Partisi Kaca Akustik",
+        "Batu Travertine Sculptural",
+        "Karpet Wool Tenun"
+      ]
+    },
+    {
+      "id": "sanctuary-suite",
+      "title": "Sanctuary Master Suite",
+      "category": "suite",
+      "categoryLabel": "Master Suite",
+      "location": "Kemang, Jakarta",
+      "area": "58 m²",
+      "duration": "8 Minggu",
+      "scope": "Bespoke Interior Build",
+      "image": "assets/images/portfolio-suite.jpg",
+      "subtitle": "Kamar tidur utama bergaya tenang dengan pencahayaan sirkadian dan nakas batu monolitik.",
+      "challenge": "Klien menginginkan suasana hotel butik yang tenang tanpa silau lampu saat berbaring, dengan integrasi kontrol tirai otomatis dan penyimpanan tersembunyi.",
+      "solution": "Kami mengintegrasikan sistem pencahayaan tidak langsung (indirect cove) 2700K yang dapat diredupkan, panel headboard walnut presisi dengan sakelar hotel-grade, serta rel tirai bermotor tersembunyi di saku plafon.",
+      "materials": [
+        "Plaster Tekstur Limewash",
+        "Walnut Solid & Veneer",
+        "Travertine Plinth",
+        "Linen Organik Natural"
+      ]
+    }
+  ]
+}

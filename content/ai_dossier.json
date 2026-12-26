@@ -1,0 +1,51 @@
+{
+  "sectionTitle": "Melampaui Render AI: Lima Realitas yang Menentukan Keberhasilan Bangunan.",
+  "sectionSubtitle": "Kami menyambut inspirasi visual AI Anda sebagai titik awal percakapan. Namun, pilih lima lapisan teknis berikut untuk melihat perbedaan mendasar antara imaji digital dan rekayasa ruang yang layak huni.",
+  "chapters": [
+    {
+      "id": "struktur",
+      "roman": "I",
+      "title": "Struktur & Beban Bangunan",
+      "subtitle": "Kantilever, tangga melayang & dinding pemikul",
+      "aiView": "Render AI sering menampilkan tangga melayang tanpa penopang, bentang plafon lebar tanpa balok, atau pembongkaran dinding yang secara kasatmata tampak lapang namun mengabaikan distribusi beban.",
+      "proEngineering": "Arsitek dan insinyur struktur kami menghitung jalur beban (load path), merancang tulangan baja tersembunyi, serta memastikan setiap bukaan luas tetap memenuhi standar keamanan struktur.",
+      "studioNote": "Deliverable: Gambar Struktur Terhitung, Detail Sambungan Baja & Supervisi Sipil."
+    },
+    {
+      "id": "mep",
+      "roman": "II",
+      "title": "Mekanikal, Elektrikal & Plumbing",
+      "subtitle": "Drainase island, ducting AC & distribusi daya",
+      "aiView": "Visual AI dengan mudah menempatkan wastafel di tengah kitchen island atau lampu linear di plafon beton tanpa memperhitungkan kemiringan pipa pembuangan 2%, ruang trafo, maupun akses servis AC.",
+      "proEngineering": "Kami memetakan seluruh jalur air bersih, pembuangan, tata udara (HVAC), dan pembagian panel listrik sebelum pembongkaran dimulai—menghindari kebocoran maupun bongkar-pasang di kemudian hari.",
+      "studioNote": "Deliverable: Gambar Koordinasi MEP Terpadu & Peta Akses Pemeliharaan."
+    },
+    {
+      "id": "ergonomi",
+      "roman": "III",
+      "title": "Antropometri & Skala Nyata",
+      "subtitle": "Proporsi tubuh manusia & sirkulasi ruang asli",
+      "aiView": "AI kerap memanipulasi perspektif lensa sehingga ruang 3x3 meter terlihat jauh lebih luas, proporsi sofa tidak realistis, atau daun pintu lemari saling berbenturan saat dibuka.",
+      "proEngineering": "Survei lokasi menggunakan laser meter presisi menjadi dasar seluruh gambar. Kami menerapkan standar ergonomi gerak manusia—jalur sirkulasi minimal 90 cm, segitiga kerja dapur, dan proporsi furnitur akurat.",
+      "studioNote": "Deliverable: Gambar Ukur As-Built Presisi & Denah Ergonomi Skala 1:50."
+    },
+    {
+      "id": "iklim",
+      "roman": "IV",
+      "title": "Iklim Tropis & Fisika Material",
+      "subtitle": "Kelembapan, panas matahari, rayap & akustik",
+      "aiView": "AI memadukan kayu mentah di area lembap atau bukaan kaca penuh menghadap matahari barat tanpa pelindung—memicu pelengkungan material, silau, panas berlebih, dan gema suara.",
+      "proEngineering": "Kami memilih material berdasarkan perilaku fisiknya di iklim tropis Indonesia: kayu kiln-dried anti-rayap, kaca Low-E, sealer batu alam tahan noda, serta perlakuan akustik tersembunyi.",
+      "studioNote": "Deliverable: Material Board Fisik, Uji Pencahayaan & Panduan Perawatan."
+    },
+    {
+      "id": "akuntabilitas",
+      "roman": "V",
+      "title": "Kepastian Anggaran & Garansi",
+      "subtitle": "RAB terukur, pengawasan tukang & tanggung jawab",
+      "aiView": "Sebuah gambar AI tidak mengetahui fluktuasi harga material, tidak mampu mengawasi ketelitian tukang di lokasi, dan tidak dapat memberikan kontrak kerja maupun jaminan pemeliharaan.",
+      "proEngineering": "Studio kami mengikat setiap spesifikasi dalam RAB transparan (BOQ), jadwal kerja mingguan, fabrikasi workshop in-house, inspeksi mutu 120 titik, serta garansi retensi tertulis pasca serah terima.",
+      "studioNote": "Deliverable: Kontrak RAB Fixed-Scope, Laporan Berkala & Sertifikat Garansi."
+    }
+  ]
+}

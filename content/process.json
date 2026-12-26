@@ -1,0 +1,98 @@
+{
+  "phases": [
+    {
+      "num": "01",
+      "title": "Discovery Brief & Audit Referensi AI",
+      "duration": "Minggu 1",
+      "summary": "Memahami karakter hidup penghuni, kebutuhan fungsional, target investasi, serta membedah kelayakan teknis referensi visual atau gambar AI yang Anda bawa.",
+      "deliverables": [
+        "Dokumen Analisis Kebutuhan Ruang (Programming)",
+        "Kajian Kelayakan Referensi Visual / AI",
+        "Estimasi Awal Rentang Investasi & Jadwal Kerja"
+      ],
+      "gate": "Persetujuan ruang lingkup kerja & parameter anggaran awal."
+    },
+    {
+      "num": "02",
+      "title": "Survei Laser Presisi & Pemetaan MEP",
+      "duration": "Minggu 2",
+      "summary": "Pengukuran kondisi eksisting menggunakan laser meter, identifikasi kolom struktur, titik utilitas air dan listrik, serta analisis orientasi cahaya matahari.",
+      "deliverables": [
+        "Gambar Ukur Eksisting (As-Built Drawing)",
+        "Pemetaan Titik Struktur & Utilitas MEP",
+        "Analisis Pencahayaan & Ventilasi Alami"
+      ],
+      "gate": "Validasi dimensi lapangan akurat sebelum perancangan dimulai."
+    },
+    {
+      "num": "03",
+      "title": "Konsep Ruang, Visual 3D & Material Fisik",
+      "duration": "Minggu 3 – 5",
+      "summary": "Penyusunan denah ergonomi, visualisasi 3D yang setia pada skala asli ruangan, serta presentasi sampel material fisik asli di hadapan Anda.",
+      "deliverables": [
+        "Denah Tata Ruang & Sirkulasi Terukur",
+        "Visualisasi 3D Fotorealistis Setiap Sudut",
+        "Material Board Fisik (Kayu, Batu, Kain, Hardware)"
+      ],
+      "gate": "Persetujuan akhir desain 3D dan sampel material fisik."
+    },
+    {
+      "num": "04",
+      "title": "Gambar Kerja Teknis (DED) & RAB Final",
+      "duration": "Minggu 6 – 7",
+      "summary": "Penerjemahan desain menjadi instruksi konstruksi presisi lengkap dengan Rencana Anggaran Biaya (BOQ) transparan tanpa pos tersembunyi.",
+      "deliverables": [
+        "Buku Gambar Kerja DED (Arsitektur, Sipil, MEP, Furnitur)",
+        "RAB Rinci per Item Pekerjaan & Spesifikasi Merek",
+        "Kurva-S Jadwal Pelaksanaan Konstruksi"
+      ],
+      "gate": "Penandatanganan kontrak kerja & penguncian ruang lingkup biaya."
+    },
+    {
+      "num": "05",
+      "title": "Fabrikasi Workshop & Konstruksi Terawasi",
+      "duration": "Sesuai Skala",
+      "summary": "Pekerjaan sipil dan MEP di lokasi berjalan paralel dengan produksi furnitur built-in di workshop in-house di bawah pengawasan site manager.",
+      "deliverables": [
+        "Laporan Progres Foto & Video Mingguan",
+        "Supervisi Harian oleh Site Manager & Arsitek",
+        "Fabrikasi Joinery Presisi Toleransi ±1 mm"
+      ],
+      "gate": "Inspeksi tahap menengah (MEP rough-in & mock-up finishing)."
+    },
+    {
+      "num": "06",
+      "title": "Inspeksi Mutu, Serah Terima & Garansi",
+      "duration": "Minggu Akhir",
+      "summary": "Pembersihan menyeluruh, uji fungsi seluruh sistem kelistrikan, pemipaan, serta hardware, diikuti serah terima kunci dan aktivasi garansi retensi.",
+      "deliverables": [
+        "Checklist Quality Control 120 Titik Teknis",
+        "As-Built Drawing Akhir & Panduan Perawatan Material",
+        "Sertifikat Garansi Retensi Pemeliharaan Resmi"
+      ],
+      "gate": "Berita Acara Serah Terima (BAST) & layanan purna jual."
+    }
+  ],
+  "divisions": [
+    {
+      "code": "Divisi 01",
+      "title": "Principal Architecture",
+      "description": "Strategi tata ruang, proporsi, pencahayaan alami, dan respons arsitektur terhadap iklim tropis."
+    },
+    {
+      "code": "Divisi 02",
+      "title": "Interior & Materiality",
+      "description": "Kurasi tekstur kayu, batu alam, akustik, serta detail pencahayaan arsitektural yang nyaman jangka panjang."
+    },
+    {
+      "code": "Divisi 03",
+      "title": "Structural & MEP",
+      "description": "Perhitungan beban struktur, jalur pemipaan, tata udara (HVAC), serta skema kelistrikan berstandar keamanan."
+    },
+    {
+      "code": "Divisi 04",
+      "title": "Workshop & Site Build",
+      "description": "Fabrikasi furnitur built-in presisi, supervisi konstruksi harian, inspeksi mutu, hingga garansi retensi."
+    }
+  ]
+}
