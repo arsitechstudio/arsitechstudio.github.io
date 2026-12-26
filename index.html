@@ -497,4 +497,860 @@
   <footer class="bg-obsidian text-alabaster/70 border-t border-alabaster/10">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-alabaster/10">
-        <div class="flex items-
+        <div class="flex items-start gap-4">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 shrink-0 text-bronzeLight mt-0.5" aria-hidden="true">
+            <path d="M4 12V4H12M20 4H60V12M60 20V60H52M44 60H4V52M4 44V18" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M4 18L20 26M60 4L48 16M60 44L44 36M4 60L18 46M20 26V46M48 16V38" stroke="currentColor" stroke-width="1.15" opacity="0.45"/>
+            <path d="M16 48L29 14H35L48 48H41.5L38.2 39H25.8L22.5 48H16ZM27.6 34H36.4L32 21.5L27.6 34Z" stroke="#F6F4EF" stroke-width="1.75" stroke-linejoin="miter"/>
+            <path d="M21 39.5L42 33.5" stroke="#C9AE8B" stroke-width="2.2" stroke-linecap="square"/>
+          </svg>
+          <div>
+            <span id="footer-brand" class="block text-xs font-medium tracking-[0.28em] text-alabaster">ARSITECH STUDIO</span>
+            <p id="footer-tagline" class="text-xs text-alabaster/50 font-light mt-2 max-w-sm"></p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-6 text-[11px] tracking-[0.16em] uppercase">
+          <a href="#filosofi" class="hover:text-bronzeLight transition-colors">Filosofi</a>
+          <a href="#ai-reality" class="hover:text-bronzeLight transition-colors">Melampaui AI</a>
+          <a href="#portofolio" class="hover:text-bronzeLight transition-colors">Karya</a>
+          <a href="#proses" class="hover:text-bronzeLight transition-colors">Metodologi</a>
+          <a href="#estimator" class="hover:text-bronzeLight transition-colors">Simulasi</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-alabaster/40 font-light">
+        <span id="footer-copyright">&copy; 2026 ARSITECH STUDIO. Architecture, Interior &amp; Intelligent Build.</span>
+        <span>Presisi Rekayasa &bull; Kepekaan Ruang</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GALLERY CASE STUDY MODAL -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 bg-obsidian/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-alabaster border border-hairline max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl panel-reveal">
+      <div class="relative">
+        <img id="modal-image" src="" alt="" class="w-full h-64 sm:h-80 object-cover" />
+        <button id="close-modal-btn" type="button" aria-label="Tutup detail proyek" class="absolute top-5 right-5 w-10 h-10 bg-obsidian/75 hover:bg-obsidian text-alabaster flex items-center justify-center transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-7 sm:p-10 space-y-8">
+        <div>
+          <span id="modal-category" class="text-[10px] font-medium tracking-[0.24em] uppercase text-bronze"></span>
+          <h3 id="modal-title" class="font-editorial text-3xl sm:text-4xl font-normal text-obsidian mt-1.5"></h3>
+          <p id="modal-subtitle" class="text-sm text-muted font-light mt-2 leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-5 py-5 border-y border-hairline text-xs">
+          <div>
+            <span class="block text-muted text-[10px] uppercase tracking-[0.18em]">Luas Area</span>
+            <span id="modal-area" class="text-obsidian font-medium mt-1 block"></span>
+          </div>
+          <div>
+            <span class="block text-muted text-[10px] uppercase tracking-[0.18em]">Durasi</span>
+            <span id="modal-duration" class="text-obsidian font-medium mt-1 block"></span>
+          </div>
+          <div>
+            <span class="block text-muted text-[10px] uppercase tracking-[0.18em]">Lingkup</span>
+            <span id="modal-scope" class="text-obsidian font-medium mt-1 block"></span>
+          </div>
+          <div>
+            <span class="block text-muted text-[10px] uppercase tracking-[0.18em]">Lokasi</span>
+            <span id="modal-location" class="text-obsidian font-medium mt-1 block"></span>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-8">
+          <div>
+            <div class="text-[10px] font-medium uppercase tracking-[0.2em] text-muted mb-2">Tantangan Teknis</div>
+            <p id="modal-challenge" class="text-xs sm:text-sm text-muted font-light leading-relaxed"></p>
+          </div>
+          <div>
+            <div class="text-[10px] font-medium uppercase tracking-[0.2em] text-bronze mb-2">Resolusi Arsitektural</div>
+            <p id="modal-solution" class="text-xs sm:text-sm text-obsidian font-light leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[10px] font-medium uppercase tracking-[0.2em] text-muted mb-3">Kurasi Material</div>
+          <div id="modal-materials" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-4 pt-4 border-t border-hairline">
+          <button id="modal-close-secondary" type="button" class="px-4 py-2.5 text-[11px] font-medium tracking-[0.18em] uppercase text-muted hover:text-obsidian transition-colors">Tutup</button>
+          <button id="modal-inquire-btn" type="button" class="inline-flex items-center gap-2.5 bg-obsidian hover:bg-bronze text-alabaster text-[11px] font-medium tracking-[0.18em] uppercase px-6 py-3 transition-colors">
+            <span>Diskusikan Konsep Serupa</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRIEF CONFIRMATION MODAL -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-obsidian/85 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="bg-alabaster border border-hairline max-w-lg w-full p-7 sm:p-9 shadow-2xl panel-reveal">
+      <span class="text-[10px] font-medium tracking-[0.24em] uppercase text-bronze">Konfirmasi Brief</span>
+      <h3 id="confirm-title" class="font-editorial text-3xl font-normal text-obsidian mt-2">Ringkasan Diskusi Anda Siap.</h3>
+      <p class="text-xs sm:text-sm text-muted font-light mt-2 leading-relaxed">
+        Kirim langsung ringkasan ini ke WhatsApp studio kami atau salin untuk arsip korespondensi Anda.
+      </p>
+      <pre id="confirm-summary-box" class="mt-5 p-4 bg-white border border-hairline text-xs text-obsidian whitespace-pre-wrap font-mono max-h-52 overflow-y-auto"></pre>
+      <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
+        <button id="copy-brief-btn" type="button" class="inline-flex items-center gap-2 border border-obsidian text-obsidian hover:bg-obsidian hover:text-alabaster text-[11px] font-medium tracking-[0.16em] uppercase px-4 py-2.5 transition-colors">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span id="copy-brief-label">Salin</span>
+        </button>
+        <a id="wa-send-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-obsidian hover:bg-bronze text-alabaster text-[11px] font-medium tracking-[0.16em] uppercase px-5 py-2.5 transition-colors">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          <span>Kirim via WhatsApp</span>
+        </a>
+        <button id="close-confirm-btn" type="button" class="px-3 py-2.5 text-[11px] font-medium tracking-[0.16em] uppercase text-muted hover:text-obsidian transition-colors">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINIMAL TOAST -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-obsidian text-alabaster border border-bronze/50 px-5 py-3.5 shadow-2xl text-xs font-light tracking-wide max-w-sm">
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    // ==============================
+    // DEFAULT FALLBACK DATA (OVERWRITTEN LIVE BY content/*.json FROM PAGES CMS)
+    // ==============================
+    let siteData = {
+      brandName: 'ARSITECH STUDIO',
+      brandSubtitle: 'Architecture • Interior • Intelligent Build',
+      pageTitle: 'ARSITECH STUDIO — Architecture, Interior & Intelligent Build',
+      heroEyebrow: 'Architecture • Interior • Intelligent Build',
+      heroHeadlineLine1: 'AI Menghasilkan Gambar.',
+      heroHeadlineLine2Before: 'Kami Mewujudkan ',
+      heroHeadlineHighlight: 'Ruang',
+      heroHeadlineLine2After: ' yang Abadi.',
+      heroSummary: 'Studio perencanaan hingga konstruksi interior satu pintu. Menerjemahkan visi arsitektural—termasuk referensi AI Anda—menjadi ruang nyata yang terukur secara struktur, iklim tropis, dan anggaran.',
+      heroImage: 'assets/images/hero-courtyard.jpg',
+      manifestoTitle: 'Keindahan Tanpa Rekayasa Hanyalah Ilusi Piksel.',
+      manifestoParagraph1: 'Ketika kecerdasan buatan mampu memproduksi puluhan visual interior dalam hitungan detik, wajar bila muncul pertanyaan mendasar: mengapa kehadiran arsitek dan tim build profesional tetap tak tergantikan?',
+      manifestoParagraph2: 'Karena arsitektur sejati hidup di dalam dimensi yang tidak terlihat pada layar. Ia ditentukan oleh arah jatuh cahaya matahari tropis, jalur gravitasi pipa air, ketenangan akustik ruang, keawetan sambungan kayu terhadap kelembapan, serta akuntabilitas hukum dan biaya di lapangan.',
+      pillars: [
+        { roman: 'I.', title: 'Presisi Gambar Kerja', description: 'Setiap konsep diterjemahkan menjadi dokumen DED & koordinasi MEP yang siap dieksekusi tanpa tebakan tukang.' },
+        { roman: 'II.', title: 'Kejujuran Material Tropis', description: 'Kurasi kayu solid, batu alam, dan kaca arsitektural yang teruji menghadapi panas dan kelembapan Indonesia.' },
+        { roman: 'III.', title: 'Fabrikasi Workshop In-House', description: 'Kontrol ketelitian joinery hingga toleransi milimeter untuk furnitur built-in dan panel dinding presisi.' },
+        { roman: 'IV.', title: 'Transparansi & Garansi', description: 'RAB tertulis tanpa biaya tersembunyi, pelaporan berkala, dan jaminan retensi pemeliharaan resmi.' }
+      ],
+      contact: {
+        whatsappNumber: '6281200000000',
+        email: 'studio@arsitech.id',
+        serviceArea: 'Jabodetabek, Banten, Bandung, Bali, serta konsultasi desain jarak jauh di seluruh Indonesia.',
+        initialSessionNote: 'Konsultasi 45 menit mencakup bedah potensi ruang, audit kelayakan referensi visual, dan peta jalan anggaran.',
+        footerTagline: 'Arsitektur, desain interior, dan konstruksi terintegrasi. Menghadirkan ruang yang tenang, presisi, dan bertahan melampaui tren.',
+        copyright: '© 2026 ARSITECH STUDIO. Architecture, Interior & Intelligent Build.'
+      }
+    };
+
+    let aiDossierData = {
+      sectionTitle: 'Melampaui Render AI: Lima Realitas yang Menentukan Keberhasilan Bangunan.',
+      sectionSubtitle: 'Kami menyambut inspirasi visual AI Anda sebagai titik awal percakapan. Namun, pilih lima lapisan teknis berikut untuk melihat perbedaan mendasar antara imaji digital dan rekayasa ruang yang layak huni.',
+      chapters: [
+        { id: 'struktur', roman: 'I', title: 'Struktur & Beban Bangunan', subtitle: 'Kantilever, tangga melayang & dinding pemikul', aiView: 'Render AI sering menampilkan tangga melayang tanpa penopang, bentang plafon lebar tanpa balok, atau pembongkaran dinding yang secara kasatmata tampak lapang namun mengabaikan distribusi beban.', proEngineering: 'Arsitek dan insinyur struktur kami menghitung jalur beban (load path), merancang tulangan baja tersembunyi, serta memastikan setiap bukaan luas tetap memenuhi standar keamanan struktur.', studioNote: 'Deliverable: Gambar Struktur Terhitung, Detail Sambungan Baja & Supervisi Sipil.' }
+      ]
+    };
+
+    let portfolioData = {
+      projects: [
+        { id: 'villa-courtyard', title: 'Villa Courtyard Tropis', category: 'residensial', categoryLabel: 'Residensial', location: 'BSD / Serpong', area: '380 m²', duration: '9 Bulan', scope: 'Architecture & Interior Build', image: 'assets/images/hero-courtyard.jpg', subtitle: 'Hunian dua lantai dengan ruang tamu double-height dan taman dalam berventilasi silang.', challenge: 'Klien membawa referensi visual bergaya kaca penuh yang berisiko memicu panas berlebih (solar heat gain).', solution: 'Kami merancang overstek terukur, laminated Low-E glass, serta plafon kisi kayu jati berpelapis peredam akustik.', materials: ['Batu Travertine Honed', 'Kayu Jati Kiln-Dried', 'Baja Hitam Matte'] }
+      ]
+    };
+
+    let processData = {
+      phases: [
+        { num: '01', title: 'Discovery Brief & Audit Referensi AI', duration: 'Minggu 1', summary: 'Memahami karakter hidup penghuni, kebutuhan fungsional, target investasi, serta membedah kelayakan teknis referensi visual atau gambar AI yang Anda bawa.', deliverables: ['Dokumen Analisis Kebutuhan Ruang', 'Kajian Kelayakan Referensi Visual / AI'], gate: 'Persetujuan ruang lingkup kerja awal.' }
+      ],
+      divisions: [
+        { code: 'Divisi 01', title: 'Principal Architecture', description: 'Strategi tata ruang, proporsi, pencahayaan alami, dan respons arsitektur terhadap iklim tropis.' }
+      ]
+    };
+
+    let estimatorData = {
+      buildRatesPerSqm: { essential: 4500000, signature: 6800000, bespoke: 10800000 },
+      designRatesPerSqm: { essential: 380000, signature: 580000, bespoke: 880000 },
+      typeMultipliers: { residensial: 1.0, apartemen: 1.08, kantor: 0.96, komersial: 1.12 },
+      disclaimer: 'Mencakup sesi telaah awal referensi visual bersama arsitek. Nilai RAB final disusun rinci per item setelah survei pengukuran laser di lokasi.'
+    };
+
+    let activeAiId = 'struktur';
+    let activeFilter = 'all';
+    let activeProcessIdx = 0;
+    let currentModalProject = null;
+
+    const estState = {
+      type: 'residensial',
+      scope: 'build',
+      area: 120,
+      tier: 'signature'
+    };
+
+    function normalizeAssetPath(p) {
+      if (!p) return '';
+      if (p.startsWith('http://') || p.startsWith('https://') || p.startsWith('data:')) return p;
+      return p.replace(/^\/+/, '');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function loadCmsContent() {
+      const files = [
+        ['site', 'content/site.json'],
+        ['portfolio', 'content/portfolio.json'],
+        ['ai', 'content/ai_dossier.json'],
+        ['process', 'content/process.json'],
+        ['estimator', 'content/estimator.json']
+      ];
+      const results = await Promise.allSettled(
+        files.map(async ([key, url]) => {
+          const res = await fetch(url, { cache: 'no-cache' });
+          if (!res.ok) throw new Error(res.statusText);
+          return [key, await res.json()];
+        })
+      );
+      results.forEach(r => {
+        if (r.status !== 'fulfilled') return;
+        const [key, data] = r.value;
+        if (key === 'site' && data) siteData = { ...siteData, ...data };
+        if (key === 'portfolio' && data && Array.isArray(data.projects)) portfolioData = data;
+        if (key === 'ai' && data && Array.isArray(data.chapters)) aiDossierData = data;
+        if (key === 'process' && data && Array.isArray(data.phases)) processData = data;
+        if (key === 'estimator' && data && data.buildRatesPerSqm) estimatorData = { ...estimatorData, ...data };
+      });
+      if (aiDossierData.chapters && aiDossierData.chapters.length > 0) {
+        activeAiId = aiDossierData.chapters[0].id;
+      }
+    }
+
+    function alignBrandLockup() {
+      const titleEl = document.getElementById('brand-name-nav');
+      const subEl = document.getElementById('brand-subtitle-nav');
+      if (!titleEl || !subEl) return;
+
+      titleEl.style.letterSpacing = '0.24em';
+      titleEl.style.marginRight = '-0.24em';
+      subEl.style.letterSpacing = '0.04em';
+      subEl.style.marginRight = '-0.04em';
+      subEl.style.fontSize = '';
+
+      const tLen = titleEl.textContent.trim().length;
+      const sLen = subEl.textContent.trim().length;
+      const targetWidth = titleEl.getBoundingClientRect().width;
+      let subWidth = subEl.getBoundingClientRect().width;
+
+      if (subWidth > targetWidth) {
+        const currentFs = parseFloat(getComputedStyle(subEl).fontSize);
+        const scaledFs = Math.max(6.2, currentFs * (targetWidth / subWidth));
+        subEl.style.fontSize = `${scaledFs.toFixed(2)}px`;
+        subWidth = subEl.getBoundingClientRect().width;
+      }
+
+      if (targetWidth > subWidth && sLen > 1) {
+        const extra = (targetWidth - subWidth) / (sLen - 1);
+        subEl.style.letterSpacing = `calc(0.04em + ${extra.toFixed(2)}px)`;
+        subEl.style.marginRight = `calc(-0.04em - ${extra.toFixed(2)}px)`;
+      } else if (subWidth > targetWidth && tLen > 1) {
+        const extra = (subWidth - targetWidth) / (tLen - 1);
+        titleEl.style.letterSpacing = `calc(0.24em + ${extra.toFixed(2)}px)`;
+        titleEl.style.marginRight = `calc(-0.24em - ${extra.toFixed(2)}px)`;
+      }
+    }
+
+    function renderSiteChrome() {
+      if (siteData.pageTitle) document.title = siteData.pageTitle;
+      document.getElementById('brand-name-nav').textContent = siteData.brandName || 'ARSITECH STUDIO';
+      document.getElementById('brand-subtitle-nav').textContent = siteData.brandSubtitle || '';
+      document.getElementById('hero-eyebrow').textContent = siteData.heroEyebrow || '';
+      document.getElementById('hero-headline').innerHTML =
+        `${escapeHtml(siteData.heroHeadlineLine1)}<br />` +
+        `${escapeHtml(siteData.heroHeadlineLine2Before)}<span class="italic text-bronzeLight">${escapeHtml(siteData.heroHeadlineHighlight)}</span>${escapeHtml(siteData.heroHeadlineLine2After)}`;
+      document.getElementById('hero-summary').textContent = siteData.heroSummary || '';
+      if (siteData.heroImage) {
+        document.getElementById('hero-image').src = normalizeAssetPath(siteData.heroImage);
+      }
+
+      document.getElementById('manifesto-title').textContent = siteData.manifestoTitle || '';
+      document.getElementById('manifesto-p1').textContent = siteData.manifestoParagraph1 || '';
+      document.getElementById('manifesto-p2').textContent = siteData.manifestoParagraph2 || '';
+
+      document.getElementById('pillars-grid').innerHTML = (siteData.pillars || []).map(p => `
+        <div>
+          <span class="font-editorial text-2xl italic text-bronze">${escapeHtml(p.roman)}</span>
+          <h3 class="text-xs font-medium tracking-[0.18em] uppercase text-obsidian mt-3">${escapeHtml(p.title)}</h3>
+          <p class="text-xs text-muted leading-relaxed mt-2.5 font-light">${escapeHtml(p.description)}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('ai-section-title').textContent = aiDossierData.sectionTitle || '';
+      document.getElementById('ai-section-subtitle').textContent = aiDossierData.sectionSubtitle || '';
+
+      const contact = siteData.contact || {};
+      document.getElementById('contact-service-area').textContent = contact.serviceArea || '';
+      document.getElementById('contact-session-note').textContent = contact.initialSessionNote || '';
+      document.getElementById('footer-brand').textContent = siteData.brandName || 'ARSITECH STUDIO';
+      document.getElementById('footer-tagline').textContent = contact.footerTagline || '';
+      document.getElementById('footer-copyright').textContent = contact.copyright || '';
+      document.getElementById('est-disclaimer').textContent = estimatorData.disclaimer || '';
+
+      alignBrandLockup();
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(alignBrandLockup);
+    }
+    window.addEventListener('resize', alignBrandLockup);
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3400);
+    }
+
+    function renderAiComparison() {
+      const tabsEl = document.getElementById('ai-tabs');
+      const detailEl = document.getElementById('ai-detail-panel');
+      const chapters = aiDossierData.chapters || [];
+      if (!chapters.length) return;
+
+      tabsEl.innerHTML = chapters.map(item => {
+        const isActive = item.id === activeAiId;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            data-ai-id="${escapeHtml(item.id)}"
+            class="ai-tab-btn w-full text-left py-5 transition-all flex items-baseline gap-4 ${
+              isActive ? 'text-alabaster border-l-2 border-bronzeLight pl-4 pr-2' : 'text-alabaster/45 hover:text-alabaster/80 px-2'
+            }"
+          >
+            <span class="font-editorial italic text-lg w-6 shrink-0 ${isActive ? 'text-bronzeLight' : 'text-alabaster/30'}">${escapeHtml(item.roman)}.</span>
+            <div class="flex-1">
+              <div class="text-sm font-medium tracking-wide">${escapeHtml(item.title)}</div>
+              <div class="text-xs font-light mt-0.5 ${isActive ? 'text-alabaster/65' : 'text-alabaster/35'}">${escapeHtml(item.subtitle)}</div>
+            </div>
+            ${isActive ? '<span class="w-1.5 h-1.5 rounded-full bg-bronzeLight self-center shrink-0"></span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      const active = chapters.find(x => x.id === activeAiId) || chapters[0];
+      detailEl.innerHTML = `
+        <div class="panel-reveal bg-charcoal border border-alabaster/12 p-7 sm:p-10 space-y-8">
+          <div class="pb-6 border-b border-alabaster/10">
+            <span class="text-[10px] font-medium tracking-[0.24em] uppercase text-bronzeLight">Kajian ${escapeHtml(active.roman)} &mdash; Realitas Lapangan</span>
+            <h3 class="font-editorial text-3xl sm:text-4xl font-normal text-alabaster mt-2">${escapeHtml(active.title)}</h3>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="space-y-3">
+              <div class="text-[10px] font-medium tracking-[0.22em] uppercase text-alabaster/50">Batas Visual AI</div>
+              <p class="text-sm text-alabaster/70 font-light leading-[1.8]">${escapeHtml(active.aiView)}</p>
+            </div>
+            <div class="space-y-3 md:border-l md:border-alabaster/10 md:pl-8">
+              <div class="text-[10px] font-medium tracking-[0.22em] uppercase text-bronzeLight">Rekayasa ${escapeHtml(siteData.brandName)}</div>
+              <p class="text-sm text-alabaster/95 font-light leading-[1.8]">${escapeHtml(active.proEngineering)}</p>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-alabaster/10 flex items-center gap-3 text-xs text-bronzeLight font-light">
+            <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+            <span>${escapeHtml(active.studioNote)}</span>
+          </div>
+        </div>
+      `;
+
+      tabsEl.querySelectorAll('.ai-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeAiId = btn.dataset.aiId;
+          renderAiComparison();
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolio-grid');
+      const allProjects = portfolioData.projects || [];
+      const items = activeFilter === 'all'
+        ? allProjects
+        : allProjects.filter(p => p.category === activeFilter);
+
+      const isSingle = items.length === 1;
+      grid.innerHTML = items.map(p => {
+        const imgSrc = normalizeAssetPath(p.image);
+        return isSingle ? `
+          <article class="group md:col-span-2 grid md:grid-cols-12 gap-8 lg:gap-12 items-center panel-reveal">
+            <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn md:col-span-7 block text-left overflow-hidden aspect-[4/3] bg-limestone cursor-pointer focus:outline-none">
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out" />
+            </button>
+            <div class="md:col-span-5 space-y-4">
+              <div class="text-[11px] tracking-[0.18em] uppercase text-bronze">${escapeHtml(p.categoryLabel)} &bull; ${escapeHtml(p.location)} &bull; ${escapeHtml(p.area)}</div>
+              <h3 class="font-editorial text-3xl sm:text-4xl font-normal text-obsidian group-hover:text-bronze transition-colors">
+                <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn text-left">${escapeHtml(p.title)}</button>
+              </h3>
+              <p class="text-sm text-muted font-light leading-relaxed">${escapeHtml(p.subtitle)}</p>
+              <p class="text-xs text-obsidian/80 font-light leading-relaxed pt-2 border-t border-hairline">${escapeHtml(p.solution)}</p>
+              <div class="pt-2">
+                <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.18em] uppercase text-obsidian hover:text-bronze border-b border-obsidian/30 hover:border-bronze pb-0.5 transition-colors">
+                  <span>Lihat Studi Kasus Lengkap</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        ` : `
+          <article class="group flex flex-col panel-reveal">
+            <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn block text-left overflow-hidden aspect-[4/3] bg-limestone mb-5 cursor-pointer focus:outline-none">
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out" />
+            </button>
+            <div class="flex items-baseline justify-between gap-4 text-[11px] tracking-[0.16em] uppercase text-muted">
+              <span>${escapeHtml(p.categoryLabel)} &bull; ${escapeHtml(p.location)}</span>
+              <span>${escapeHtml(p.area)}</span>
+            </div>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-normal text-obsidian mt-2 group-hover:text-bronze transition-colors">
+              <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn text-left">${escapeHtml(p.title)}</button>
+            </h3>
+            <p class="text-xs sm:text-sm text-muted font-light mt-2 leading-relaxed">${escapeHtml(p.subtitle)}</p>
+            <div class="mt-4">
+              <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.18em] uppercase text-obsidian hover:text-bronze border-b border-obsidian/30 hover:border-bronze pb-0.5 transition-colors">
+                <span>Lihat Studi Kasus</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.open-project-btn').forEach(btn => {
+        btn.addEventListener('click', () => openProjectModal(btn.dataset.projectId));
+      });
+
+      lucide.createIcons();
+    }
+
+    function openProjectModal(projectId) {
+      const project = (portfolioData.projects || []).find(p => p.id === projectId);
+      if (!project) return;
+      currentModalProject = project;
+
+      document.getElementById('modal-image').src = normalizeAssetPath(project.image);
+      document.getElementById('modal-image').alt = project.title;
+      document.getElementById('modal-category').textContent = `${project.categoryLabel} — ${project.location}`;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-subtitle').textContent = project.subtitle;
+      document.getElementById('modal-area').textContent = project.area;
+      document.getElementById('modal-duration').textContent = project.duration;
+      document.getElementById('modal-scope').textContent = project.scope;
+      document.getElementById('modal-location').textContent = project.location;
+      document.getElementById('modal-challenge').textContent = project.challenge;
+      document.getElementById('modal-solution').textContent = project.solution;
+
+      document.getElementById('modal-materials').innerHTML = (project.materials || []).map(m =>
+        `<span class="px-3 py-1.5 text-xs font-light border border-hairline bg-white text-obsidian">${escapeHtml(m)}</span>`
+      ).join('');
+
+      document.getElementById('project-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function renderProcess() {
+      const stepsEl = document.getElementById('process-steps');
+      const detailEl = document.getElementById('process-detail');
+      const phases = processData.phases || [];
+      if (!phases.length) return;
+      if (activeProcessIdx >= phases.length) activeProcessIdx = 0;
+
+      stepsEl.innerHTML = phases.map((phase, idx) => {
+        const isActive = idx === activeProcessIdx;
+        return `
+          <button
+            type="button"
+            data-phase-idx="${idx}"
+            class="process-step-btn w-full text-left py-4 px-2 transition-colors flex items-baseline justify-between gap-4 ${
+              isActive ? 'text-obsidian' : 'text-muted hover:text-obsidian'
+            }"
+          >
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-[11px] ${isActive ? 'text-bronze font-medium' : 'text-muted/60'}">${escapeHtml(phase.num)}</span>
+              <div>
+                <div class="text-sm ${isActive ? 'font-medium' : 'font-normal'}">${escapeHtml(phase.title)}</div>
+                <div class="text-[11px] text-muted font-light mt-0.5">${escapeHtml(phase.duration)}</div>
+              </div>
+            </div>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0 self-center transition-opacity ${isActive ? 'opacity-100 text-bronze' : 'opacity-0'}"></i>
+          </button>
+        `;
+      }).join('');
+
+      const active = phases[activeProcessIdx];
+      detailEl.innerHTML = `
+        <div class="panel-reveal space-y-7">
+          <div class="pb-5 border-b border-hairline">
+            <span class="text-[10px] font-mono tracking-[0.22em] uppercase text-bronze">Tahap ${escapeHtml(active.num)} &bull; ${escapeHtml(active.duration)}</span>
+            <h3 class="font-editorial text-3xl font-normal text-obsidian mt-2">${escapeHtml(active.title)}</h3>
+          </div>
+
+          <p class="text-sm text-muted font-light leading-[1.8]">${escapeHtml(active.summary)}</p>
+
+          <div>
+            <div class="text-[10px] font-medium tracking-[0.22em] uppercase text-obsidian mb-3.5">Dokumen &amp; Output</div>
+            <ul class="space-y-2.5">
+              ${(active.deliverables || []).map(d => `
+                <li class="flex items-start gap-3 text-sm text-obsidian font-light">
+                  <span class="w-1.5 h-1.5 rounded-full bg-bronze mt-2 shrink-0"></span>
+                  <span>${escapeHtml(d)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-hairline text-xs text-muted font-light">
+            <span class="uppercase tracking-[0.18em] text-[10px] text-bronze font-medium block mb-1">Titik Persetujuan Klien</span>
+            <span class="text-obsidian">${escapeHtml(active.gate)}</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('divisions-grid').innerHTML = (processData.divisions || []).map(div => `
+        <div class="border-t border-obsidian/25 pt-5">
+          <span class="text-[10px] font-mono tracking-[0.2em] uppercase text-bronze">${escapeHtml(div.code)}</span>
+          <h4 class="font-editorial text-2xl text-obsidian mt-2">${escapeHtml(div.title)}</h4>
+          <p class="text-xs text-muted leading-relaxed mt-3 font-light">${escapeHtml(div.description)}</p>
+        </div>
+      `).join('');
+
+      stepsEl.querySelectorAll('.process-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeProcessIdx = Number(btn.dataset.phaseIdx);
+          renderProcess();
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function formatRupiahShort(amount) {
+      if (amount >= 1000000000) {
+        return `Rp ${(amount / 1000000000).toFixed(2).replace('.', ',')} M`;
+      }
+      return `Rp ${Math.round(amount / 1000000)} Jt`;
+    }
+
+    function calculateEstimate() {
+      const buildRates = estimatorData.buildRatesPerSqm || { essential: 4500000, signature: 6800000, bespoke: 10800000 };
+      const designRates = estimatorData.designRatesPerSqm || { essential: 380000, signature: 580000, bespoke: 880000 };
+      const typeMultipliers = estimatorData.typeMultipliers || { residensial: 1.0, apartemen: 1.08, kantor: 0.96, komersial: 1.12 };
+
+      const baseRate = estState.scope === 'build' ? buildRates[estState.tier] : designRates[estState.tier];
+      const total = baseRate * estState.area * (typeMultipliers[estState.type] || 1.0);
+
+      const minTotal = Math.round(total * 0.92);
+      const maxTotal = Math.round(total * 1.12);
+
+      let minWeeks, maxWeeks;
+      if (estState.scope === 'design') {
+        minWeeks = Math.max(3, Math.round(estState.area / 45) + 2);
+        maxWeeks = minWeeks + 2;
+      } else {
+        minWeeks = Math.max(8, Math.round(estState.area / 14) + 5);
+        maxWeeks = minWeeks + 4;
+      }
+
+      document.getElementById('est-area-value').textContent = estState.area;
+      document.getElementById('est-area-summary').textContent = `${estState.area} m²`;
+      document.getElementById('est-scope-badge').textContent = estState.scope === 'build' ? 'Design & Build' : 'Konsultasi & DED';
+      document.getElementById('est-price-range').textContent = `${formatRupiahShort(minTotal)} – ${formatRupiahShort(maxTotal)}`;
+      document.getElementById('est-duration').textContent = `${minWeeks} – ${maxWeeks} Minggu`;
+
+      const breakdown = estState.scope === 'build'
+        ? [
+            { label: 'Desain, DED & Supervisi', pct: 12 },
+            { label: 'Pekerjaan Sipil, Plafon & MEP', pct: 33 },
+            { label: 'Custom Furniture & Joinery', pct: 38 },
+            { label: 'Finishing, Batu Alam & Lighting', pct: 17 }
+          ]
+        : [
+            { label: 'Survei Laser & Konsep Ruang', pct: 25 },
+            { label: 'Visualisasi 3D & Material Board', pct: 35 },
+            { label: 'Gambar Kerja Teknis (DED & MEP)', pct: 30 },
+            { label: 'Penyusunan RAB / BOQ Final', pct: 10 }
+          ];
+
+      document.getElementById('est-breakdown-list').innerHTML = breakdown.map(b => `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-alabaster/80">
+            <span>${b.label}</span>
+            <span class="font-mono text-bronzeLight">${b.pct}%</span>
+          </div>
+          <div class="w-full h-[2px] bg-alabaster/10 overflow-hidden">
+            <div class="h-full bg-bronzeLight/80" style="width: ${b.pct}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      return { minTotal, maxTotal, minWeeks, maxWeeks };
+    }
+
+    function setFormMode(mode) {
+      const tabProyek = document.getElementById('tab-brief-proyek');
+      const tabAi = document.getElementById('tab-audit-ai');
+      const aiField = document.getElementById('ai-audit-field');
+      const modeInput = document.getElementById('form-mode-input');
+      const submitLabel = document.getElementById('submit-btn-label');
+      const serviceSelect = document.getElementById('client-service');
+
+      if (mode === 'ai') {
+        tabAi.className = 'pb-3 text-[11px] font-medium tracking-[0.18em] uppercase text-obsidian border-b-2 border-obsidian transition-colors';
+        tabProyek.className = 'pb-3 text-[11px] font-medium tracking-[0.18em] uppercase text-muted hover:text-obsidian border-b-2 border-transparent transition-colors';
+        aiField.classList.remove('hidden');
+        modeInput.value = 'Audit Referensi AI';
+        submitLabel.textContent = 'Ajukan Audit Referensi AI';
+        serviceSelect.value = 'Audit Kelayakan Referensi AI';
+      } else {
+        tabProyek.className = 'pb-3 text-[11px] font-medium tracking-[0.18em] uppercase text-obsidian border-b-2 border-obsidian transition-colors';
+        tabAi.className = 'pb-3 text-[11px] font-medium tracking-[0.18em] uppercase text-muted hover:text-obsidian border-b-2 border-transparent transition-colors';
+        aiField.classList.add('hidden');
+        modeInput.value = 'Brief Proyek Baru';
+        submitLabel.textContent = 'Susun Ringkasan Brief';
+        if (serviceSelect.value === 'Audit Kelayakan Referensi AI') {
+          serviceSelect.value = 'Design & Build (Turnkey)';
+        }
+      }
+    }
+
+    function scrollToConsultation(mode, prefillText) {
+      setFormMode(mode);
+      if (prefillText) {
+        document.getElementById('client-notes').value = prefillText;
+      }
+      document.getElementById('konsultasi').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadCmsContent();
+      renderSiteChrome();
+      renderAiComparison();
+      renderPortfolio();
+      renderProcess();
+      calculateEstimate();
+      lucide.createIcons();
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      document.getElementById('nav-audit-btn').addEventListener('click', () => scrollToConsultation('proyek', ''));
+      document.getElementById('mobile-audit-btn').addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        scrollToConsultation('proyek', '');
+      });
+      document.getElementById('synergy-audit-btn').addEventListener('click', () => {
+        scrollToConsultation('ai', 'Saya memiliki referensi gambar desain AI dan ingin mengevaluasi kelayakan struktur, MEP, serta kisaran investasinya bersama arsitek.');
+      });
+
+      document.querySelectorAll('.portfolio-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          document.querySelectorAll('.portfolio-filter-btn').forEach(b => {
+            const sel = b.dataset.filter === activeFilter;
+            b.className = sel
+              ? 'portfolio-filter-btn text-obsidian border-b border-obsidian pb-1 transition-colors'
+              : 'portfolio-filter-btn text-muted hover:text-obsidian pb-1 transition-colors';
+          });
+          renderPortfolio();
+        });
+      });
+
+      document.getElementById('close-modal-btn').addEventListener('click', closeProjectModal);
+      document.getElementById('modal-close-secondary').addEventListener('click', closeProjectModal);
+      document.getElementById('project-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'project-modal') closeProjectModal();
+      });
+      document.getElementById('modal-inquire-btn').addEventListener('click', () => {
+        if (currentModalProject) {
+          const proj = currentModalProject;
+          closeProjectModal();
+          scrollToConsultation('proyek', `Saya tertarik dengan studi kasus "${proj.title}" (${proj.categoryLabel}, ${proj.scope}). Mohon jadwalkan sesi konsultasi awal.`);
+        }
+      });
+
+      document.querySelectorAll('.est-type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          estState.type = btn.dataset.type;
+          document.querySelectorAll('.est-type-btn').forEach(b => {
+            const sel = b.dataset.type === estState.type;
+            b.className = sel
+              ? 'est-type-btn py-3 px-3 text-xs tracking-wider uppercase border border-obsidian bg-obsidian text-alabaster transition-colors'
+              : 'est-type-btn py-3 px-3 text-xs tracking-wider uppercase border border-hairline text-muted hover:border-obsidian hover:text-obsidian transition-colors';
+          });
+          calculateEstimate();
+        });
+      });
+
+      document.querySelectorAll('.est-scope-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          estState.scope = btn.dataset.scope;
+          document.querySelectorAll('.est-scope-btn').forEach(b => {
+            const sel = b.dataset.scope === estState.scope;
+            b.className = sel
+              ? 'est-scope-btn text-left p-5 border border-obsidian bg-limestone/60 transition-colors'
+              : 'est-scope-btn text-left p-5 border border-hairline bg-transparent hover:border-obsidian transition-colors';
+          });
+          calculateEstimate();
+        });
+      });
+
+      document.getElementById('est-area-slider').addEventListener('input', (e) => {
+        estState.area = Number(e.target.value);
+        calculateEstimate();
+      });
+
+      document.querySelectorAll('.est-tier-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          estState.tier = btn.dataset.tier;
+          document.querySelectorAll('.est-tier-btn').forEach(b => {
+            const sel = b.dataset.tier === estState.tier;
+            b.className = sel
+              ? 'est-tier-btn text-left p-4 border border-obsidian bg-limestone/60 transition-colors'
+              : 'est-tier-btn text-left p-4 border border-hairline hover:border-obsidian transition-colors';
+          });
+          calculateEstimate();
+        });
+      });
+
+      document.getElementById('send-estimate-btn').addEventListener('click', () => {
+        const res = calculateEstimate();
+        const scopeLabel = estState.scope === 'build' ? 'Design & Build (Turnkey)' : 'Konsultasi & Desain DED';
+        const summary = [
+          `[SIMULASI INVESTASI ${siteData.brandName}]`,
+          `Tipologi : ${estState.type.toUpperCase()}`,
+          `Lingkup  : ${scopeLabel}`,
+          `Luas     : ${estState.area} m²`,
+          `Material : ${estState.tier.toUpperCase()}`,
+          `Estimasi : ${formatRupiahShort(res.minTotal)} – ${formatRupiahShort(res.maxTotal)}`,
+          `Durasi   : ${res.minWeeks} – ${res.maxWeeks} Minggu`
+        ].join('\n');
+        scrollToConsultation('proyek', summary);
+        showToast('Simulasi investasi telah disisipkan ke formulir korespondensi.');
+      });
+
+      document.getElementById('tab-brief-proyek').addEventListener('click', () => setFormMode('proyek'));
+      document.getElementById('tab-audit-ai').addEventListener('click', () => setFormMode('ai'));
+
+      document.getElementById('consultation-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const mode = document.getElementById('form-mode-input').value;
+        const name = document.getElementById('client-name').value.trim();
+        const contact = document.getElementById('client-contact').value.trim();
+        const loc = document.getElementById('client-location').value.trim();
+        const service = document.getElementById('client-service').value;
+        const aiDetail = document.getElementById('ai-tool-source').value.trim();
+        const notes = document.getElementById('client-notes').value.trim();
+
+        const lines = [
+          `BRIEF KONSULTASI — ${siteData.brandName}`,
+          `Kategori  : ${mode}`,
+          `Nama      : ${name}`,
+          `Kontak    : ${contact}`,
+          `Lokasi    : ${loc}`,
+          `Layanan   : ${service}`
+        ];
+        if (aiDetail) lines.push(`Ref. AI   : ${aiDetail}`);
+        if (notes) lines.push(`\nCatatan:\n${notes}`);
+
+        const textSummary = lines.join('\n');
+        document.getElementById('confirm-summary-box').textContent = textSummary;
+
+        const waNum = ((siteData.contact && siteData.contact.whatsappNumber) || '').replace(/\D/g, '');
+        const waBtn = document.getElementById('wa-send-btn');
+        if (waNum) {
+          waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(textSummary)}`;
+          waBtn.classList.remove('hidden');
+        } else {
+          waBtn.classList.add('hidden');
+        }
+
+        document.getElementById('confirm-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        lucide.createIcons();
+      });
+
+      document.getElementById('close-confirm-btn').addEventListener('click', () => {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        document.body.style.overflow = '';
+      });
+      document.getElementById('confirm-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'confirm-modal') {
+          document.getElementById('confirm-modal').classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeProjectModal();
+          document.getElementById('confirm-modal').classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+      });
+
+      document.getElementById('copy-brief-btn').addEventListener('click', () => {
+        const text = document.getElementById('confirm-summary-box').textContent;
+        const onCopied = () => {
+          document.getElementById('copy-brief-label').textContent = 'Tersalin';
+          showToast('Ringkasan brief berhasil disalin.');
+          setTimeout(() => {
+            document.getElementById('copy-brief-label').textContent = 'Salin';
+          }, 2200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onCopied).catch(() => fallbackCopy(text, onCopied));
+        } else {
+          fallbackCopy(text, onCopied);
+        }
+      });
+
+      function fallbackCopy(str, cb) {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          cb();
+        } catch (err) {
+          showToast('Silakan salin teks secara manual.');
+        }
+        document.body.removeChild(ta);
+      }
+    });
+  </script>
+</body>
+</html>
