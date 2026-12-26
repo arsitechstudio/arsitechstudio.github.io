@@ -753,7 +753,7 @@
               </div>
 
               <div class="pt-2">
-                <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-obsidian hover:bg-bronze text-alabaster text-[11px] font-medium tracking-[0.2em] uppercase px-8 py-4 transition-colors duration-300">
+                <button id="submit-brief-btn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-obsidian hover:bg-bronze disabled:opacity-60 disabled:cursor-wait text-alabaster text-[11px] font-medium tracking-[0.2em] uppercase px-8 py-4 transition-colors duration-300">
                   <span id="submit-btn-label">Susun Ringkasan Brief</span>
                   <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                 </button>
@@ -883,7 +883,7 @@
     <div class="bg-alabaster border border-hairline max-w-lg w-full p-7 sm:p-9 shadow-2xl panel-reveal">
       <span class="text-[10px] font-medium tracking-[0.24em] uppercase text-bronze">Konfirmasi Brief</span>
       <h3 id="confirm-title" class="font-editorial text-3xl font-normal text-obsidian mt-2">Ringkasan Diskusi Anda Siap.</h3>
-      <p class="text-xs sm:text-sm text-muted font-light mt-2 leading-relaxed">
+      <p id="confirm-desc" class="text-xs sm:text-sm text-muted font-light mt-2 leading-relaxed">
         Kirim langsung ringkasan ini ke WhatsApp studio kami atau salin untuk arsip korespondensi Anda.
       </p>
       <pre id="confirm-summary-box" class="mt-5 p-4 bg-white border border-hairline text-xs text-obsidian whitespace-pre-wrap font-mono max-h-52 overflow-y-auto"></pre>
@@ -894,7 +894,7 @@
         </button>
         <a id="wa-send-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-obsidian hover:bg-bronze text-alabaster text-[11px] font-medium tracking-[0.16em] uppercase px-5 py-2.5 transition-colors">
           <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-          <span>Kirim via WhatsApp</span>
+          <span>Lanjutkan via WhatsApp</span>
         </a>
         <button id="close-confirm-btn" type="button" class="px-3 py-2.5 text-[11px] font-medium tracking-[0.16em] uppercase text-muted hover:text-obsidian transition-colors">Tutup</button>
       </div>
@@ -907,6 +907,11 @@
   </div>
 
   <script>
+    // ==============================
+    // GOOGLE APPS SCRIPT WEBHOOK URL (GOOGLE SHEETS + NOTIFIKASI GMAIL)
+    // ==============================
+    const LEAD_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzW0T_RQxt5UfCg-Jdd-SOgfdjs4kbskqOvRYR8sxzSRjmYJpTxyDlRApJy5LFTsxwY/exec';
+
     // ==============================
     // DEFAULT FALLBACK DATA (OVERWRITTEN LIVE BY content/*.json FROM PAGES CMS)
     // ==============================
@@ -1017,7 +1022,6 @@
 
     // ==============================
     // PIXEL-EXACT BRAND LOCKUP ALIGNMENT
-    // Menyamakan panjang baris atas (#brand-name-nav) dengan baris bawah (#brand-subtitle-nav)
     // ==============================
     function alignBrandLockup() {
       const nameEl = document.getElementById('brand-name-nav');
@@ -1028,7 +1032,6 @@
       const subText = (subEl.textContent || '').trim();
       if (nameText.length < 2 || !subText) return;
 
-      // Reset style inline sebelum mengukur
       nameEl.style.letterSpacing = '';
       nameEl.style.marginRight = '0px';
       subEl.style.letterSpacing = '';
@@ -1038,11 +1041,9 @@
       const subRect = subEl.getBoundingClientRect();
       if (subRect.width <= 0) return;
 
-      // Lebar visual asli baris bawah (dikurangi trailing letter-spacing huruf terakhir)
       const subTracking = parseFloat(window.getComputedStyle(subEl).letterSpacing) || 0;
       const targetWidth = subRect.width - subTracking;
 
-      // Ukur lebar dasar baris atas tanpa letter-spacing
       nameEl.style.letterSpacing = '0px';
       const baseNameWidth = nameEl.getBoundingClientRect().width;
       const gaps = nameText.length - 1;
@@ -1050,7 +1051,6 @@
       if (targetWidth > baseNameWidth && gaps > 0) {
         const spacing = (targetWidth - baseNameWidth) / gaps;
         nameEl.style.letterSpacing = `${spacing.toFixed(3)}px`;
-        // Kompensasi trailing letter-spacing huruf terakhir agar ujung kanan rata persis
         nameEl.style.marginRight = `-${spacing.toFixed(3)}px`;
       } else {
         nameEl.style.letterSpacing = '';
@@ -1265,7 +1265,7 @@
       document.getElementById('toast-message').textContent = msg;
       toast.classList.remove('hidden');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3400);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3800);
     }
 
     // ==============================
@@ -1817,9 +1817,13 @@
       document.getElementById('tab-brief-proyek').addEventListener('click', () => setFormMode('proyek'));
       document.getElementById('tab-audit-ai').addEventListener('click', () => setFormMode('ai'));
 
-      // Form submission + WhatsApp deep link
-      document.getElementById('consultation-form').addEventListener('submit', (e) => {
+      // Form submission: Silent Capture to Google Sheets + Gmail, then Confirmation Modal + WhatsApp Option
+      document.getElementById('consultation-form').addEventListener('submit', async (e) => {
         e.preventDefault();
+        const submitBtn = document.getElementById('submit-brief-btn');
+        const submitLabel = document.getElementById('submit-btn-label');
+        const prevLabel = submitLabel.textContent;
+
         const mode = document.getElementById('form-mode-input').value;
         const name = document.getElementById('client-name').value.trim();
         const contact = document.getElementById('client-contact').value.trim();
@@ -1840,6 +1844,57 @@
         if (notes) lines.push(`\nCatatan:\n${notes}`);
 
         const textSummary = lines.join('\n');
+        const webhookUrl = ((siteData.contact && siteData.contact.leadWebhookUrl) || LEAD_WEBHOOK_URL || '').trim();
+        const isWebhookReady = webhookUrl.startsWith('https://script.google.com/');
+
+        let savedToStudio = false;
+
+        if (isWebhookReady) {
+          submitBtn.disabled = true;
+          submitLabel.textContent = 'Mengirim Brief...';
+
+          try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 12000);
+            const res = await fetch(webhookUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                brand: siteData.brandName,
+                kategori: mode,
+                nama: name,
+                kontak: contact,
+                lokasi: loc,
+                layanan: service,
+                refAi: aiDetail,
+                catatan: notes
+              }),
+              signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (res.ok) {
+              savedToStudio = true;
+            }
+          } catch (err) {
+            savedToStudio = false;
+          } finally {
+            submitBtn.disabled = false;
+            submitLabel.textContent = prevLabel;
+          }
+        }
+
+        const confirmTitle = document.getElementById('confirm-title');
+        const confirmDesc = document.getElementById('confirm-desc');
+        if (savedToStudio) {
+          confirmTitle.textContent = 'Brief Anda Telah Kami Terima.';
+          confirmDesc.textContent = 'Ringkasan proyek Anda sudah tercatat di sistem studio kami dan tim arsitek akan merespons dalam 1×24 jam. Untuk respons lebih cepat, lanjutkan langsung via WhatsApp.';
+          e.target.reset();
+          setFormMode('proyek');
+        } else {
+          confirmTitle.textContent = 'Ringkasan Diskusi Anda Siap.';
+          confirmDesc.textContent = 'Kirim langsung ringkasan ini ke WhatsApp studio kami atau salin untuk arsip korespondensi Anda.';
+        }
+
         document.getElementById('confirm-summary-box').textContent = textSummary;
 
         const waNum = ((siteData.contact && siteData.contact.whatsappNumber) || '').replace(/\D/g, '');
