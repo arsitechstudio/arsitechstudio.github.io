@@ -94,9 +94,9 @@
             <path d="M16 48L29 14H35L48 48H41.5L38.2 39H25.8L22.5 48H16ZM27.6 34H36.4L32 21.5L27.6 34Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="miter"/>
             <path d="M21 39.5L42 33.5" stroke="#967751" stroke-width="2.2" stroke-linecap="square"/>
           </svg>
-          <div class="leading-none">
-            <span id="brand-name-nav" class="block text-xs sm:text-[13px] font-medium tracking-[0.28em] text-obsidian">ARSITECH STUDIO</span>
-            <span id="brand-subtitle-nav" class="block text-[9px] tracking-[0.2em] text-muted uppercase mt-1.5">Architecture &bull; Interior &bull; Intelligent Build</span>
+          <div id="brand-lockup" class="inline-flex flex-col leading-none">
+            <span id="brand-name-nav" class="block text-[14px] sm:text-[16px] font-medium tracking-[0.24em] text-obsidian whitespace-nowrap">ARSITECH STUDIO</span>
+            <span id="brand-subtitle-nav" class="block text-[7px] sm:text-[7.5px] tracking-[0.04em] text-muted uppercase mt-1.5 whitespace-nowrap">Architecture &bull; Interior &bull; Intelligent Build</span>
           </div>
         </a>
 
@@ -469,4 +469,32 @@
                 </div>
               </div>
 
-              <div id="ai-audit-field" class="hidden p-5 bg-limestone/50 border-l-2 border-bronze
+              <div id="ai-audit-field" class="hidden p-5 bg-limestone/50 border-l-2 border-bronze space-y-2 panel-reveal">
+                <label for="ai-tool-source" class="block text-[10px] font-medium tracking-[0.2em] uppercase text-bronze">Deskripsi Referensi Visual AI</label>
+                <p class="text-xs text-muted font-light">Jelaskan elemen kunci dari gambar AI Anda (mis. tangga kantilever, dapur island batu alam, bukaan kaca penuh) untuk kami evaluasi kelayakan struktur dan biayanya.</p>
+                <input id="ai-tool-source" type="text" placeholder="Contoh: Ruang tamu double-height dengan dinding batu alam dan bukaan taman" class="w-full py-2 bg-transparent border-b border-hairline focus:border-obsidian text-sm text-obsidian focus:outline-none" />
+              </div>
+
+              <div>
+                <label for="client-notes" class="block text-[10px] font-medium tracking-[0.2em] uppercase text-muted mb-2">Catatan Ruang &amp; Target Waktu</label>
+                <textarea id="client-notes" rows="4" placeholder="Ceritakan gambaran proyek, luas area, atau preferensi suasana ruang Anda..." class="w-full py-2.5 bg-transparent border-b border-hairline focus:border-obsidian text-sm text-obsidian focus:outline-none transition-colors resize-none"></textarea>
+              </div>
+
+              <div class="pt-2">
+                <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-obsidian hover:bg-bronze text-alabaster text-[11px] font-medium tracking-[0.2em] uppercase px-8 py-4 transition-colors">
+                  <span id="submit-btn-label">Susun Ringkasan Brief</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- UNDERSTATED FOOTER WITH DARK EDITION MONOGRAM -->
+  <footer class="bg-obsidian text-alabaster/70 border-t border-alabaster/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-alabaster/10">
+        <div class="flex items-
