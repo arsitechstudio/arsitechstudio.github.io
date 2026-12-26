@@ -1,0 +1,289 @@
+# Konfigurasi Pages CMS untuk Web Profile Arsitektur & Interior Design-Build
+# Dokumentasi: https://pagescms.org/docs/configuration/
+
+media:
+  input: assets/images
+  output: assets/images
+
+content:
+  - name: site
+    label: Identitas & Beranda
+    type: file
+    path: content/site.json
+    fields:
+      - name: brandName
+        label: Nama Studio / Brand
+        type: string
+        required: true
+      - name: brandMonogram
+        label: Huruf Monogram Logo (1 Huruf)
+        type: string
+        required: true
+      - name: brandSubtitle
+        label: Subjudul Brand di Header
+        type: string
+      - name: pageTitle
+        label: Judul Tab Browser (SEO Title)
+        type: string
+      - name: metaDescription
+        label: Deskripsi SEO Meta
+        type: text
+      - name: heroEyebrow
+        label: Teks Kecil di Atas Headline Hero
+        type: string
+      - name: heroHeadlineLine1
+        label: Headline Hero Baris 1
+        type: string
+      - name: heroHeadlineLine2Before
+        label: Headline Hero Baris 2 (Sebelum Kata Sorotan)
+        type: string
+      - name: heroHeadlineHighlight
+        label: Kata Sorotan Miring (Italic) di Hero
+        type: string
+      - name: heroHeadlineLine2After
+        label: Headline Hero Baris 2 (Sesudah Kata Sorotan)
+        type: string
+      - name: heroSummary
+        label: Deskripsi Singkat Hero
+        type: text
+      - name: heroImage
+        label: Foto Utama Hero
+        type: image
+      - name: manifestoTitle
+        label: Judul Bagian Filosofi / Manifesto
+        type: string
+      - name: manifestoParagraph1
+        label: Paragraf Manifesto 1
+        type: text
+      - name: manifestoParagraph2
+        label: Paragraf Manifesto 2
+        type: text
+      - name: pillars
+        label: Empat Pilar Nilai Studio
+        type: object
+        list: true
+        fields:
+          - name: roman
+            label: Angka Romawi
+            type: string
+          - name: title
+            label: Judul Pilar
+            type: string
+          - name: description
+            label: Penjelasan Singkat
+            type: text
+      - name: contact
+        label: Kontak & Footer
+        type: object
+        fields:
+          - name: whatsappNumber
+            label: Nomor WhatsApp (Format 628xxx tanpa + atau spasi)
+            type: string
+          - name: email
+            label: Email Studio
+            type: string
+          - name: serviceArea
+            label: Wilayah Layanan
+            type: text
+          - name: initialSessionNote
+            label: Keterangan Sesi Konsultasi Awal
+            type: text
+          - name: footerTagline
+            label: Deskripsi Singkat di Footer
+            type: text
+          - name: copyright
+            label: Teks Hak Cipta
+            type: string
+
+  - name: portfolio
+    label: Portofolio Karya
+    type: file
+    path: content/portfolio.json
+    fields:
+      - name: projects
+        label: Daftar Proyek Portofolio
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID Unik Proyek (huruf kecil, tanpa spasi)
+            type: string
+            required: true
+          - name: title
+            label: Nama Proyek
+            type: string
+            required: true
+          - name: category
+            label: Kategori Filter
+            type: select
+            options:
+              values:
+                - { value: residensial, label: Residensial }
+                - { value: dapur, label: Dapur & Dining }
+                - { value: komersial, label: Komersial }
+                - { value: suite, label: Master Suite }
+          - name: categoryLabel
+            label: Label Kategori Tampilan
+            type: string
+          - name: location
+            label: Lokasi Proyek
+            type: string
+          - name: area
+            label: Luas Area (mis. 380 m²)
+            type: string
+          - name: duration
+            label: Durasi Pengerjaan
+            type: string
+          - name: scope
+            label: Lingkup Layanan
+            type: string
+          - name: image
+            label: Foto Proyek
+            type: image
+            required: true
+          - name: subtitle
+            label: Ringkasan Proyek
+            type: text
+          - name: challenge
+            label: Tantangan Teknis Lapangan
+            type: text
+          - name: solution
+            label: Resolusi Arsitektural Studio
+            type: text
+          - name: materials
+            label: Kurasi Material Terpakai
+            type: string
+            list: true
+
+  - name: ai_dossier
+    label: Kajian Melampaui AI
+    type: file
+    path: content/ai_dossier.json
+    fields:
+      - name: sectionTitle
+        label: Judul Bagian Kajian AI
+        type: string
+      - name: sectionSubtitle
+        label: Pengantar Bagian Kajian AI
+        type: text
+      - name: chapters
+        label: Daftar Kajian Teknis (AI vs Profesional)
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID Bab
+            type: string
+          - name: roman
+            label: Angka Romawi
+            type: string
+          - name: title
+            label: Judul Aspek Teknis
+            type: string
+          - name: subtitle
+            label: Subjudul Singkat
+            type: string
+          - name: aiView
+            label: Batas Visual AI
+            type: text
+          - name: proEngineering
+            label: Rekayasa Profesional Studio
+            type: text
+          - name: studioNote
+            label: Catatan Deliverable Teknis
+            type: string
+
+  - name: process
+    label: Metodologi & Divisi Ahli
+    type: file
+    path: content/process.json
+    fields:
+      - name: phases
+        label: Tahapan Design & Build
+        type: object
+        list: true
+        fields:
+          - name: num
+            label: Nomor Tahap (01 - 06)
+            type: string
+          - name: title
+            label: Judul Tahap
+            type: string
+          - name: duration
+            label: Estimasi Waktu
+            type: string
+          - name: summary
+            label: Deskripsi Tahap
+            type: text
+          - name: deliverables
+            label: Daftar Dokumen & Output
+            type: string
+            list: true
+          - name: gate
+            label: Titik Persetujuan Klien
+            type: string
+      - name: divisions
+        label: Empat Divisi Spesialis
+        type: object
+        list: true
+        fields:
+          - name: code
+            label: Kode Divisi
+            type: string
+          - name: title
+            label: Nama Divisi
+            type: string
+          - name: description
+            label: Peran & Fokus Divisi
+            type: text
+
+  - name: estimator
+    label: Tarif Simulasi RAB
+    type: file
+    path: content/estimator.json
+    fields:
+      - name: buildRatesPerSqm
+        label: Tarif Design & Build per m² (Rupiah)
+        type: object
+        fields:
+          - name: essential
+            label: Kelas Essential (Rp/m²)
+            type: number
+          - name: signature
+            label: Kelas Signature (Rp/m²)
+            type: number
+          - name: bespoke
+            label: Kelas Bespoke (Rp/m²)
+            type: number
+      - name: designRatesPerSqm
+        label: Tarif Konsultasi & Desain DED per m² (Rupiah)
+        type: object
+        fields:
+          - name: essential
+            label: Kelas Essential (Rp/m²)
+            type: number
+          - name: signature
+            label: Kelas Signature (Rp/m²)
+            type: number
+          - name: bespoke
+            label: Kelas Bespoke (Rp/m²)
+            type: number
+      - name: typeMultipliers
+        label: Faktor Pengali Tipologi Ruang
+        type: object
+        fields:
+          - name: residensial
+            label: Hunian / Rumah Tinggal
+            type: number
+          - name: apartemen
+            label: Apartemen
+            type: number
+          - name: kantor
+            label: Kantor / Studio
+            type: number
+          - name: komersial
+            label: Hospitality / Kafe / Retail
+            type: number
+      - name: disclaimer
+        label: Catatan Kaki Simulasi
+        type: text
