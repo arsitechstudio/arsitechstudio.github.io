@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARSITECH STUDIO — Architecture, Interior &amp; Intelligent Build</title>
+  <title>ARS-ITECH STUDIO — Architecture, Interior &amp; Intelligent Build</title>
   <meta name="description" content="Studio perencanaan hingga konstruksi interior satu pintu. Menerjemahkan visi arsitektural—termasuk referensi AI Anda—menjadi ruang nyata yang terukur secara struktur, iklim tropis, dan anggaran." />
   <meta name="theme-color" content="#121210" />
-  <link rel="canonical" href="https://ashrafproject.github.io/arsitek-web/" />
+  <link rel="canonical" href="https://arsitechstudio.github.io/" />
 
   <!-- Open Graph / WhatsApp / Social Link Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="id_ID" />
-  <meta property="og:site_name" content="ARSITECH STUDIO" />
-  <meta property="og:url" content="https://ashrafproject.github.io/arsitek-web/" />
-  <meta property="og:title" content="ARSITECH STUDIO — Architecture, Interior &amp; Intelligent Build" />
+  <meta property="og:site_name" content="ARS-ITECH STUDIO" />
+  <meta property="og:url" content="https://arsitechstudio.github.io/" />
+  <meta property="og:title" content="ARS-ITECH STUDIO — Architecture, Interior &amp; Intelligent Build" />
   <meta property="og:description" content="Studio perencanaan hingga konstruksi interior satu pintu. Menerjemahkan visi arsitektural—termasuk referensi AI Anda—menjadi ruang nyata yang terukur secara struktur, iklim tropis, dan anggaran." />
-  <meta property="og:image" content="https://ashrafproject.github.io/arsitek-web/assets/images/hero-courtyard.jpg" />
+  <meta property="og:image" content="https://arsitechstudio.github.io/assets/images/hero-courtyard.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="ARSITECH STUDIO — Arsitektur Modern Tropis &amp; Interior Design-Build" />
+  <meta property="og:image:alt" content="ARS-ITECH STUDIO — Arsitektur Modern Tropis &amp; Interior Design-Build" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ARSITECH STUDIO — Architecture, Interior &amp; Intelligent Build" />
+  <meta name="twitter:title" content="ARS-ITECH STUDIO — Architecture, Interior &amp; Intelligent Build" />
   <meta name="twitter:description" content="Studio perencanaan hingga konstruksi interior satu pintu. Mengubah inspirasi visual dan referensi AI menjadi bangunan nyata yang presisi." />
-  <meta name="twitter:image" content="https://ashrafproject.github.io/arsitek-web/assets/images/hero-courtyard.jpg" />
+  <meta name="twitter:image" content="https://arsitechstudio.github.io/assets/images/hero-courtyard.jpg" />
 
   <!-- Architectural Monogram SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121210'/%3E%3Cpath d='M10 22V10h12M42 10h12v12M54 42v12H42M22 54H10V42' fill='none' stroke='%23F6F4EF' stroke-width='2.2'/%3E%3Cpath d='M32 16L18 48h5.5l3-7.5h11l3 7.5H46L32 16zm-3.2 19.5L32 27.2l3.2 8.3h-6.4z' fill='%23F6F4EF'/%3E%3Cline x1='24' y1='38' x2='40' y2='38' stroke='%23C9AE8B' stroke-width='2.2'/%3E%3C/svg%3E" />
@@ -60,12 +60,17 @@
   </script>
 
   <style>
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #F6F4EF;
       color: #121210;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .font-editorial {
@@ -74,6 +79,14 @@
 
     .num-lining {
       font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
     /* ============================
@@ -86,15 +99,15 @@
     }
 
     #site-header.header-over-hero {
-      background: linear-gradient(180deg, rgba(18, 18, 16, 0.72) 0%, rgba(18, 18, 16, 0.28) 70%, rgba(18, 18, 16, 0) 100%);
+      background: linear-gradient(180deg, rgba(18, 18, 16, 0.78) 0%, rgba(18, 18, 16, 0.32) 70%, rgba(18, 18, 16, 0) 100%);
       border-bottom: 1px solid transparent;
       --brand-ink: #F6F4EF;
       --brand-accent: #C9AE8B;
-      --brand-sub: rgba(246, 244, 239, 0.74);
+      --brand-sub: rgba(246, 244, 239, 0.76);
     }
 
     #site-header.header-scrolled {
-      background: rgba(246, 244, 239, 0.92);
+      background: rgba(246, 244, 239, 0.94);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid rgba(221, 214, 202, 0.85);
@@ -204,10 +217,10 @@
     .reveal-delay-3 { transition-delay: 300ms; }
 
     .panel-reveal {
-      animation: panelFade 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: panelFade 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes panelFade {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -256,7 +269,7 @@
       transform: translateY(0);
     }
 
-    /* Range Slider */
+    /* Range Slider (Touch-Friendly on Mobile) */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -267,8 +280,8 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       background: #121210;
       border: 2px solid #F6F4EF;
@@ -276,8 +289,14 @@
       cursor: pointer;
       transition: transform 0.2s ease;
     }
+    @media (pointer: coarse) {
+      input[type="range"]::-webkit-slider-thumb {
+        width: 22px;
+        height: 22px;
+      }
+    }
     input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.2);
+      transform: scale(1.15);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -294,21 +313,21 @@
 
   <!-- ADAPTIVE ARCHITECTURAL HEADER -->
   <header id="site-header" class="fixed top-0 inset-x-0 z-40 header-over-hero">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-      <div class="flex items-center justify-between h-16 md:h-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="flex items-center justify-between gap-2 h-16 md:h-20">
         <!-- Architectural Monogram & Flush-Aligned Wordmark -->
-        <a href="#hero" class="flex items-center gap-3.5 group shrink-0" aria-label="Beranda Studio">
-          <span class="w-9 h-9 flex items-center justify-center shrink-0 brand-ink">
-            <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <a href="#hero" class="flex items-center gap-2.5 sm:gap-3.5 group min-w-0 shrink" aria-label="Beranda Studio">
+          <span class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0 brand-ink">
+            <svg viewBox="0 0 48 48" class="w-8 h-8 sm:w-9 sm:h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M4 15V4h11M33 4h11v11M44 33v11H33M15 44H4V33" stroke="currentColor" stroke-width="1.35" />
               <path d="M9 11L15 17M39 11L33 17" stroke="currentColor" stroke-opacity="0.32" stroke-width="0.9" />
               <path d="M24 10.5L12.5 37.5h4.3l2.6-6.3h9.2l2.6 6.3h4.3L24 10.5zm-3.1 17.2L24 20.1l3.1 7.6h-6.2z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="miter" />
               <line x1="17.5" y1="30.2" x2="30.5" y2="30.2" class="brand-accent-stroke" stroke-width="1.7" />
             </svg>
           </span>
-          <div id="brand-lockup" class="leading-none inline-flex flex-col items-start justify-center">
-            <span id="brand-name-nav" class="inline-block text-[13px] sm:text-[15px] font-medium tracking-[0.26em] uppercase whitespace-nowrap brand-ink">ARSITECH STUDIO</span>
-            <span id="brand-subtitle-nav" class="inline-block text-[8px] sm:text-[8.5px] font-normal tracking-[0.14em] uppercase mt-1.5 whitespace-nowrap brand-sub">Architecture &bull; Interior &bull; Intelligent Build</span>
+          <div id="brand-lockup" class="leading-none inline-flex flex-col items-start justify-center min-w-0">
+            <span id="brand-name-nav" class="inline-block text-[12px] sm:text-[15px] font-medium tracking-[0.22em] sm:tracking-[0.26em] uppercase whitespace-nowrap brand-ink">ARS-ITECH STUDIO</span>
+            <span id="brand-subtitle-nav" class="inline-block text-[7px] sm:text-[8.5px] font-normal tracking-[0.09em] sm:tracking-[0.14em] uppercase mt-1 sm:mt-1.5 whitespace-nowrap brand-sub">Architecture &bull; Interior &bull; Intelligent Build</span>
           </div>
         </a>
 
@@ -322,11 +341,11 @@
         </nav>
 
         <!-- Understated Action & Mobile Trigger -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
           <button id="nav-audit-btn" type="button" class="hidden sm:inline-flex items-center gap-2 border text-[11px] font-medium tracking-[0.18em] uppercase px-5 py-2.5 transition-colors duration-300">
             <span>Konsultasi Privat</span>
           </button>
-          <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-drawer" class="lg:hidden p-2 hover:text-bronzeLight transition-colors">
+          <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-drawer" class="lg:hidden p-2 -mr-1 hover:text-bronzeLight transition-colors">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
         </div>
@@ -335,41 +354,41 @@
   </header>
 
   <!-- FULL-SCREEN OBSIDIAN MOBILE DRAWER -->
-  <div id="mobile-drawer" class="fixed inset-0 z-50 lg:hidden bg-obsidian text-alabaster flex flex-col justify-between px-6 sm:px-10 py-6" role="dialog" aria-modal="true" aria-label="Menu navigasi mobile">
+  <div id="mobile-drawer" class="fixed inset-0 z-50 lg:hidden bg-obsidian text-alabaster flex flex-col justify-between px-6 sm:px-10 py-6 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Menu navigasi mobile">
     <div class="flex items-center justify-between pb-5 border-b border-alabaster/12">
       <a href="#hero" class="mobile-nav-link flex items-center gap-3">
-        <svg viewBox="0 0 48 48" class="w-8 h-8 text-alabaster" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg viewBox="0 0 48 48" class="w-8 h-8 text-alabaster shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M4 15V4h11M33 4h11v11M44 33v11H33M15 44H4V33" stroke="currentColor" stroke-width="1.35" />
           <path d="M24 10.5L12.5 37.5h4.3l2.6-6.3h9.2l2.6 6.3h4.3L24 10.5zm-3.1 17.2L24 20.1l3.1 7.6h-6.2z" stroke="currentColor" stroke-width="1.35" />
           <line x1="17.5" y1="30.2" x2="30.5" y2="30.2" stroke="#C9AE8B" stroke-width="1.7" />
         </svg>
-        <span id="drawer-brand" class="text-xs font-medium tracking-[0.26em] uppercase text-alabaster">ARSITECH STUDIO</span>
+        <span id="drawer-brand" class="text-xs font-medium tracking-[0.22em] uppercase text-alabaster">ARS-ITECH STUDIO</span>
       </a>
       <button id="mobile-drawer-close" type="button" aria-label="Tutup menu navigasi" class="w-10 h-10 border border-alabaster/20 hover:border-bronzeLight text-alabaster hover:text-bronzeLight flex items-center justify-center transition-colors">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
 
-    <nav class="my-auto py-8 space-y-5" aria-label="Navigasi mobile">
+    <nav class="my-auto py-6 space-y-5" aria-label="Navigasi mobile">
       <a href="#filosofi" class="mobile-nav-link drawer-item flex items-baseline gap-4 group" style="transition-delay: 60ms">
         <span class="font-mono text-[11px] text-bronzeLight/80">01</span>
-        <span class="font-editorial text-3xl sm:text-4xl text-alabaster group-hover:text-bronzeLight transition-colors">Filosofi &amp; Manifesto</span>
+        <span class="font-editorial text-2xl sm:text-4xl text-alabaster group-hover:text-bronzeLight transition-colors">Filosofi &amp; Manifesto</span>
       </a>
       <a href="#ai-reality" class="mobile-nav-link drawer-item flex items-baseline gap-4 group" style="transition-delay: 110ms">
         <span class="font-mono text-[11px] text-bronzeLight/80">02</span>
-        <span class="font-editorial text-3xl sm:text-4xl text-alabaster group-hover:text-bronzeLight transition-colors">Melampaui Render AI</span>
+        <span class="font-editorial text-2xl sm:text-4xl text-alabaster group-hover:text-bronzeLight transition-colors">Melampaui Render AI</span>
       </a>
       <a href="#portofolio" class="mobile-nav-link drawer-item flex items-baseline gap-4 group" style="transition-delay: 160ms">
         <span class="font-mono text-[11px] text-bronzeLight/80">03</span>
-        <span class="font-editorial text-3xl sm:text-4xl text-alabaster group-hover:text-bronzeLight transition-colors">Karya Terkurasi</span>
+        <span class="font-editorial text-2xl sm:text-4xl text-alabaster group-hover:text-bronzeLight transition-colors">Karya Terkurasi</span>
       </a>
       <a href="#proses" class="mobile-nav-link drawer-item flex items-baseline gap-4 group" style="transition-delay: 210ms">
         <span class="font-mono text-[11px] text-bronzeLight/80">04</span>
-        <span class="font-editorial text-3xl sm:text-4xl text-alabaster group-hover:text-bronzeLight transition-colors">Metodologi Build</span>
+        <span class="font-editorial text-2xl sm:text-4xl text-alabaster group-hover:text-bronzeLight transition-colors">Metodologi Build</span>
       </a>
       <a href="#estimator" class="mobile-nav-link drawer-item flex items-baseline gap-4 group" style="transition-delay: 260ms">
         <span class="font-mono text-[11px] text-bronzeLight/80">05</span>
-        <span class="font-editorial text-3xl sm:text-4xl text-alabaster group-hover:text-bronzeLight transition-colors">Simulasi Investasi</span>
+        <span class="font-editorial text-2xl sm:text-4xl text-alabaster group-hover:text-bronzeLight transition-colors">Simulasi Investasi</span>
       </a>
     </nav>
 
@@ -378,7 +397,7 @@
         <span>Jadwalkan Konsultasi Privat</span>
         <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
       </button>
-      <div class="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-alabaster/45">
+      <div class="flex items-center justify-between text-[10px] tracking-[0.18em] uppercase text-alabaster/45">
         <span>Architecture &bull; Interior</span>
         <span>Intelligent Build</span>
       </div>
@@ -387,7 +406,7 @@
 
   <main>
     <!-- GALLERY-GRADE CINEMATIC HERO -->
-    <section id="hero" class="relative min-h-screen flex items-end pt-32 pb-14 sm:pb-20 lg:pb-24 bg-obsidian overflow-hidden">
+    <section id="hero" class="relative min-h-[100svh] flex items-end pt-28 sm:pt-32 pb-10 sm:pb-20 lg:pb-24 bg-obsidian overflow-hidden">
       <img
         id="hero-image"
         src="assets/images/hero-courtyard.jpg"
@@ -395,31 +414,31 @@
         class="hero-img-settle absolute inset-0 w-full h-full object-cover object-center opacity-80"
       />
       <!-- Enhanced Two-Layer Scrim for Crisp Text Contrast -->
-      <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/52 to-obsidian/35"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/58 to-obsidian/40"></div>
       <div class="absolute inset-0 bg-gradient-to-l from-obsidian/45 via-obsidian/10 to-transparent"></div>
 
       <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full">
-        <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="grid lg:grid-cols-12 gap-6 sm:gap-8 items-end">
           <div class="lg:col-span-8 reveal">
-            <p id="hero-eyebrow" class="text-[11px] font-medium tracking-[0.28em] uppercase text-bronzeLight mb-5">
+            <p id="hero-eyebrow" class="text-[10px] sm:text-[11px] font-medium tracking-[0.22em] sm:tracking-[0.28em] uppercase text-bronzeLight mb-3.5 sm:mb-5">
               Architecture &bull; Interior &bull; Intelligent Build
             </p>
-            <h1 id="hero-headline" class="font-editorial text-4xl sm:text-5xl lg:text-[54px] xl:text-[64px] font-normal text-alabaster leading-[1.06] tracking-tight">
+            <h1 id="hero-headline" class="font-editorial text-[34px] sm:text-5xl lg:text-[54px] xl:text-[64px] font-normal text-alabaster leading-[1.09] sm:leading-[1.06] tracking-tight">
               AI Menghasilkan Gambar.<br />
               Kami Mewujudkan <span class="italic text-bronzeLight">Ruang</span> yang Abadi.
             </h1>
           </div>
 
-          <div class="lg:col-span-4 lg:pb-1.5 space-y-6 reveal reveal-delay-1">
-            <p id="hero-summary" class="text-alabaster/90 text-sm leading-relaxed font-light">
+          <div class="lg:col-span-4 lg:pb-1.5 space-y-5 sm:space-y-6 reveal reveal-delay-1">
+            <p id="hero-summary" class="text-alabaster/90 text-[13.5px] sm:text-sm leading-relaxed font-light">
               Studio perencanaan hingga konstruksi interior satu pintu. Menerjemahkan visi arsitektural—termasuk referensi AI Anda—menjadi ruang nyata yang terukur secara struktur, iklim tropis, dan anggaran.
             </p>
-            <div class="flex flex-wrap items-center gap-5">
-              <a href="#ai-reality" class="inline-flex items-center gap-3 bg-alabaster text-obsidian hover:bg-bronzeLight text-[11px] font-medium tracking-[0.18em] uppercase px-6 py-3.5 transition-colors duration-300">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-5 pt-1">
+              <a href="#ai-reality" class="inline-flex items-center justify-center gap-3 bg-alabaster text-obsidian hover:bg-bronzeLight text-[11px] font-medium tracking-[0.18em] uppercase px-6 py-3.5 transition-colors duration-300">
                 <span>Bedah Realitas AI</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
               </a>
-              <a href="#portofolio" class="text-[11px] font-medium tracking-[0.18em] uppercase text-alabaster/90 hover:text-bronzeLight border-b border-alabaster/45 hover:border-bronzeLight pb-1 transition-colors duration-300">
+              <a href="#portofolio" class="inline-flex items-center justify-center text-[11px] font-medium tracking-[0.18em] uppercase text-alabaster/90 hover:text-bronzeLight border border-alabaster/30 sm:border-0 sm:border-b sm:border-alabaster/45 hover:border-bronzeLight py-3 sm:py-0 sm:pb-1 transition-colors duration-300">
                 Lihat Karya
               </a>
             </div>
@@ -429,49 +448,51 @@
     </section>
 
     <!-- 01 — FILOSOFI & ARCHITECTURAL MANIFESTO -->
-    <section id="filosofi" class="scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-alabaster border-b border-hairline">
+    <section id="filosofi" class="scroll-mt-16 sm:scroll-mt-20 py-14 sm:py-20 lg:py-24 bg-alabaster border-b border-hairline">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="grid lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-16 items-start">
           <div class="lg:col-span-5 reveal">
-            <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">01 &mdash; Manifesto</span>
-            <h2 id="manifesto-title" class="font-editorial text-3xl sm:text-5xl font-normal text-obsidian leading-[1.12] mt-4">
+            <span class="text-[10.5px] sm:text-[11px] font-medium tracking-[0.22em] sm:tracking-[0.24em] uppercase text-bronze">01 &mdash; Manifesto</span>
+            <h2 id="manifesto-title" class="font-editorial text-[30px] sm:text-5xl font-normal text-obsidian leading-[1.12] mt-3 sm:mt-4">
               Keindahan Tanpa Rekayasa Hanyalah Ilusi Piksel.
             </h2>
           </div>
-          <div class="lg:col-span-7 space-y-6 text-muted text-sm sm:text-[15px] leading-[1.85] font-light reveal reveal-delay-1">
+          <div class="lg:col-span-7 space-y-5 sm:space-y-6 text-muted text-[14px] sm:text-[15px] leading-[1.8] sm:leading-[1.85] font-light reveal reveal-delay-1">
             <p id="manifesto-p1"></p>
             <p id="manifesto-p2"></p>
           </div>
         </div>
 
-        <div id="pillars-grid" class="mt-16 pt-12 border-t border-hairline grid sm:grid-cols-2 lg:grid-cols-4 gap-10"></div>
+        <div id="pillars-grid" class="mt-12 sm:mt-16 pt-10 sm:pt-12 border-t border-hairline grid sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10"></div>
       </div>
     </section>
 
     <!-- 02 — CORE DIFFERENTIATOR: ARCHITECTURAL DOSSIER (AI VS REALITY) -->
-    <section id="ai-reality" class="scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-obsidian text-alabaster">
+    <section id="ai-reality" class="scroll-mt-16 sm:scroll-mt-20 py-14 sm:py-20 lg:py-24 bg-obsidian text-alabaster">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="grid lg:grid-cols-12 gap-8 items-end pb-12 border-b border-alabaster/15">
+        <div class="grid lg:grid-cols-12 gap-6 sm:gap-8 items-end pb-9 sm:pb-12 border-b border-alabaster/15">
           <div class="lg:col-span-7 reveal">
-            <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronzeLight">02 &mdash; Kajian Teknis</span>
-            <h2 id="ai-section-title" class="font-editorial text-3xl sm:text-5xl font-normal text-alabaster leading-[1.1] mt-4">
+            <span class="text-[10.5px] sm:text-[11px] font-medium tracking-[0.22em] sm:tracking-[0.24em] uppercase text-bronzeLight">02 &mdash; Kajian Teknis</span>
+            <h2 id="ai-section-title" class="font-editorial text-[30px] sm:text-5xl font-normal text-alabaster leading-[1.12] mt-3 sm:mt-4">
               Melampaui Render AI: Lima Realitas yang Menentukan Keberhasilan Bangunan.
             </h2>
           </div>
           <div class="lg:col-span-5 reveal reveal-delay-1">
-            <p id="ai-section-subtitle" class="text-alabaster/70 text-sm leading-relaxed font-light"></p>
+            <p id="ai-section-subtitle" class="text-alabaster/70 text-[13.5px] sm:text-sm leading-relaxed font-light"></p>
           </div>
         </div>
 
-        <div class="mt-12 grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div class="mt-8 sm:mt-12 grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Mobile: Inline Accordion | Desktop: Left Tab List -->
           <div class="lg:col-span-4 divide-y divide-alabaster/10 border-y border-alabaster/10 reveal" id="ai-tabs" role="tablist" aria-label="Aspek Perbandingan AI dan Profesional"></div>
-          <div class="lg:col-span-8 reveal reveal-delay-1" id="ai-detail-panel"></div>
+          <!-- Desktop Only Right Detail Panel (Mobile shows inline under active tab) -->
+          <div class="hidden lg:block lg:col-span-8 reveal reveal-delay-1" id="ai-detail-panel"></div>
         </div>
 
-        <div class="mt-16 pt-12 border-t border-alabaster/15 grid lg:grid-cols-12 gap-8 items-center reveal">
+        <div class="mt-12 sm:mt-16 pt-10 sm:pt-12 border-t border-alabaster/15 grid lg:grid-cols-12 gap-6 sm:gap-8 items-center reveal">
           <div class="lg:col-span-7">
-            <span class="text-[10px] font-medium tracking-[0.24em] uppercase text-bronzeLight">Layanan Khusus Studio</span>
-            <h3 class="font-editorial text-2xl sm:text-3xl font-normal text-alabaster mt-2">
+            <span class="text-[10px] font-medium tracking-[0.22em] uppercase text-bronzeLight">Layanan Khusus Studio</span>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-normal text-alabaster mt-2 leading-snug">
               Sudah Memiliki Gambar Referensi dari AI? Bawa ke Meja Arsitek Kami.
             </h3>
             <p class="text-xs sm:text-sm text-alabaster/65 mt-2 font-light leading-relaxed max-w-2xl">
@@ -479,7 +500,7 @@
             </p>
           </div>
           <div class="lg:col-span-5 lg:text-right">
-            <button id="synergy-audit-btn" type="button" class="inline-flex items-center gap-3 border border-bronzeLight text-bronzeLight hover:bg-bronzeLight hover:text-obsidian text-[11px] font-medium tracking-[0.18em] uppercase px-7 py-3.5 transition-colors duration-300">
+            <button id="synergy-audit-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 border border-bronzeLight text-bronzeLight hover:bg-bronzeLight hover:text-obsidian text-[11px] font-medium tracking-[0.18em] uppercase px-7 py-3.5 transition-colors duration-300">
               <span>Ajukan Audit Referensi AI</span>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </button>
@@ -489,82 +510,85 @@
     </section>
 
     <!-- 03 — CURATED GALLERY PORTFOLIO -->
-    <section id="portofolio" class="scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-alabaster border-b border-hairline">
+    <section id="portofolio" class="scroll-mt-16 sm:scroll-mt-20 py-14 sm:py-20 lg:py-24 bg-alabaster border-b border-hairline">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-hairline reveal">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 pb-7 sm:pb-10 border-b border-hairline reveal">
           <div>
-            <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">03 &mdash; Karya Terkurasi</span>
-            <h2 class="font-editorial text-3xl sm:text-5xl font-normal text-obsidian leading-tight mt-3">
+            <span class="text-[10.5px] sm:text-[11px] font-medium tracking-[0.22em] sm:tracking-[0.24em] uppercase text-bronze">03 &mdash; Karya Terkurasi</span>
+            <h2 class="font-editorial text-[30px] sm:text-5xl font-normal text-obsidian leading-tight mt-2.5 sm:mt-3">
               Ruang Nyata yang Terbangun.
             </h2>
           </div>
 
-          <div class="flex flex-wrap gap-6 text-[11px] font-medium tracking-[0.16em] uppercase" id="portfolio-filters">
-            <button type="button" data-filter="all" class="portfolio-filter-btn text-obsidian border-b border-obsidian pb-1 transition-colors">Semua</button>
-            <button type="button" data-filter="residensial" class="portfolio-filter-btn text-muted hover:text-obsidian pb-1 transition-colors">Residensial</button>
-            <button type="button" data-filter="dapur" class="portfolio-filter-btn text-muted hover:text-obsidian pb-1 transition-colors">Dapur &amp; Dining</button>
-            <button type="button" data-filter="komersial" class="portfolio-filter-btn text-muted hover:text-obsidian pb-1 transition-colors">Komersial</button>
-            <button type="button" data-filter="suite" class="portfolio-filter-btn text-muted hover:text-obsidian pb-1 transition-colors">Master Suite</button>
+          <!-- Mobile: Clean Single-Row Swipeable Filter Bar -->
+          <div class="flex items-center gap-5 sm:gap-6 overflow-x-auto no-scrollbar pb-1 text-[11px] font-medium tracking-[0.15em] uppercase" id="portfolio-filters">
+            <button type="button" data-filter="all" class="portfolio-filter-btn shrink-0 whitespace-nowrap text-obsidian border-b border-obsidian pb-1 transition-colors">Semua</button>
+            <button type="button" data-filter="residensial" class="portfolio-filter-btn shrink-0 whitespace-nowrap text-muted hover:text-obsidian pb-1 transition-colors">Residensial</button>
+            <button type="button" data-filter="dapur" class="portfolio-filter-btn shrink-0 whitespace-nowrap text-muted hover:text-obsidian pb-1 transition-colors">Dapur &amp; Dining</button>
+            <button type="button" data-filter="komersial" class="portfolio-filter-btn shrink-0 whitespace-nowrap text-muted hover:text-obsidian pb-1 transition-colors">Komersial</button>
+            <button type="button" data-filter="suite" class="portfolio-filter-btn shrink-0 whitespace-nowrap text-muted hover:text-obsidian pb-1 transition-colors">Master Suite</button>
           </div>
         </div>
 
-        <div id="portfolio-grid" class="mt-12 grid md:grid-cols-2 gap-x-10 gap-y-14"></div>
+        <div id="portfolio-grid" class="mt-10 sm:mt-12 grid md:grid-cols-2 gap-x-10 gap-y-12 sm:gap-y-14"></div>
       </div>
     </section>
 
     <!-- 04 — METHODOLOGY & MULTIDISCIPLINARY DIVISIONS -->
-    <section id="proses" class="scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-warmStone border-b border-hairline">
+    <section id="proses" class="scroll-mt-16 sm:scroll-mt-20 py-14 sm:py-20 lg:py-24 bg-warmStone border-b border-hairline">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="grid lg:grid-cols-12 gap-8 items-end pb-10 border-b border-obsidian/15 reveal">
+        <div class="grid lg:grid-cols-12 gap-6 sm:gap-8 items-end pb-8 sm:pb-10 border-b border-obsidian/15 reveal">
           <div class="lg:col-span-6">
-            <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">04 &mdash; Metodologi</span>
-            <h2 class="font-editorial text-3xl sm:text-5xl font-normal text-obsidian leading-tight mt-3">
+            <span class="text-[10.5px] sm:text-[11px] font-medium tracking-[0.22em] sm:tracking-[0.24em] uppercase text-bronze">04 &mdash; Metodologi</span>
+            <h2 class="font-editorial text-[30px] sm:text-5xl font-normal text-obsidian leading-tight mt-2.5 sm:mt-3">
               Enam Tahap Presisi dari Sketsa hingga Serah Terima.
             </h2>
           </div>
           <div class="lg:col-span-6">
-            <p class="text-sm text-muted font-light leading-relaxed">
+            <p class="text-[13.5px] sm:text-sm text-muted font-light leading-relaxed">
               Setiap tahapan dilengkapi dokumen teknis terukur dan persetujuan tertulis klien, memastikan ketenangan penuh sepanjang proses perencanaan maupun konstruksi.
             </p>
           </div>
         </div>
 
-        <div class="mt-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div class="mt-8 sm:mt-10 grid lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+          <!-- Mobile: Inline Accordion | Desktop: Left Step List -->
           <div class="lg:col-span-5 divide-y divide-obsidian/12 border-y border-obsidian/12 reveal" id="process-steps"></div>
-          <div class="lg:col-span-7 lg:sticky lg:top-28 bg-alabaster border border-hairline p-8 sm:p-10 shadow-[0_1px_24px_rgba(18,18,16,0.03)] reveal reveal-delay-1" id="process-detail"></div>
+          <!-- Desktop Only Right Detail Card -->
+          <div class="hidden lg:block lg:col-span-7 lg:sticky lg:top-28 bg-alabaster border border-hairline p-8 sm:p-10 shadow-[0_1px_24px_rgba(18,18,16,0.03)] reveal reveal-delay-1" id="process-detail"></div>
         </div>
 
-        <div class="mt-20 pt-14 border-t border-obsidian/15">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+        <div class="mt-14 sm:mt-20 pt-12 sm:pt-14 border-t border-obsidian/15">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10 reveal">
             <div>
-              <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">Kolaborasi Lintas Disiplin</span>
-              <h3 class="font-editorial text-3xl sm:text-4xl font-normal text-obsidian mt-2">Empat Divisi di Balik Setiap Proyek.</h3>
+              <span class="text-[10.5px] sm:text-[11px] font-medium tracking-[0.22em] sm:tracking-[0.24em] uppercase text-bronze">Kolaborasi Lintas Disiplin</span>
+              <h3 class="font-editorial text-[28px] sm:text-4xl font-normal text-obsidian mt-2">Empat Divisi di Balik Setiap Proyek.</h3>
             </div>
             <p class="text-xs text-muted max-w-md font-light">Satu tim terpadu yang menyatukan kepekaan estetika arsitektur dengan disiplin rekayasa lapangan.</p>
           </div>
-          <div id="divisions-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+          <div id="divisions-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7 sm:gap-8"></div>
         </div>
       </div>
     </section>
 
     <!-- 05 — REFINED INVESTMENT SIMULATOR -->
-    <section id="estimator" class="scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-alabaster border-b border-hairline">
+    <section id="estimator" class="scroll-mt-16 sm:scroll-mt-20 py-14 sm:py-20 lg:py-24 bg-alabaster border-b border-hairline">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="max-w-2xl mb-12 reveal">
-          <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">05 &mdash; Simulasi Investasi</span>
-          <h2 class="font-editorial text-3xl sm:text-5xl font-normal text-obsidian leading-tight mt-3">
+        <div class="max-w-2xl mb-10 sm:mb-12 reveal">
+          <span class="text-[10.5px] sm:text-[11px] font-medium tracking-[0.22em] sm:tracking-[0.24em] uppercase text-bronze">05 &mdash; Simulasi Investasi</span>
+          <h2 class="font-editorial text-[30px] sm:text-5xl font-normal text-obsidian leading-tight mt-2.5 sm:mt-3">
             Gambaran Anggaran yang Realistis Sejak Awal.
           </h2>
-          <p class="text-sm text-muted font-light mt-3 leading-relaxed">
+          <p class="text-[13.5px] sm:text-sm text-muted font-light mt-3 leading-relaxed">
             Sesuaikan parameter ruang Anda untuk memperoleh kisaran investasi dan durasi kerja indikatif sebelum sesi survei lapangan.
           </p>
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <div class="lg:col-span-7 space-y-9 reveal">
-            <div class="pb-8 border-b border-hairline">
-              <label class="block text-[11px] font-medium tracking-[0.2em] uppercase text-muted mb-4">01 / Tipologi Ruang</label>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="est-type-group">
+        <div class="grid lg:grid-cols-12 gap-9 sm:gap-10 lg:gap-14 items-start">
+          <div class="lg:col-span-7 space-y-8 sm:space-y-9 reveal">
+            <div class="pb-7 sm:pb-8 border-b border-hairline">
+              <label class="block text-[11px] font-medium tracking-[0.2em] uppercase text-muted mb-3.5 sm:mb-4">01 / Tipologi Ruang</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3" id="est-type-group">
                 <button type="button" data-type="residensial" class="est-type-btn py-3 px-3 text-xs tracking-wider uppercase border border-obsidian bg-obsidian text-alabaster transition-colors">Hunian</button>
                 <button type="button" data-type="apartemen" class="est-type-btn py-3 px-3 text-xs tracking-wider uppercase border border-hairline text-muted hover:border-obsidian hover:text-obsidian transition-colors">Apartemen</button>
                 <button type="button" data-type="kantor" class="est-type-btn py-3 px-3 text-xs tracking-wider uppercase border border-hairline text-muted hover:border-obsidian hover:text-obsidian transition-colors">Kantor</button>
@@ -572,24 +596,24 @@
               </div>
             </div>
 
-            <div class="pb-8 border-b border-hairline">
-              <label class="block text-[11px] font-medium tracking-[0.2em] uppercase text-muted mb-4">02 / Lingkup Keterlibatan</label>
-              <div class="grid sm:grid-cols-2 gap-4" id="est-scope-group">
-                <button type="button" data-scope="build" class="est-scope-btn text-left p-5 border border-obsidian bg-limestone/80 transition-colors">
+            <div class="pb-7 sm:pb-8 border-b border-hairline">
+              <label class="block text-[11px] font-medium tracking-[0.2em] uppercase text-muted mb-3.5 sm:mb-4">02 / Lingkup Keterlibatan</label>
+              <div class="grid sm:grid-cols-2 gap-3.5 sm:gap-4" id="est-scope-group">
+                <button type="button" data-scope="build" class="est-scope-btn text-left p-4 sm:p-5 border border-obsidian bg-limestone/80 transition-colors">
                   <div class="text-sm font-medium text-obsidian">Design &amp; Build (Turnkey)</div>
                   <p class="text-xs text-muted font-light mt-1.5 leading-relaxed">Perencanaan menyeluruh, DED, konstruksi sipil-MEP, hingga custom furniture siap huni.</p>
                 </button>
-                <button type="button" data-scope="design" class="est-scope-btn text-left p-5 border border-hairline bg-transparent hover:border-obsidian transition-colors">
+                <button type="button" data-scope="design" class="est-scope-btn text-left p-4 sm:p-5 border border-hairline bg-transparent hover:border-obsidian transition-colors">
                   <div class="text-sm font-medium text-obsidian">Konsultasi &amp; Desain DED</div>
                   <p class="text-xs text-muted font-light mt-1.5 leading-relaxed">Konsep tata ruang, visual 3D fotorealistis, buku gambar kerja teknis, dan RAB.</p>
                 </button>
               </div>
             </div>
 
-            <div class="pb-8 border-b border-hairline">
-              <div class="flex items-baseline justify-between mb-4">
-                <label for="est-area-slider" class="text-[11px] font-medium tracking-[0.2em] uppercase text-muted">03 / Luas Area Pengerjaan</label>
-                <span class="font-editorial text-3xl text-obsidian num-lining"><span id="est-area-value">120</span> <span class="text-base text-muted">m²</span></span>
+            <div class="pb-7 sm:pb-8 border-b border-hairline">
+              <div class="flex items-baseline justify-between gap-4 mb-4">
+                <label for="est-area-slider" class="text-[11px] font-medium tracking-[0.18em] uppercase text-muted">03 / Luas Area</label>
+                <span class="font-editorial text-3xl text-obsidian num-lining shrink-0"><span id="est-area-value">120</span> <span class="text-base text-muted">m²</span></span>
               </div>
               <input id="est-area-slider" type="range" min="25" max="500" step="5" value="120" class="w-full" />
               <div class="flex justify-between text-[11px] text-muted mt-3 font-light num-lining">
@@ -601,8 +625,8 @@
             </div>
 
             <div>
-              <label class="block text-[11px] font-medium tracking-[0.2em] uppercase text-muted mb-4">04 / Kurasi Material &amp; Finishing</label>
-              <div class="grid sm:grid-cols-3 gap-4" id="est-tier-group">
+              <label class="block text-[11px] font-medium tracking-[0.2em] uppercase text-muted mb-3.5 sm:mb-4">04 / Kurasi Material &amp; Finishing</label>
+              <div class="grid sm:grid-cols-3 gap-3 sm:gap-4" id="est-tier-group">
                 <button type="button" data-tier="essential" class="est-tier-btn text-left p-4 border border-hairline hover:border-obsidian transition-colors">
                   <div class="text-xs font-medium uppercase tracking-wider text-obsidian">Essential</div>
                   <p class="text-[11px] text-muted font-light mt-1.5 leading-relaxed">HPL kurasi, plywood pilihan, pencahayaan arsitektural dasar.</p>
@@ -619,18 +643,18 @@
             </div>
           </div>
 
-          <div class="lg:col-span-5 lg:sticky lg:top-28 bg-obsidian text-alabaster p-8 sm:p-10 border-t-2 border-t-bronzeLight/60 reveal reveal-delay-1">
-            <div class="flex items-center justify-between pb-5 border-b border-alabaster/15">
-              <span class="text-[10px] font-medium tracking-[0.24em] uppercase text-bronzeLight">Estimasi Indikatif</span>
+          <div class="lg:col-span-5 lg:sticky lg:top-28 bg-obsidian text-alabaster p-6 sm:p-10 border-t-2 border-t-bronzeLight/60 reveal reveal-delay-1">
+            <div class="flex items-center justify-between pb-4 sm:pb-5 border-b border-alabaster/15">
+              <span class="text-[10px] font-medium tracking-[0.22em] uppercase text-bronzeLight">Estimasi Indikatif</span>
               <span id="est-scope-badge" class="text-[11px] text-alabaster/70 font-light">Design &amp; Build</span>
             </div>
 
-            <div class="py-7 border-b border-alabaster/15">
+            <div class="py-6 sm:py-7 border-b border-alabaster/15">
               <div class="text-[11px] uppercase tracking-[0.18em] text-alabaster/55">Kisaran Investasi</div>
-              <div id="est-price-range" class="font-editorial text-3xl sm:text-4xl text-alabaster mt-2 tracking-wide num-lining">
+              <div id="est-price-range" class="font-editorial text-[28px] sm:text-4xl text-alabaster mt-2 tracking-wide num-lining">
                 Rp 751 Jt &ndash; Rp 914 Jt
               </div>
-              <div class="flex items-center gap-6 mt-4 text-xs text-alabaster/70 font-light num-lining">
+              <div class="flex flex-wrap items-center gap-x-6 gap-y-2 mt-4 text-xs text-alabaster/70 font-light num-lining">
                 <span>Durasi: <strong id="est-duration" class="text-alabaster font-normal">14 &ndash; 18 Minggu</strong></span>
                 <span>Luas: <strong id="est-area-summary" class="text-alabaster font-normal">120 m²</strong></span>
               </div>
@@ -656,19 +680,19 @@
     </section>
 
     <!-- 06 — PRIVATE CONSULTATION -->
-    <section id="konsultasi" class="scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-limestone">
+    <section id="konsultasi" class="scroll-mt-16 sm:scroll-mt-20 py-14 sm:py-20 lg:py-24 bg-limestone">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="grid lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-start">
           <div class="lg:col-span-5 reveal">
-            <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">06 &mdash; Korespondensi</span>
-            <h2 class="font-editorial text-3xl sm:text-5xl font-normal text-obsidian leading-[1.1] mt-4">
+            <span class="text-[10.5px] sm:text-[11px] font-medium tracking-[0.22em] sm:tracking-[0.24em] uppercase text-bronze">06 &mdash; Korespondensi</span>
+            <h2 class="font-editorial text-[30px] sm:text-5xl font-normal text-obsidian leading-[1.1] mt-3 sm:mt-4">
               Mulai Percakapan Privat Bersama Arsitek Kami.
             </h2>
-            <p class="text-sm text-muted font-light leading-relaxed mt-5">
+            <p class="text-[13.5px] sm:text-sm text-muted font-light leading-relaxed mt-4 sm:mt-5">
               Setiap proyek kami tangani secara selektif agar presisi pengawasan tetap terjaga. Sampaikan rencana ruang Anda—atau deskripsikan referensi AI yang ingin Anda wujudkan secara nyata.
             </p>
 
-            <div class="mt-10 pt-8 border-t border-obsidian/15 space-y-5 text-xs">
+            <div class="mt-8 sm:mt-10 pt-7 sm:pt-8 border-t border-obsidian/15 space-y-5 text-xs">
               <div>
                 <span class="block text-[10px] tracking-[0.2em] uppercase text-bronze">Wilayah Layanan</span>
                 <p id="contact-service-area" class="text-obsidian mt-1 font-light leading-relaxed"></p>
@@ -698,39 +722,39 @@
             </div>
           </div>
 
-          <div class="lg:col-span-7 bg-white border border-hairline p-7 sm:p-10 shadow-[0_1px_24px_rgba(18,18,16,0.04)] reveal reveal-delay-1">
-            <div class="flex gap-8 border-b border-hairline mb-8">
-              <button id="tab-brief-proyek" type="button" class="pb-3 text-[11px] font-medium tracking-[0.18em] uppercase text-obsidian border-b-2 border-obsidian transition-colors">
+          <div class="lg:col-span-7 bg-white border border-hairline p-5 sm:p-10 shadow-[0_1px_24px_rgba(18,18,16,0.04)] reveal reveal-delay-1">
+            <div class="flex gap-5 sm:gap-8 border-b border-hairline mb-7 sm:mb-8">
+              <button id="tab-brief-proyek" type="button" class="pb-3 text-[10.5px] sm:text-[11px] font-medium tracking-[0.16em] sm:tracking-[0.18em] uppercase text-obsidian border-b-2 border-obsidian transition-colors whitespace-nowrap">
                 Brief Proyek Baru
               </button>
-              <button id="tab-audit-ai" type="button" class="pb-3 text-[11px] font-medium tracking-[0.18em] uppercase text-muted hover:text-obsidian border-b-2 border-transparent transition-colors">
+              <button id="tab-audit-ai" type="button" class="pb-3 text-[10.5px] sm:text-[11px] font-medium tracking-[0.16em] sm:tracking-[0.18em] uppercase text-muted hover:text-obsidian border-b-2 border-transparent transition-colors whitespace-nowrap">
                 Audit Referensi AI
               </button>
             </div>
 
-            <form id="consultation-form" class="space-y-6">
+            <form id="consultation-form" class="space-y-5 sm:space-y-6">
               <input type="hidden" id="form-mode-input" value="Brief Proyek Baru" />
 
-              <div class="grid sm:grid-cols-2 gap-6">
+              <div class="grid sm:grid-cols-2 gap-5 sm:gap-6">
                 <div>
-                  <label for="client-name" class="block text-[10px] font-medium tracking-[0.2em] uppercase text-muted mb-2">Nama Lengkap *</label>
-                  <input id="client-name" type="text" required placeholder="Nama Anda" class="w-full py-2.5 bg-transparent border-b border-hairline focus:border-obsidian text-sm text-obsidian focus:outline-none transition-colors" />
+                  <label for="client-name" class="block text-[10px] font-medium tracking-[0.2em] uppercase text-muted mb-1.5 sm:mb-2">Nama Lengkap *</label>
+                  <input id="client-name" type="text" required placeholder="Nama Anda" class="w-full py-2.5 bg-transparent border-b border-hairline focus:border-obsidian text-base sm:text-sm text-obsidian focus:outline-none transition-colors rounded-none" />
                 </div>
                 <div>
-                  <label for="client-contact" class="block text-[10px] font-medium tracking-[0.2em] uppercase text-muted mb-2">WhatsApp / Email *</label>
-                  <input id="client-contact" type="text" required placeholder="08xx / email@domain.com" class="w-full py-2.5 bg-transparent border-b border-hairline focus:border-obsidian text-sm text-obsidian focus:outline-none transition-colors" />
+                  <label for="client-contact" class="block text-[10px] font-medium tracking-[0.2em] uppercase text-muted mb-1.5 sm:mb-2">WhatsApp / Email *</label>
+                  <input id="client-contact" type="text" required placeholder="08xx / email@domain.com" class="w-full py-2.5 bg-transparent border-b border-hairline focus:border-obsidian text-base sm:text-sm text-obsidian focus:outline-none transition-colors rounded-none" />
                 </div>
               </div>
 
-              <div class="grid sm:grid-cols-2 gap-6">
+              <div class="grid sm:grid-cols-2 gap-5 sm:gap-6">
                 <div>
-                  <label for="client-location" class="block text-[10px] font-medium tracking-[0.2em] uppercase text-muted mb-2">Lokasi Proyek *</label>
-                  <input id="client-location" type="text" required placeholder="Kota / Kawasan" class="w-full py-2.5 bg-transparent border-b border-hairline focus:border-obsidian text-sm text-obsidian focus:outline-none transition-colors" />
+                  <label for="client-location" class="block text-[10px] font-medium tracking-[0.2em] uppercase text-muted mb-1.5 sm:mb-2">Lokasi Proyek *</label>
+                  <input id="client-location" type="text" required placeholder="Kota / Kawasan" class="w-full py-2.5 bg-transparent border-b border-hairline focus:border-obsidian text-base sm:text-sm text-obsidian focus:outline-none transition-colors rounded-none" />
                 </div>
                 <div>
-                  <label for="client-service" class="block text-[10px] font-medium tracking-[0.2em] uppercase text-muted mb-2">Layanan yang Diinginkan</label>
+                  <label for="client-service" class="block text-[10px] font-medium tracking-[0.2em] uppercase text-muted mb-1.5 sm:mb-2">Layanan yang Diinginkan</label>
                   <div class="relative">
-                    <select id="client-service" class="w-full py-2.5 pr-8 bg-transparent border-b border-hairline focus:border-obsidian text-sm text-obsidian focus:outline-none transition-colors appearance-none cursor-pointer">
+                    <select id="client-service" class="w-full py-2.5 pr-8 bg-transparent border-b border-hairline focus:border-obsidian text-base sm:text-sm text-obsidian focus:outline-none transition-colors appearance-none cursor-pointer rounded-none">
                       <option value="Design & Build (Turnkey)">Design &amp; Build (Turnkey)</option>
                       <option value="Konsultasi & Desain DED">Konsultasi &amp; Desain DED</option>
                       <option value="Renovasi & Custom Interior">Renovasi &amp; Custom Interior</option>
@@ -741,15 +765,15 @@
                 </div>
               </div>
 
-              <div id="ai-audit-field" class="hidden p-5 bg-limestone/60 border-l-2 border-bronze space-y-2 panel-reveal">
+              <div id="ai-audit-field" class="hidden p-4 sm:p-5 bg-limestone/60 border-l-2 border-bronze space-y-2 panel-reveal">
                 <label for="ai-tool-source" class="block text-[10px] font-medium tracking-[0.2em] uppercase text-bronze">Deskripsi Referensi Visual AI</label>
                 <p class="text-xs text-muted font-light">Jelaskan elemen kunci dari gambar AI Anda (mis. tangga kantilever, dapur island batu alam, bukaan kaca penuh) untuk kami evaluasi kelayakan struktur dan biayanya.</p>
-                <input id="ai-tool-source" type="text" placeholder="Contoh: Ruang tamu double-height dengan dinding batu alam dan bukaan taman" class="w-full py-2 bg-transparent border-b border-hairline focus:border-obsidian text-sm text-obsidian focus:outline-none" />
+                <input id="ai-tool-source" type="text" placeholder="Contoh: Ruang tamu double-height dengan dinding batu alam dan bukaan taman" class="w-full py-2 bg-transparent border-b border-hairline focus:border-obsidian text-base sm:text-sm text-obsidian focus:outline-none rounded-none" />
               </div>
 
               <div>
-                <label for="client-notes" class="block text-[10px] font-medium tracking-[0.2em] uppercase text-muted mb-2">Catatan Ruang &amp; Target Waktu</label>
-                <textarea id="client-notes" rows="4" placeholder="Ceritakan gambaran proyek, luas area, atau preferensi suasana ruang Anda..." class="w-full py-2.5 bg-transparent border-b border-hairline focus:border-obsidian text-sm text-obsidian focus:outline-none transition-colors resize-none"></textarea>
+                <label for="client-notes" class="block text-[10px] font-medium tracking-[0.2em] uppercase text-muted mb-1.5 sm:mb-2">Catatan Ruang &amp; Target Waktu</label>
+                <textarea id="client-notes" rows="4" placeholder="Ceritakan gambaran proyek, luas area, atau preferensi suasana ruang Anda..." class="w-full py-2.5 bg-transparent border-b border-hairline focus:border-obsidian text-base sm:text-sm text-obsidian focus:outline-none transition-colors resize-none rounded-none"></textarea>
               </div>
 
               <div class="pt-2">
@@ -767,26 +791,26 @@
 
   <!-- UNDERSTATED FOOTER -->
   <footer class="bg-obsidian text-alabaster/70 border-t border-alabaster/10">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-alabaster/10">
-        <div class="flex items-start gap-4">
-          <svg viewBox="0 0 48 48" class="w-9 h-9 text-alabaster shrink-0 mt-0.5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-14">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 sm:pb-10 border-b border-alabaster/10">
+        <div class="flex items-start gap-3.5 sm:gap-4">
+          <svg viewBox="0 0 48 48" class="w-8 h-8 sm:w-9 sm:h-9 text-alabaster shrink-0 mt-0.5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M4 15V4h11M33 4h11v11M44 33v11H33M15 44H4V33" stroke="currentColor" stroke-width="1.35" />
             <path d="M9 11L15 17M39 11L33 17" stroke="currentColor" stroke-opacity="0.32" stroke-width="0.9" />
             <path d="M24 10.5L12.5 37.5h4.3l2.6-6.3h9.2l2.6 6.3h4.3L24 10.5zm-3.1 17.2L24 20.1l3.1 7.6h-6.2z" stroke="currentColor" stroke-width="1.35" />
             <line x1="17.5" y1="30.2" x2="30.5" y2="30.2" stroke="#C9AE8B" stroke-width="1.7" />
           </svg>
           <div>
-            <span id="footer-brand" class="block text-xs font-medium tracking-[0.28em] uppercase text-alabaster">ARSITECH STUDIO</span>
+            <span id="footer-brand" class="block text-xs font-medium tracking-[0.26em] uppercase text-alabaster">ARS-ITECH STUDIO</span>
             <p id="footer-tagline" class="text-xs text-alabaster/50 font-light mt-2 max-w-sm leading-relaxed"></p>
             <div id="footer-direct-contacts" class="hidden flex-wrap items-center gap-x-4 gap-y-1.5 mt-4 text-xs font-light text-alabaster/65 num-lining">
               <a id="footer-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden hover:text-bronzeLight transition-colors"></a>
               <span id="footer-contact-sep" class="hidden text-alabaster/25">&bull;</span>
-              <a id="footer-email-link" href="#" class="hidden hover:text-bronzeLight transition-colors"></a>
+              <a id="footer-email-link" href="#" class="hidden hover:text-bronzeLight transition-colors break-all"></a>
             </div>
           </div>
         </div>
-        <div class="flex flex-wrap gap-6 text-[11px] tracking-[0.16em] uppercase">
+        <div class="flex flex-wrap gap-x-5 gap-y-3 text-[11px] tracking-[0.16em] uppercase">
           <a href="#filosofi" class="hover:text-bronzeLight transition-colors">Filosofi</a>
           <a href="#ai-reality" class="hover:text-bronzeLight transition-colors">Melampaui AI</a>
           <a href="#portofolio" class="hover:text-bronzeLight transition-colors">Karya</a>
@@ -794,49 +818,49 @@
           <a href="#estimator" class="hover:text-bronzeLight transition-colors">Simulasi</a>
         </div>
       </div>
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-alabaster/40 font-light">
-        <span id="footer-copyright">&copy; 2026 ARSITECH STUDIO. Architecture, Interior &amp; Intelligent Build.</span>
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-alabaster/40 font-light">
+        <span id="footer-copyright">&copy; 2026 ARS-ITECH STUDIO. Architecture, Interior &amp; Intelligent Build.</span>
         <span>Presisi Rekayasa &bull; Kepekaan Ruang</span>
       </div>
     </div>
   </footer>
 
   <!-- GALLERY CASE STUDY MODAL WITH PREV/NEXT NAVIGATION -->
-  <div id="project-modal" class="hidden fixed inset-0 z-50 bg-obsidian/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div id="project-modal-card" class="bg-alabaster border border-hairline max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl panel-reveal">
+  <div id="project-modal" class="hidden fixed inset-0 z-50 bg-obsidian/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="project-modal-card" class="bg-alabaster border border-hairline max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl panel-reveal">
       <div class="relative">
-        <img id="modal-image" src="" alt="" class="w-full h-64 sm:h-80 object-cover" />
-        <button id="close-modal-btn" type="button" aria-label="Tutup detail proyek" class="absolute top-5 right-5 w-10 h-10 bg-obsidian/75 hover:bg-obsidian text-alabaster flex items-center justify-center transition-colors">
+        <img id="modal-image" src="" alt="" class="w-full h-52 sm:h-80 object-cover" />
+        <button id="close-modal-btn" type="button" aria-label="Tutup detail proyek" class="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 w-10 h-10 bg-obsidian/80 hover:bg-obsidian text-alabaster flex items-center justify-center transition-colors">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div class="p-7 sm:p-10 space-y-8">
+      <div class="p-5 sm:p-10 space-y-6 sm:space-y-8">
         <div>
-          <span id="modal-category" class="text-[10px] font-medium tracking-[0.24em] uppercase text-bronze"></span>
-          <h3 id="modal-title" class="font-editorial text-3xl sm:text-4xl font-normal text-obsidian mt-1.5"></h3>
-          <p id="modal-subtitle" class="text-sm text-muted font-light mt-2 leading-relaxed"></p>
+          <span id="modal-category" class="text-[10px] font-medium tracking-[0.22em] uppercase text-bronze"></span>
+          <h3 id="modal-title" class="font-editorial text-2xl sm:text-4xl font-normal text-obsidian mt-1.5"></h3>
+          <p id="modal-subtitle" class="text-xs sm:text-sm text-muted font-light mt-2 leading-relaxed"></p>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-5 py-5 border-y border-hairline text-xs num-lining">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5 py-4 sm:py-5 border-y border-hairline text-xs num-lining">
           <div>
-            <span class="block text-muted text-[10px] uppercase tracking-[0.18em]">Luas Area</span>
+            <span class="block text-muted text-[10px] uppercase tracking-[0.16em]">Luas Area</span>
             <span id="modal-area" class="text-obsidian font-medium mt-1 block"></span>
           </div>
           <div>
-            <span class="block text-muted text-[10px] uppercase tracking-[0.18em]">Durasi</span>
+            <span class="block text-muted text-[10px] uppercase tracking-[0.16em]">Durasi</span>
             <span id="modal-duration" class="text-obsidian font-medium mt-1 block"></span>
           </div>
           <div>
-            <span class="block text-muted text-[10px] uppercase tracking-[0.18em]">Lingkup</span>
+            <span class="block text-muted text-[10px] uppercase tracking-[0.16em]">Lingkup</span>
             <span id="modal-scope" class="text-obsidian font-medium mt-1 block"></span>
           </div>
           <div>
-            <span class="block text-muted text-[10px] uppercase tracking-[0.18em]">Lokasi</span>
+            <span class="block text-muted text-[10px] uppercase tracking-[0.16em]">Lokasi</span>
             <span id="modal-location" class="text-obsidian font-medium mt-1 block"></span>
           </div>
         </div>
 
-        <div class="grid sm:grid-cols-2 gap-8">
+        <div class="grid sm:grid-cols-2 gap-6 sm:gap-8">
           <div>
             <div class="text-[10px] font-medium uppercase tracking-[0.2em] text-muted mb-2">Tantangan Teknis</div>
             <p id="modal-challenge" class="text-xs sm:text-sm text-muted font-light leading-relaxed"></p>
@@ -852,9 +876,9 @@
           <div id="modal-materials" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pt-5 border-t border-hairline">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5 pt-5 border-t border-hairline">
           <!-- Prev / Next Case Study Switcher -->
-          <div id="modal-nav-controls" class="flex items-center gap-4 text-[11px] font-medium tracking-[0.16em] uppercase">
+          <div id="modal-nav-controls" class="flex items-center justify-between sm:justify-start gap-4 text-[11px] font-medium tracking-[0.14em] uppercase">
             <button id="modal-prev-btn" type="button" class="inline-flex items-center gap-1.5 text-muted hover:text-obsidian transition-colors" aria-label="Studi kasus sebelumnya">
               <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
               <span>Sebelumnya</span>
@@ -866,9 +890,9 @@
             </button>
           </div>
 
-          <div class="flex flex-wrap items-center justify-end gap-4">
-            <button id="modal-close-secondary" type="button" class="px-3 py-2.5 text-[11px] font-medium tracking-[0.18em] uppercase text-muted hover:text-obsidian transition-colors">Tutup</button>
-            <button id="modal-inquire-btn" type="button" class="inline-flex items-center gap-2.5 bg-obsidian hover:bg-bronze text-alabaster text-[11px] font-medium tracking-[0.18em] uppercase px-6 py-3 transition-colors">
+          <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 sm:gap-4">
+            <button id="modal-close-secondary" type="button" class="px-3 py-2.5 text-[11px] font-medium tracking-[0.18em] uppercase text-muted hover:text-obsidian transition-colors text-center">Tutup</button>
+            <button id="modal-inquire-btn" type="button" class="inline-flex items-center justify-center gap-2.5 bg-obsidian hover:bg-bronze text-alabaster text-[11px] font-medium tracking-[0.18em] uppercase px-6 py-3 transition-colors">
               <span>Diskusikan Konsep Serupa</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
             </button>
@@ -879,30 +903,30 @@
   </div>
 
   <!-- BRIEF CONFIRMATION MODAL -->
-  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-obsidian/85 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
-    <div class="bg-alabaster border border-hairline max-w-lg w-full p-7 sm:p-9 shadow-2xl panel-reveal">
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-obsidian/85 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="bg-alabaster border border-hairline max-w-lg w-full max-h-[92vh] overflow-y-auto p-5 sm:p-9 shadow-2xl panel-reveal">
       <span class="text-[10px] font-medium tracking-[0.24em] uppercase text-bronze">Konfirmasi Brief</span>
-      <h3 id="confirm-title" class="font-editorial text-3xl font-normal text-obsidian mt-2">Ringkasan Diskusi Anda Siap.</h3>
+      <h3 id="confirm-title" class="font-editorial text-2xl sm:text-3xl font-normal text-obsidian mt-2">Ringkasan Diskusi Anda Siap.</h3>
       <p id="confirm-desc" class="text-xs sm:text-sm text-muted font-light mt-2 leading-relaxed">
         Kirim langsung ringkasan ini ke WhatsApp studio kami atau salin untuk arsip korespondensi Anda.
       </p>
-      <pre id="confirm-summary-box" class="mt-5 p-4 bg-white border border-hairline text-xs text-obsidian whitespace-pre-wrap font-mono max-h-52 overflow-y-auto"></pre>
-      <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
-        <button id="copy-brief-btn" type="button" class="inline-flex items-center gap-2 border border-obsidian text-obsidian hover:bg-obsidian hover:text-alabaster text-[11px] font-medium tracking-[0.16em] uppercase px-4 py-2.5 transition-colors">
+      <pre id="confirm-summary-box" class="mt-4 sm:mt-5 p-3.5 sm:p-4 bg-white border border-hairline text-[11.5px] sm:text-xs text-obsidian whitespace-pre-wrap break-words font-mono max-h-48 sm:max-h-52 overflow-y-auto"></pre>
+      <div class="mt-5 sm:mt-6 flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-end gap-2.5 sm:gap-3">
+        <button id="close-confirm-btn" type="button" class="px-3 py-2.5 text-[11px] font-medium tracking-[0.16em] uppercase text-muted hover:text-obsidian transition-colors text-center">Tutup</button>
+        <button id="copy-brief-btn" type="button" class="inline-flex items-center justify-center gap-2 border border-obsidian text-obsidian hover:bg-obsidian hover:text-alabaster text-[11px] font-medium tracking-[0.16em] uppercase px-4 py-2.5 transition-colors">
           <i data-lucide="copy" class="w-3.5 h-3.5"></i>
           <span id="copy-brief-label">Salin</span>
         </button>
-        <a id="wa-send-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-obsidian hover:bg-bronze text-alabaster text-[11px] font-medium tracking-[0.16em] uppercase px-5 py-2.5 transition-colors">
+        <a id="wa-send-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-obsidian hover:bg-bronze text-alabaster text-[11px] font-medium tracking-[0.16em] uppercase px-5 py-3 sm:py-2.5 transition-colors">
           <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
           <span>Lanjutkan via WhatsApp</span>
         </a>
-        <button id="close-confirm-btn" type="button" class="px-3 py-2.5 text-[11px] font-medium tracking-[0.16em] uppercase text-muted hover:text-obsidian transition-colors">Tutup</button>
       </div>
     </div>
   </div>
 
   <!-- MINIMAL TOAST -->
-  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-obsidian text-alabaster border border-bronze/50 px-5 py-3.5 shadow-2xl text-xs font-light tracking-wide max-w-sm">
+  <div id="toast" class="hidden fixed bottom-5 left-4 right-4 sm:left-auto sm:right-6 z-50 bg-obsidian text-alabaster border border-bronze/50 px-5 py-3.5 shadow-2xl text-xs font-light tracking-wide sm:max-w-sm">
     <span id="toast-message"></span>
   </div>
 
@@ -916,10 +940,10 @@
     // DEFAULT FALLBACK DATA (OVERWRITTEN LIVE BY content/*.json FROM PAGES CMS)
     // ==============================
     let siteData = {
-      brandName: 'ARSITECH STUDIO',
+      brandName: 'ARS-ITECH STUDIO',
       brandMonogram: 'A',
       brandSubtitle: 'Architecture • Interior • Intelligent Build',
-      pageTitle: 'ARSITECH STUDIO — Architecture, Interior & Intelligent Build',
+      pageTitle: 'ARS-ITECH STUDIO — Architecture, Interior & Intelligent Build',
       heroEyebrow: 'Architecture • Interior • Intelligent Build',
       heroHeadlineLine1: 'AI Menghasilkan Gambar.',
       heroHeadlineLine2Before: 'Kami Mewujudkan ',
@@ -942,7 +966,7 @@
         serviceArea: 'Jabodetabek, Banten, Bandung, Bali, serta konsultasi desain jarak jauh di seluruh Indonesia.',
         initialSessionNote: 'Konsultasi 45 menit mencakup bedah potensi ruang, audit kelayakan referensi visual, dan peta jalan anggaran.',
         footerTagline: 'Arsitektur, desain interior, dan konstruksi terintegrasi. Menghadirkan ruang yang tenang, presisi, dan bertahan melampaui tren.',
-        copyright: '© 2026 ARSITECH STUDIO. Architecture, Interior & Intelligent Build.'
+        copyright: '© 2026 ARS-ITECH STUDIO. Architecture, Interior & Intelligent Build.'
       }
     };
 
@@ -985,6 +1009,7 @@
     let currentModalProject = null;
     let currentModalIdx = 0;
     let revealObserver = null;
+    let divisionsRendered = false;
 
     const estState = {
       type: 'residensial',
@@ -1021,7 +1046,7 @@
     }
 
     // ==============================
-    // PIXEL-EXACT BRAND LOCKUP ALIGNMENT
+    // PIXEL-EXACT BRAND LOCKUP ALIGNMENT (MOBILE & DESKTOP SAFE)
     // ==============================
     function alignBrandLockup() {
       const nameEl = document.getElementById('brand-name-nav');
@@ -1034,20 +1059,42 @@
 
       nameEl.style.letterSpacing = '';
       nameEl.style.marginRight = '0px';
+      nameEl.style.fontSize = '';
       subEl.style.letterSpacing = '';
       subEl.style.marginRight = '0px';
       subEl.style.fontSize = '';
 
-      const subRect = subEl.getBoundingClientRect();
+      // Kunci lebar maksimum di layar HP agar tidak pernah menabrak tombol menu
+      const maxWidth = window.innerWidth < 640 ? Math.max(150, window.innerWidth - 136) : 9999;
+
+      let subRect = subEl.getBoundingClientRect();
       if (subRect.width <= 0) return;
+
+      if (subRect.width > maxWidth) {
+        subEl.style.letterSpacing = '0.05em';
+        subRect = subEl.getBoundingClientRect();
+        if (subRect.width > maxWidth) {
+          const curSubSize = parseFloat(window.getComputedStyle(subEl).fontSize) || 7;
+          const ratio = (maxWidth / subRect.width) * 0.98;
+          subEl.style.fontSize = `${Math.max(5.5, curSubSize * ratio).toFixed(2)}px`;
+          subRect = subEl.getBoundingClientRect();
+        }
+      }
 
       const subTracking = parseFloat(window.getComputedStyle(subEl).letterSpacing) || 0;
       const targetWidth = subRect.width - subTracking;
 
       nameEl.style.letterSpacing = '0px';
-      const baseNameWidth = nameEl.getBoundingClientRect().width;
-      const gaps = nameText.length - 1;
+      let baseNameWidth = nameEl.getBoundingClientRect().width;
 
+      if (baseNameWidth > targetWidth) {
+        const curNameSize = parseFloat(window.getComputedStyle(nameEl).fontSize) || 12;
+        const ratio = (targetWidth / baseNameWidth) * 0.98;
+        nameEl.style.fontSize = `${Math.max(10, curNameSize * ratio).toFixed(2)}px`;
+        baseNameWidth = nameEl.getBoundingClientRect().width;
+      }
+
+      const gaps = nameText.length - 1;
       if (targetWidth > baseNameWidth && gaps > 0) {
         const spacing = (targetWidth - baseNameWidth) / gaps;
         nameEl.style.letterSpacing = `${spacing.toFixed(3)}px`;
@@ -1118,8 +1165,8 @@
             }
           });
         }, {
-          threshold: 0.12,
-          rootMargin: '0px 0px -36px 0px'
+          threshold: 0.08,
+          rootMargin: '0px 0px -24px 0px'
         });
       }
 
@@ -1164,7 +1211,7 @@
     // RENDER SITE IDENTITY, MANIFESTO & OFFICIAL CONTACTS
     // ==============================
     function renderSiteChrome() {
-      const brandName = siteData.brandName || 'ARSITECH STUDIO';
+      const brandName = siteData.brandName || 'ARS-ITECH STUDIO';
       if (siteData.pageTitle) document.title = siteData.pageTitle;
       document.getElementById('brand-name-nav').textContent = brandName;
       document.getElementById('brand-subtitle-nav').textContent = siteData.brandSubtitle || 'Architecture • Interior • Intelligent Build';
@@ -1186,8 +1233,8 @@
       document.getElementById('pillars-grid').innerHTML = (siteData.pillars || []).map((p, idx) => `
         <div class="reveal" style="transition-delay: ${idx * 80}ms">
           <span class="font-editorial text-2xl italic text-bronze">${escapeHtml(p.roman)}</span>
-          <h3 class="text-xs font-medium tracking-[0.18em] uppercase text-obsidian mt-3">${escapeHtml(p.title)}</h3>
-          <p class="text-xs text-muted leading-relaxed mt-2.5 font-light">${escapeHtml(p.description)}</p>
+          <h3 class="text-xs font-medium tracking-[0.18em] uppercase text-obsidian mt-2.5 sm:mt-3">${escapeHtml(p.title)}</h3>
+          <p class="text-xs text-muted leading-relaxed mt-2 sm:mt-2.5 font-light">${escapeHtml(p.description)}</p>
         </div>
       `).join('');
 
@@ -1269,8 +1316,37 @@
     }
 
     // ==============================
-    // RENDER: AI VS PRO DOSSIER
+    // RENDER: AI VS PRO DOSSIER (INLINE ACCORDION ON MOBILE, SPLIT ON DESKTOP)
     // ==============================
+    function buildAiDetailMarkup(active, isMobileInline) {
+      return `
+        <div class="panel-reveal bg-charcoal border border-alabaster/12 border-t-2 border-t-bronzeLight/60 ${isMobileInline ? 'p-5 space-y-5' : 'p-7 sm:p-10 space-y-8'}">
+          ${isMobileInline ? '' : `
+            <div class="pb-6 border-b border-alabaster/10">
+              <span class="text-[10px] font-medium tracking-[0.24em] uppercase text-bronzeLight">Kajian ${escapeHtml(active.roman)} &mdash; Realitas Lapangan</span>
+              <h3 class="font-editorial text-3xl sm:text-4xl font-normal text-alabaster mt-2">${escapeHtml(active.title)}</h3>
+            </div>
+          `}
+
+          <div class="grid md:grid-cols-2 gap-5 sm:gap-8">
+            <div class="space-y-2 sm:space-y-3">
+              <div class="text-[10px] font-medium tracking-[0.2em] uppercase text-alabaster/50">Batas Visual AI</div>
+              <p class="text-[13px] sm:text-sm text-alabaster/75 font-light leading-[1.75]">${escapeHtml(active.aiView)}</p>
+            </div>
+            <div class="space-y-2 sm:space-y-3 pt-4 md:pt-0 border-t md:border-t-0 md:border-l border-alabaster/10 md:pl-8">
+              <div class="text-[10px] font-medium tracking-[0.2em] uppercase text-bronzeLight">Rekayasa ${escapeHtml(siteData.brandName)}</div>
+              <p class="text-[13px] sm:text-sm text-alabaster/95 font-light leading-[1.75]">${escapeHtml(active.proEngineering)}</p>
+            </div>
+          </div>
+
+          <div class="pt-4 sm:pt-6 border-t border-alabaster/10 flex items-start sm:items-center gap-2.5 sm:gap-3 text-xs text-bronzeLight font-light">
+            <i data-lucide="file-text" class="w-4 h-4 shrink-0 mt-0.5 sm:mt-0"></i>
+            <span>${escapeHtml(active.studioNote)}</span>
+          </div>
+        </div>
+      `;
+    }
+
     function renderAiComparison() {
       const tabsEl = document.getElementById('ai-tabs');
       const detailEl = document.getElementById('ai-detail-panel');
@@ -1280,52 +1356,33 @@
       tabsEl.innerHTML = chapters.map(item => {
         const isActive = item.id === activeAiId;
         return `
-          <button
-            type="button"
-            role="tab"
-            aria-selected="${isActive}"
-            data-ai-id="${escapeHtml(item.id)}"
-            class="ai-tab-btn w-full text-left py-5 transition-all duration-300 flex items-baseline gap-4 ${
-              isActive
-                ? 'text-alabaster border-l-2 border-bronzeLight bg-alabaster/[0.04] pl-4 pr-3'
-                : 'text-alabaster/45 hover:text-alabaster/80 hover:bg-alabaster/[0.02] px-3'
-            }"
-          >
-            <span class="font-editorial italic text-lg w-6 shrink-0 ${isActive ? 'text-bronzeLight' : 'text-alabaster/30'}">${escapeHtml(item.roman)}.</span>
-            <div class="flex-1">
-              <div class="text-sm font-medium tracking-wide">${escapeHtml(item.title)}</div>
-              <div class="text-xs font-light mt-0.5 ${isActive ? 'text-alabaster/65' : 'text-alabaster/35'}">${escapeHtml(item.subtitle)}</div>
-            </div>
-            ${isActive ? '<span class="w-1.5 h-1.5 rounded-full bg-bronzeLight self-center shrink-0"></span>' : ''}
-          </button>
+          <div>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              data-ai-id="${escapeHtml(item.id)}"
+              class="ai-tab-btn w-full text-left py-4 sm:py-5 transition-all duration-300 flex items-baseline gap-3.5 sm:gap-4 ${
+                isActive
+                  ? 'text-alabaster border-l-2 border-bronzeLight bg-alabaster/[0.04] pl-3.5 sm:pl-4 pr-3'
+                  : 'text-alabaster/50 hover:text-alabaster/80 hover:bg-alabaster/[0.02] px-2.5 sm:px-3'
+              }"
+            >
+              <span class="font-editorial italic text-lg w-6 shrink-0 ${isActive ? 'text-bronzeLight' : 'text-alabaster/30'}">${escapeHtml(item.roman)}.</span>
+              <div class="flex-1 min-w-0">
+                <div class="text-sm font-medium tracking-wide">${escapeHtml(item.title)}</div>
+                <div class="text-xs font-light mt-0.5 ${isActive ? 'text-alabaster/65' : 'text-alabaster/35'}">${escapeHtml(item.subtitle)}</div>
+              </div>
+              <span class="hidden lg:inline-block w-1.5 h-1.5 rounded-full self-center shrink-0 ${isActive ? 'bg-bronzeLight' : 'bg-transparent'}"></span>
+              <i data-lucide="chevron-down" class="lg:hidden w-4 h-4 shrink-0 self-center transition-transform duration-300 ${isActive ? 'rotate-180 text-bronzeLight' : 'text-alabaster/35'}"></i>
+            </button>
+            ${isActive ? `<div class="lg:hidden pb-5 pt-2">${buildAiDetailMarkup(item, true)}</div>` : ''}
+          </div>
         `;
       }).join('');
 
       const active = chapters.find(x => x.id === activeAiId) || chapters[0];
-      detailEl.innerHTML = `
-        <div class="panel-reveal bg-charcoal border border-alabaster/12 border-t-2 border-t-bronzeLight/60 p-7 sm:p-10 space-y-8">
-          <div class="pb-6 border-b border-alabaster/10">
-            <span class="text-[10px] font-medium tracking-[0.24em] uppercase text-bronzeLight">Kajian ${escapeHtml(active.roman)} &mdash; Realitas Lapangan</span>
-            <h3 class="font-editorial text-3xl sm:text-4xl font-normal text-alabaster mt-2">${escapeHtml(active.title)}</h3>
-          </div>
-
-          <div class="grid md:grid-cols-2 gap-8">
-            <div class="space-y-3">
-              <div class="text-[10px] font-medium tracking-[0.22em] uppercase text-alabaster/50">Batas Visual AI</div>
-              <p class="text-sm text-alabaster/70 font-light leading-[1.8]">${escapeHtml(active.aiView)}</p>
-            </div>
-            <div class="space-y-3 md:border-l md:border-alabaster/10 md:pl-8">
-              <div class="text-[10px] font-medium tracking-[0.22em] uppercase text-bronzeLight">Rekayasa ${escapeHtml(siteData.brandName)}</div>
-              <p class="text-sm text-alabaster/95 font-light leading-[1.8]">${escapeHtml(active.proEngineering)}</p>
-            </div>
-          </div>
-
-          <div class="pt-6 border-t border-alabaster/10 flex items-center gap-3 text-xs text-bronzeLight font-light">
-            <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
-            <span>${escapeHtml(active.studioNote)}</span>
-          </div>
-        </div>
-      `;
+      detailEl.innerHTML = buildAiDetailMarkup(active, false);
 
       tabsEl.querySelectorAll('.ai-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1345,8 +1402,8 @@
       document.querySelectorAll('.portfolio-filter-btn').forEach(b => {
         const sel = b.dataset.filter === activeFilter;
         b.className = sel
-          ? 'portfolio-filter-btn text-obsidian border-b border-obsidian pb-1 transition-colors'
-          : 'portfolio-filter-btn text-muted hover:text-obsidian pb-1 transition-colors';
+          ? 'portfolio-filter-btn shrink-0 whitespace-nowrap text-obsidian border-b border-obsidian pb-1 transition-colors'
+          : 'portfolio-filter-btn shrink-0 whitespace-nowrap text-muted hover:text-obsidian pb-1 transition-colors';
       });
       renderPortfolio();
     }
@@ -1360,7 +1417,7 @@
 
       if (!items.length) {
         grid.innerHTML = `
-          <div class="md:col-span-2 py-16 px-6 border border-hairline bg-limestone/45 text-center space-y-4 panel-reveal">
+          <div class="md:col-span-2 py-12 sm:py-16 px-5 sm:px-6 border border-hairline bg-limestone/45 text-center space-y-4 panel-reveal">
             <span class="text-[10px] font-medium tracking-[0.24em] uppercase text-bronze">Arsip Privat Studio</span>
             <p class="font-editorial text-2xl sm:text-3xl text-obsidian font-normal">
               Dokumentasi karya kategori ini tersedia saat sesi konsultasi privat.
@@ -1384,16 +1441,16 @@
       grid.innerHTML = items.map((p, idx) => {
         const imgSrc = normalizeAssetPath(p.image);
         return isSingle ? `
-          <article class="group md:col-span-2 grid md:grid-cols-12 gap-8 lg:gap-12 items-center panel-reveal">
-            <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn md:col-span-7 block text-left overflow-hidden aspect-[4/3] bg-limestone cursor-pointer focus:outline-none">
+          <article class="group md:col-span-2 grid md:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center panel-reveal">
+            <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn md:col-span-7 block w-full text-left overflow-hidden aspect-[4/3] bg-limestone cursor-pointer focus:outline-none">
               <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)]" />
             </button>
-            <div class="md:col-span-5 space-y-4">
-              <div class="text-[11px] tracking-[0.18em] uppercase text-bronze num-lining">${escapeHtml(p.categoryLabel)} &bull; ${escapeHtml(p.location)} &bull; ${escapeHtml(p.area)}</div>
-              <h3 class="font-editorial text-3xl sm:text-4xl font-normal text-obsidian group-hover:text-bronze transition-colors duration-300">
+            <div class="md:col-span-5 space-y-3.5 sm:space-y-4">
+              <div class="text-[10.5px] sm:text-[11px] tracking-[0.16em] uppercase text-bronze num-lining">${escapeHtml(p.categoryLabel)} &bull; ${escapeHtml(p.location)} &bull; ${escapeHtml(p.area)}</div>
+              <h3 class="font-editorial text-2xl sm:text-4xl font-normal text-obsidian group-hover:text-bronze transition-colors duration-300">
                 <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn text-left">${escapeHtml(p.title)}</button>
               </h3>
-              <p class="text-sm text-muted font-light leading-relaxed">${escapeHtml(p.subtitle)}</p>
+              <p class="text-[13.5px] sm:text-sm text-muted font-light leading-relaxed">${escapeHtml(p.subtitle)}</p>
               <p class="text-xs text-obsidian/80 font-light leading-relaxed pt-2 border-t border-hairline">${escapeHtml(p.solution)}</p>
               <div class="pt-2">
                 <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn editorial-link inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.18em] uppercase text-obsidian hover:text-bronze pb-1 transition-colors">
@@ -1405,18 +1462,18 @@
           </article>
         ` : `
           <article class="group flex flex-col reveal" style="transition-delay: ${(idx % 2) * 110}ms">
-            <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn block text-left overflow-hidden aspect-[4/3] bg-limestone mb-5 cursor-pointer focus:outline-none">
+            <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn block w-full text-left overflow-hidden aspect-[4/3] bg-limestone mb-4 sm:mb-5 cursor-pointer focus:outline-none">
               <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)]" />
             </button>
-            <div class="flex items-baseline justify-between gap-4 text-[11px] tracking-[0.16em] uppercase text-muted num-lining">
-              <span>${escapeHtml(p.categoryLabel)} &bull; ${escapeHtml(p.location)}</span>
-              <span>${escapeHtml(p.area)}</span>
+            <div class="flex items-baseline justify-between gap-3 text-[10.5px] sm:text-[11px] tracking-[0.15em] uppercase text-muted num-lining">
+              <span class="truncate">${escapeHtml(p.categoryLabel)} &bull; ${escapeHtml(p.location)}</span>
+              <span class="shrink-0">${escapeHtml(p.area)}</span>
             </div>
-            <h3 class="font-editorial text-2xl sm:text-3xl font-normal text-obsidian mt-2 group-hover:text-bronze transition-colors duration-300">
+            <h3 class="font-editorial text-2xl sm:text-3xl font-normal text-obsidian mt-1.5 sm:mt-2 group-hover:text-bronze transition-colors duration-300">
               <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn text-left">${escapeHtml(p.title)}</button>
             </h3>
-            <p class="text-xs sm:text-sm text-muted font-light mt-2 leading-relaxed flex-1">${escapeHtml(p.subtitle)}</p>
-            <div class="mt-auto pt-4">
+            <p class="text-xs sm:text-sm text-muted font-light mt-1.5 sm:mt-2 leading-relaxed flex-1">${escapeHtml(p.subtitle)}</p>
+            <div class="mt-auto pt-3.5 sm:pt-4">
               <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn editorial-link inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.18em] uppercase text-obsidian hover:text-bronze pb-1 transition-colors">
                 <span>Lihat Studi Kasus</span>
                 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
@@ -1488,8 +1545,40 @@
     }
 
     // ==============================
-    // RENDER: PROCESS & DIVISIONS
+    // RENDER: PROCESS & DIVISIONS (INLINE ACCORDION ON MOBILE, SPLIT ON DESKTOP)
     // ==============================
+    function buildProcessDetailMarkup(active, isMobileInline) {
+      return `
+        <div class="panel-reveal ${isMobileInline ? 'bg-alabaster border border-hairline p-5 space-y-5' : 'space-y-7'}">
+          ${isMobileInline ? '' : `
+            <div class="pb-5 border-b border-hairline">
+              <span class="text-[10px] font-mono tracking-[0.22em] uppercase text-bronze">Tahap ${escapeHtml(active.num)} &bull; ${escapeHtml(active.duration)}</span>
+              <h3 class="font-editorial text-3xl font-normal text-obsidian mt-2">${escapeHtml(active.title)}</h3>
+            </div>
+          `}
+
+          <p class="text-[13px] sm:text-sm text-muted font-light leading-[1.75]">${escapeHtml(active.summary)}</p>
+
+          <div>
+            <div class="text-[10px] font-medium tracking-[0.2em] uppercase text-obsidian mb-3">Dokumen &amp; Output</div>
+            <ul class="space-y-2">
+              ${(active.deliverables || []).map(d => `
+                <li class="flex items-start gap-2.5 text-[13px] sm:text-sm text-obsidian font-light">
+                  <span class="w-1.5 h-1.5 rounded-full bg-bronze mt-2 shrink-0"></span>
+                  <span>${escapeHtml(d)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="pt-4 sm:pt-5 border-t border-hairline text-xs text-muted font-light">
+            <span class="uppercase tracking-[0.18em] text-[10px] text-bronze font-medium block mb-1">Titik Persetujuan Klien</span>
+            <span class="text-obsidian">${escapeHtml(active.gate)}</span>
+          </div>
+        </div>
+      `;
+    }
+
     function renderProcess() {
       const stepsEl = document.getElementById('process-steps');
       const detailEl = document.getElementById('process-detail');
@@ -1500,61 +1589,42 @@
       stepsEl.innerHTML = phases.map((phase, idx) => {
         const isActive = idx === activeProcessIdx;
         return `
-          <button
-            type="button"
-            data-phase-idx="${idx}"
-            class="process-step-btn w-full text-left py-4 px-2.5 transition-colors duration-300 flex items-baseline justify-between gap-4 ${
-              isActive ? 'text-obsidian bg-alabaster/60' : 'text-muted hover:text-obsidian'
-            }"
-          >
-            <div class="flex items-baseline gap-4">
-              <span class="font-mono text-[11px] ${isActive ? 'text-bronze font-medium' : 'text-muted/60'}">${escapeHtml(phase.num)}</span>
-              <div>
-                <div class="text-sm ${isActive ? 'font-medium' : 'font-normal'}">${escapeHtml(phase.title)}</div>
-                <div class="text-[11px] text-muted font-light mt-0.5">${escapeHtml(phase.duration)}</div>
+          <div>
+            <button
+              type="button"
+              data-phase-idx="${idx}"
+              class="process-step-btn w-full text-left py-4 px-2.5 transition-colors duration-300 flex items-baseline justify-between gap-3.5 ${
+                isActive ? 'text-obsidian bg-alabaster/70' : 'text-muted hover:text-obsidian'
+              }"
+            >
+              <div class="flex items-baseline gap-3.5 sm:gap-4 min-w-0">
+                <span class="font-mono text-[11px] shrink-0 ${isActive ? 'text-bronze font-medium' : 'text-muted/60'}">${escapeHtml(phase.num)}</span>
+                <div class="min-w-0">
+                  <div class="text-sm ${isActive ? 'font-medium' : 'font-normal'}">${escapeHtml(phase.title)}</div>
+                  <div class="text-[11px] text-muted font-light mt-0.5">${escapeHtml(phase.duration)}</div>
+                </div>
               </div>
-            </div>
-            <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0 self-center transition-opacity ${isActive ? 'opacity-100 text-bronze' : 'opacity-0'}"></i>
-          </button>
+              <i data-lucide="arrow-right" class="hidden lg:block w-3.5 h-3.5 shrink-0 self-center transition-opacity ${isActive ? 'opacity-100 text-bronze' : 'opacity-0'}"></i>
+              <i data-lucide="chevron-down" class="lg:hidden w-4 h-4 shrink-0 self-center transition-transform duration-300 ${isActive ? 'rotate-180 text-bronze' : 'text-muted/60'}"></i>
+            </button>
+            ${isActive ? `<div class="lg:hidden pb-5 pt-2">${buildProcessDetailMarkup(phase, true)}</div>` : ''}
+          </div>
         `;
       }).join('');
 
       const active = phases[activeProcessIdx];
-      detailEl.innerHTML = `
-        <div class="panel-reveal space-y-7">
-          <div class="pb-5 border-b border-hairline">
-            <span class="text-[10px] font-mono tracking-[0.22em] uppercase text-bronze">Tahap ${escapeHtml(active.num)} &bull; ${escapeHtml(active.duration)}</span>
-            <h3 class="font-editorial text-3xl font-normal text-obsidian mt-2">${escapeHtml(active.title)}</h3>
+      detailEl.innerHTML = buildProcessDetailMarkup(active, false);
+
+      if (!divisionsRendered) {
+        document.getElementById('divisions-grid').innerHTML = (processData.divisions || []).map((div, idx) => `
+          <div class="border-t border-obsidian/25 pt-5 reveal" style="transition-delay: ${idx * 80}ms">
+            <span class="text-[10px] font-mono tracking-[0.2em] uppercase text-bronze">${escapeHtml(div.code)}</span>
+            <h4 class="font-editorial text-2xl text-obsidian mt-2">${escapeHtml(div.title)}</h4>
+            <p class="text-xs text-muted leading-relaxed mt-2.5 sm:mt-3 font-light">${escapeHtml(div.description)}</p>
           </div>
-
-          <p class="text-sm text-muted font-light leading-[1.8]">${escapeHtml(active.summary)}</p>
-
-          <div>
-            <div class="text-[10px] font-medium tracking-[0.22em] uppercase text-obsidian mb-3.5">Dokumen &amp; Output</div>
-            <ul class="space-y-2.5">
-              ${(active.deliverables || []).map(d => `
-                <li class="flex items-start gap-3 text-sm text-obsidian font-light">
-                  <span class="w-1.5 h-1.5 rounded-full bg-bronze mt-2 shrink-0"></span>
-                  <span>${escapeHtml(d)}</span>
-                </li>
-              `).join('')}
-            </ul>
-          </div>
-
-          <div class="pt-5 border-t border-hairline text-xs text-muted font-light">
-            <span class="uppercase tracking-[0.18em] text-[10px] text-bronze font-medium block mb-1">Titik Persetujuan Klien</span>
-            <span class="text-obsidian">${escapeHtml(active.gate)}</span>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('divisions-grid').innerHTML = (processData.divisions || []).map((div, idx) => `
-        <div class="border-t border-obsidian/25 pt-5 reveal" style="transition-delay: ${idx * 80}ms">
-          <span class="text-[10px] font-mono tracking-[0.2em] uppercase text-bronze">${escapeHtml(div.code)}</span>
-          <h4 class="font-editorial text-2xl text-obsidian mt-2">${escapeHtml(div.title)}</h4>
-          <p class="text-xs text-muted leading-relaxed mt-3 font-light">${escapeHtml(div.description)}</p>
-        </div>
-      `).join('');
+        `).join('');
+        divisionsRendered = true;
+      }
 
       stepsEl.querySelectorAll('.process-step-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1619,9 +1689,9 @@
 
       document.getElementById('est-breakdown-list').innerHTML = breakdown.map(b => `
         <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-alabaster/80">
+          <div class="flex items-center justify-between gap-2 text-alabaster/80">
             <span>${b.label}</span>
-            <span class="font-mono text-bronzeLight num-lining">${b.pct}%</span>
+            <span class="font-mono text-bronzeLight num-lining shrink-0">${b.pct}%</span>
           </div>
           <div class="w-full h-[2px] bg-alabaster/10 overflow-hidden">
             <div class="h-full bg-bronzeLight/80 transition-all duration-500" style="width: ${b.pct}%"></div>
@@ -1644,15 +1714,15 @@
       const serviceSelect = document.getElementById('client-service');
 
       if (mode === 'ai') {
-        tabAi.className = 'pb-3 text-[11px] font-medium tracking-[0.18em] uppercase text-obsidian border-b-2 border-obsidian transition-colors';
-        tabProyek.className = 'pb-3 text-[11px] font-medium tracking-[0.18em] uppercase text-muted hover:text-obsidian border-b-2 border-transparent transition-colors';
+        tabAi.className = 'pb-3 text-[10.5px] sm:text-[11px] font-medium tracking-[0.16em] sm:tracking-[0.18em] uppercase text-obsidian border-b-2 border-obsidian transition-colors whitespace-nowrap';
+        tabProyek.className = 'pb-3 text-[10.5px] sm:text-[11px] font-medium tracking-[0.16em] sm:tracking-[0.18em] uppercase text-muted hover:text-obsidian border-b-2 border-transparent transition-colors whitespace-nowrap';
         aiField.classList.remove('hidden');
         modeInput.value = 'Audit Referensi AI';
         submitLabel.textContent = 'Ajukan Audit Referensi AI';
         serviceSelect.value = 'Audit Kelayakan Referensi AI';
       } else {
-        tabProyek.className = 'pb-3 text-[11px] font-medium tracking-[0.18em] uppercase text-obsidian border-b-2 border-obsidian transition-colors';
-        tabAi.className = 'pb-3 text-[11px] font-medium tracking-[0.18em] uppercase text-muted hover:text-obsidian border-b-2 border-transparent transition-colors';
+        tabProyek.className = 'pb-3 text-[10.5px] sm:text-[11px] font-medium tracking-[0.16em] sm:tracking-[0.18em] uppercase text-obsidian border-b-2 border-obsidian transition-colors whitespace-nowrap';
+        tabAi.className = 'pb-3 text-[10.5px] sm:text-[11px] font-medium tracking-[0.16em] sm:tracking-[0.18em] uppercase text-muted hover:text-obsidian border-b-2 border-transparent transition-colors whitespace-nowrap';
         aiField.classList.add('hidden');
         modeInput.value = 'Brief Proyek Baru';
         submitLabel.textContent = 'Susun Ringkasan Brief';
@@ -1772,8 +1842,8 @@
           document.querySelectorAll('.est-scope-btn').forEach(b => {
             const sel = b.dataset.scope === estState.scope;
             b.className = sel
-              ? 'est-scope-btn text-left p-5 border border-obsidian bg-limestone/80 transition-colors'
-              : 'est-scope-btn text-left p-5 border border-hairline bg-transparent hover:border-obsidian transition-colors';
+              ? 'est-scope-btn text-left p-4 sm:p-5 border border-obsidian bg-limestone/80 transition-colors'
+              : 'est-scope-btn text-left p-4 sm:p-5 border border-hairline bg-transparent hover:border-obsidian transition-colors';
           });
           calculateEstimate();
         });
