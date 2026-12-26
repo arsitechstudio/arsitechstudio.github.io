@@ -86,11 +86,11 @@
     }
 
     #site-header.header-over-hero {
-      background: linear-gradient(180deg, rgba(18, 18, 16, 0.68) 0%, rgba(18, 18, 16, 0.24) 70%, rgba(18, 18, 16, 0) 100%);
+      background: linear-gradient(180deg, rgba(18, 18, 16, 0.72) 0%, rgba(18, 18, 16, 0.28) 70%, rgba(18, 18, 16, 0) 100%);
       border-bottom: 1px solid transparent;
       --brand-ink: #F6F4EF;
       --brand-accent: #C9AE8B;
-      --brand-sub: rgba(246, 244, 239, 0.72);
+      --brand-sub: rgba(246, 244, 239, 0.74);
     }
 
     #site-header.header-scrolled {
@@ -127,7 +127,7 @@
     }
 
     #site-header.header-over-hero .nav-link {
-      color: rgba(246, 244, 239, 0.75);
+      color: rgba(246, 244, 239, 0.78);
     }
     #site-header.header-over-hero .nav-link:hover {
       color: #F6F4EF;
@@ -394,7 +394,9 @@
         alt="Ruang tamu arsitektur modern tropis dengan plafon kayu jati dan dinding batu travertine"
         class="hero-img-settle absolute inset-0 w-full h-full object-cover object-center opacity-80"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-obsidian/92 via-obsidian/42 to-obsidian/35"></div>
+      <!-- Enhanced Two-Layer Scrim for Crisp Text Contrast -->
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/52 to-obsidian/35"></div>
+      <div class="absolute inset-0 bg-gradient-to-l from-obsidian/45 via-obsidian/10 to-transparent"></div>
 
       <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full">
         <div class="grid lg:grid-cols-12 gap-8 items-end">
@@ -409,7 +411,7 @@
           </div>
 
           <div class="lg:col-span-4 lg:pb-1.5 space-y-6 reveal reveal-delay-1">
-            <p id="hero-summary" class="text-alabaster/80 text-sm leading-relaxed font-light">
+            <p id="hero-summary" class="text-alabaster/90 text-sm leading-relaxed font-light">
               Studio perencanaan hingga konstruksi interior satu pintu. Menerjemahkan visi arsitektural—termasuk referensi AI Anda—menjadi ruang nyata yang terukur secara struktur, iklim tropis, dan anggaran.
             </p>
             <div class="flex flex-wrap items-center gap-5">
@@ -417,7 +419,7 @@
                 <span>Bedah Realitas AI</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
               </a>
-              <a href="#portofolio" class="text-[11px] font-medium tracking-[0.18em] uppercase text-alabaster/85 hover:text-bronzeLight border-b border-alabaster/40 hover:border-bronzeLight pb-1 transition-colors duration-300">
+              <a href="#portofolio" class="text-[11px] font-medium tracking-[0.18em] uppercase text-alabaster/90 hover:text-bronzeLight border-b border-alabaster/45 hover:border-bronzeLight pb-1 transition-colors duration-300">
                 Lihat Karya
               </a>
             </div>
@@ -529,7 +531,7 @@
 
         <div class="mt-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div class="lg:col-span-5 divide-y divide-obsidian/12 border-y border-obsidian/12 reveal" id="process-steps"></div>
-          <div class="lg:col-span-7 bg-alabaster border border-hairline p-8 sm:p-10 shadow-[0_1px_24px_rgba(18,18,16,0.03)] reveal reveal-delay-1" id="process-detail"></div>
+          <div class="lg:col-span-7 lg:sticky lg:top-28 bg-alabaster border border-hairline p-8 sm:p-10 shadow-[0_1px_24px_rgba(18,18,16,0.03)] reveal reveal-delay-1" id="process-detail"></div>
         </div>
 
         <div class="mt-20 pt-14 border-t border-obsidian/15">
@@ -799,9 +801,9 @@
     </div>
   </footer>
 
-  <!-- GALLERY CASE STUDY MODAL -->
+  <!-- GALLERY CASE STUDY MODAL WITH PREV/NEXT NAVIGATION -->
   <div id="project-modal" class="hidden fixed inset-0 z-50 bg-obsidian/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="bg-alabaster border border-hairline max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl panel-reveal">
+    <div id="project-modal-card" class="bg-alabaster border border-hairline max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl panel-reveal">
       <div class="relative">
         <img id="modal-image" src="" alt="" class="w-full h-64 sm:h-80 object-cover" />
         <button id="close-modal-btn" type="button" aria-label="Tutup detail proyek" class="absolute top-5 right-5 w-10 h-10 bg-obsidian/75 hover:bg-obsidian text-alabaster flex items-center justify-center transition-colors">
@@ -850,12 +852,27 @@
           <div id="modal-materials" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-end gap-4 pt-4 border-t border-hairline">
-          <button id="modal-close-secondary" type="button" class="px-4 py-2.5 text-[11px] font-medium tracking-[0.18em] uppercase text-muted hover:text-obsidian transition-colors">Tutup</button>
-          <button id="modal-inquire-btn" type="button" class="inline-flex items-center gap-2.5 bg-obsidian hover:bg-bronze text-alabaster text-[11px] font-medium tracking-[0.18em] uppercase px-6 py-3 transition-colors">
-            <span>Diskusikan Konsep Serupa</span>
-            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-          </button>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pt-5 border-t border-hairline">
+          <!-- Prev / Next Case Study Switcher -->
+          <div id="modal-nav-controls" class="flex items-center gap-4 text-[11px] font-medium tracking-[0.16em] uppercase">
+            <button id="modal-prev-btn" type="button" class="inline-flex items-center gap-1.5 text-muted hover:text-obsidian transition-colors" aria-label="Studi kasus sebelumnya">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+              <span>Sebelumnya</span>
+            </button>
+            <span id="modal-counter" class="font-mono text-[10px] text-bronze num-lining">01 / 04</span>
+            <button id="modal-next-btn" type="button" class="inline-flex items-center gap-1.5 text-muted hover:text-obsidian transition-colors" aria-label="Studi kasus berikutnya">
+              <span>Berikutnya</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-4">
+            <button id="modal-close-secondary" type="button" class="px-3 py-2.5 text-[11px] font-medium tracking-[0.18em] uppercase text-muted hover:text-obsidian transition-colors">Tutup</button>
+            <button id="modal-inquire-btn" type="button" class="inline-flex items-center gap-2.5 bg-obsidian hover:bg-bronze text-alabaster text-[11px] font-medium tracking-[0.18em] uppercase px-6 py-3 transition-colors">
+              <span>Diskusikan Konsep Serupa</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -961,6 +978,7 @@
     let activeFilter = 'all';
     let activeProcessIdx = 0;
     let currentModalProject = null;
+    let currentModalIdx = 0;
     let revealObserver = null;
 
     const estState = {
@@ -1313,6 +1331,17 @@
     // ==============================
     // RENDER: PORTFOLIO GALLERY
     // ==============================
+    function setPortfolioFilter(filterValue) {
+      activeFilter = filterValue;
+      document.querySelectorAll('.portfolio-filter-btn').forEach(b => {
+        const sel = b.dataset.filter === activeFilter;
+        b.className = sel
+          ? 'portfolio-filter-btn text-obsidian border-b border-obsidian pb-1 transition-colors'
+          : 'portfolio-filter-btn text-muted hover:text-obsidian pb-1 transition-colors';
+      });
+      renderPortfolio();
+    }
+
     function renderPortfolio() {
       const grid = document.getElementById('portfolio-grid');
       const allProjects = portfolioData.projects || [];
@@ -1320,13 +1349,35 @@
         ? allProjects
         : allProjects.filter(p => p.category === activeFilter);
 
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="md:col-span-2 py-16 px-6 border border-hairline bg-limestone/45 text-center space-y-4 panel-reveal">
+            <span class="text-[10px] font-medium tracking-[0.24em] uppercase text-bronze">Arsip Privat Studio</span>
+            <p class="font-editorial text-2xl sm:text-3xl text-obsidian font-normal">
+              Dokumentasi karya kategori ini tersedia saat sesi konsultasi privat.
+            </p>
+            <p class="text-xs sm:text-sm text-muted font-light max-w-md mx-auto">
+              Sebagian proyek kami dijaga kerahasiaannya atas permintaan pemilik ruang.
+            </p>
+            <div class="pt-2">
+              <button id="reset-portfolio-filter-btn" type="button" class="inline-flex items-center gap-2 border border-obsidian text-obsidian hover:bg-obsidian hover:text-alabaster text-[11px] font-medium tracking-[0.18em] uppercase px-6 py-2.5 transition-colors">
+                <span>Lihat Semua Karya</span>
+              </button>
+            </div>
+          </div>
+        `;
+        const resetBtn = document.getElementById('reset-portfolio-filter-btn');
+        if (resetBtn) resetBtn.addEventListener('click', () => setPortfolioFilter('all'));
+        return;
+      }
+
       const isSingle = items.length === 1;
       grid.innerHTML = items.map((p, idx) => {
         const imgSrc = normalizeAssetPath(p.image);
         return isSingle ? `
           <article class="group md:col-span-2 grid md:grid-cols-12 gap-8 lg:gap-12 items-center panel-reveal">
             <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn md:col-span-7 block text-left overflow-hidden aspect-[4/3] bg-limestone cursor-pointer focus:outline-none">
-              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)]" />
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)]" />
             </button>
             <div class="md:col-span-5 space-y-4">
               <div class="text-[11px] tracking-[0.18em] uppercase text-bronze num-lining">${escapeHtml(p.categoryLabel)} &bull; ${escapeHtml(p.location)} &bull; ${escapeHtml(p.area)}</div>
@@ -1346,7 +1397,7 @@
         ` : `
           <article class="group flex flex-col reveal" style="transition-delay: ${(idx % 2) * 110}ms">
             <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn block text-left overflow-hidden aspect-[4/3] bg-limestone mb-5 cursor-pointer focus:outline-none">
-              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)]" />
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)]" />
             </button>
             <div class="flex items-baseline justify-between gap-4 text-[11px] tracking-[0.16em] uppercase text-muted num-lining">
               <span>${escapeHtml(p.categoryLabel)} &bull; ${escapeHtml(p.location)}</span>
@@ -1374,9 +1425,11 @@
       initScrollReveal();
     }
 
-    function openProjectModal(projectId) {
-      const project = (portfolioData.projects || []).find(p => p.id === projectId);
-      if (!project) return;
+    function populateProjectModal(idx) {
+      const projects = portfolioData.projects || [];
+      if (!projects.length) return;
+      currentModalIdx = (idx + projects.length) % projects.length;
+      const project = projects[currentModalIdx];
       currentModalProject = project;
 
       document.getElementById('modal-image').src = normalizeAssetPath(project.image);
@@ -1395,9 +1448,29 @@
         `<span class="px-3 py-1.5 text-xs font-light border border-hairline bg-white text-obsidian">${escapeHtml(m)}</span>`
       ).join('');
 
+      const navControls = document.getElementById('modal-nav-controls');
+      if (projects.length <= 1) {
+        navControls.classList.add('hidden');
+      } else {
+        navControls.classList.remove('hidden');
+        const curStr = String(currentModalIdx + 1).padStart(2, '0');
+        const totStr = String(projects.length).padStart(2, '0');
+        document.getElementById('modal-counter').textContent = `${curStr} / ${totStr}`;
+      }
+
+      const card = document.getElementById('project-modal-card');
+      if (card) card.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function openProjectModal(projectId) {
+      const projects = portfolioData.projects || [];
+      const idx = projects.findIndex(p => p.id === projectId);
+      if (idx === -1) return;
+
+      populateProjectModal(idx);
       document.getElementById('project-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
-      lucide.createIcons();
     }
 
     function closeProjectModal() {
@@ -1650,21 +1723,14 @@
 
       // Portfolio filters
       document.querySelectorAll('.portfolio-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeFilter = btn.dataset.filter;
-          document.querySelectorAll('.portfolio-filter-btn').forEach(b => {
-            const sel = b.dataset.filter === activeFilter;
-            b.className = sel
-              ? 'portfolio-filter-btn text-obsidian border-b border-obsidian pb-1 transition-colors'
-              : 'portfolio-filter-btn text-muted hover:text-obsidian pb-1 transition-colors';
-          });
-          renderPortfolio();
-        });
+        btn.addEventListener('click', () => setPortfolioFilter(btn.dataset.filter));
       });
 
-      // Modal events
+      // Modal events + Prev/Next
       document.getElementById('close-modal-btn').addEventListener('click', closeProjectModal);
       document.getElementById('modal-close-secondary').addEventListener('click', closeProjectModal);
+      document.getElementById('modal-prev-btn').addEventListener('click', () => populateProjectModal(currentModalIdx - 1));
+      document.getElementById('modal-next-btn').addEventListener('click', () => populateProjectModal(currentModalIdx + 1));
       document.getElementById('project-modal').addEventListener('click', (e) => {
         if (e.target.id === 'project-modal') closeProjectModal();
       });
@@ -1792,11 +1858,16 @@
       });
 
       document.addEventListener('keydown', (e) => {
+        const isModalOpen = !document.getElementById('project-modal').classList.contains('hidden');
         if (e.key === 'Escape') {
           closeMobileDrawer();
           closeProjectModal();
           document.getElementById('confirm-modal').classList.add('hidden');
           document.body.style.overflow = '';
+        } else if (isModalOpen && e.key === 'ArrowLeft') {
+          populateProjectModal(currentModalIdx - 1);
+        } else if (isModalOpen && e.key === 'ArrowRight') {
+          populateProjectModal(currentModalIdx + 1);
         }
       });
 
