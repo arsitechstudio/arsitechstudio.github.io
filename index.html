@@ -300,13 +300,9 @@
         <a href="#hero" class="flex items-center gap-3.5 group shrink-0" aria-label="ARSITECH STUDIO Beranda">
           <span class="w-9 h-9 flex items-center justify-center shrink-0 brand-ink">
             <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <!-- Open-corner architectural frame -->
               <path d="M4 15V4h11M33 4h11v11M44 33v11H33M15 44H4V33" stroke="currentColor" stroke-width="1.35" />
-              <!-- Subtle spatial perspective guide -->
               <path d="M9 11L15 17M39 11L33 17" stroke="currentColor" stroke-opacity="0.32" stroke-width="0.9" />
-              <!-- Sculpted geometric A -->
               <path d="M24 10.5L12.5 37.5h4.3l2.6-6.3h9.2l2.6 6.3h4.3L24 10.5zm-3.1 17.2L24 20.1l3.1 7.6h-6.2z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="miter" />
-              <!-- Warm bronze architectural crossbar accent -->
               <line x1="17.5" y1="30.2" x2="30.5" y2="30.2" class="brand-accent-stroke" stroke-width="1.7" />
             </svg>
           </span>
@@ -340,7 +336,6 @@
 
   <!-- FULL-SCREEN OBSIDIAN MOBILE DRAWER -->
   <div id="mobile-drawer" class="fixed inset-0 z-50 lg:hidden bg-obsidian text-alabaster flex flex-col justify-between px-6 sm:px-10 py-6" role="dialog" aria-modal="true" aria-label="Menu navigasi mobile">
-    <!-- Top Bar -->
     <div class="flex items-center justify-between pb-5 border-b border-alabaster/12">
       <a href="#hero" class="mobile-nav-link flex items-center gap-3">
         <svg viewBox="0 0 48 48" class="w-8 h-8 text-alabaster" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -355,7 +350,6 @@
       </button>
     </div>
 
-    <!-- Editorial Navigation Links -->
     <nav class="my-auto py-8 space-y-5" aria-label="Navigasi mobile">
       <a href="#filosofi" class="mobile-nav-link drawer-item flex items-baseline gap-4 group" style="transition-delay: 60ms">
         <span class="font-mono text-[11px] text-bronzeLight/80">01</span>
@@ -379,7 +373,6 @@
       </a>
     </nav>
 
-    <!-- Bottom CTA & Signature -->
     <div class="drawer-item pt-6 border-t border-alabaster/12 space-y-4" style="transition-delay: 310ms">
       <button id="mobile-audit-btn" type="button" class="w-full py-4 bg-alabaster hover:bg-bronzeLight text-obsidian text-[11px] font-medium tracking-[0.2em] uppercase transition-colors flex items-center justify-center gap-2.5">
         <span>Jadwalkan Konsultasi Privat</span>
@@ -676,11 +669,29 @@
             <div class="mt-10 pt-8 border-t border-obsidian/15 space-y-5 text-xs">
               <div>
                 <span class="block text-[10px] tracking-[0.2em] uppercase text-bronze">Wilayah Layanan</span>
-                <p id="contact-service-area" class="text-obsidian mt-1 font-light"></p>
+                <p id="contact-service-area" class="text-obsidian mt-1 font-light leading-relaxed"></p>
               </div>
               <div>
                 <span class="block text-[10px] tracking-[0.2em] uppercase text-bronze">Sesi Awal</span>
-                <p id="contact-session-note" class="text-obsidian mt-1 font-light"></p>
+                <p id="contact-session-note" class="text-obsidian mt-1 font-light leading-relaxed"></p>
+              </div>
+
+              <!-- Direct Studio Contact Channels (Synced from Pages CMS) -->
+              <div id="direct-contact-block" class="pt-5 border-t border-obsidian/12 grid sm:grid-cols-2 gap-5">
+                <div id="contact-wa-wrap" class="hidden">
+                  <span class="block text-[10px] tracking-[0.2em] uppercase text-bronze">WhatsApp Studio</span>
+                  <a id="contact-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1.5 text-obsidian hover:text-bronze mt-1.5 font-normal num-lining transition-colors">
+                    <span id="contact-wa-text"></span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-bronze transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                  </a>
+                </div>
+                <div id="contact-email-wrap" class="hidden">
+                  <span class="block text-[10px] tracking-[0.2em] uppercase text-bronze">Email Resmi</span>
+                  <a id="contact-email-link" href="#" class="group inline-flex items-center gap-1.5 text-obsidian hover:text-bronze mt-1.5 font-normal break-all transition-colors">
+                    <span id="contact-email-text"></span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-bronze shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -766,6 +777,11 @@
           <div>
             <span id="footer-brand" class="block text-xs font-medium tracking-[0.28em] uppercase text-alabaster">ARSITECH STUDIO</span>
             <p id="footer-tagline" class="text-xs text-alabaster/50 font-light mt-2 max-w-sm leading-relaxed"></p>
+            <div id="footer-direct-contacts" class="hidden flex-wrap items-center gap-x-4 gap-y-1.5 mt-4 text-xs font-light text-alabaster/65 num-lining">
+              <a id="footer-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden hover:text-bronzeLight transition-colors"></a>
+              <span id="footer-contact-sep" class="hidden text-alabaster/25">&bull;</span>
+              <a id="footer-email-link" href="#" class="hidden hover:text-bronzeLight transition-colors"></a>
+            </div>
           </div>
         </div>
         <div class="flex flex-wrap gap-6 text-[11px] tracking-[0.16em] uppercase">
@@ -968,6 +984,19 @@
         .replace(/"/g, '&quot;');
     }
 
+    function formatPhoneDisplay(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('62') && digits.length >= 10) {
+        const rest = digits.slice(2);
+        const p1 = rest.slice(0, 3);
+        const p2 = rest.slice(3, 7);
+        const p3 = rest.slice(7);
+        return `+62 ${p1}-${p2}${p3 ? '-' + p3 : ''}`;
+      }
+      return `+${digits}`;
+    }
+
     // ==============================
     // PIXEL-EXACT BRAND LOCKUP ALIGNMENT
     // ==============================
@@ -976,7 +1005,6 @@
       const subEl = document.getElementById('brand-subtitle-nav');
       if (!nameEl || !subEl) return;
 
-      // Reset before measuring
       nameEl.style.letterSpacing = '';
       subEl.style.letterSpacing = '';
       subEl.style.fontSize = '';
@@ -985,11 +1013,9 @@
       const subText = (subEl.textContent || '').trim();
       if (!nameWidth || subText.length < 2) return;
 
-      // Measure natural subtitle width with 0 letter-spacing
       subEl.style.letterSpacing = '0px';
       let baseSubWidth = subEl.getBoundingClientRect().width;
 
-      // Scale font-size down slightly if subtitle is naturally wider than title
       if (baseSubWidth > nameWidth) {
         const currentSize = parseFloat(window.getComputedStyle(subEl).fontSize) || 8.5;
         const ratio = (nameWidth / baseSubWidth) * 0.985;
@@ -1110,11 +1136,12 @@
     }
 
     // ==============================
-    // RENDER SITE IDENTITY & MANIFESTO
+    // RENDER SITE IDENTITY, MANIFESTO & OFFICIAL CONTACTS
     // ==============================
     function renderSiteChrome() {
+      const brandName = siteData.brandName || 'ARSITECH STUDIO';
       if (siteData.pageTitle) document.title = siteData.pageTitle;
-      document.getElementById('brand-name-nav').textContent = siteData.brandName || 'ARSITECH STUDIO';
+      document.getElementById('brand-name-nav').textContent = brandName;
       document.getElementById('brand-subtitle-nav').textContent = siteData.brandSubtitle || 'Architecture • Interior • Intelligent Build';
       document.getElementById('hero-eyebrow').textContent = siteData.heroEyebrow || 'Architecture • Interior • Intelligent Build';
       document.getElementById('hero-headline').innerHTML =
@@ -1143,10 +1170,61 @@
       const contact = siteData.contact || {};
       document.getElementById('contact-service-area').textContent = contact.serviceArea || '';
       document.getElementById('contact-session-note').textContent = contact.initialSessionNote || '';
-      document.getElementById('footer-brand').textContent = siteData.brandName || 'ARSITECH STUDIO';
+      document.getElementById('footer-brand').textContent = brandName;
       document.getElementById('footer-tagline').textContent = contact.footerTagline || '';
       document.getElementById('footer-copyright').textContent = contact.copyright || '';
       document.getElementById('est-disclaimer').textContent = estimatorData.disclaimer || '';
+
+      // Render Official WhatsApp & Email in Section 06 and Footer
+      const waDigits = String(contact.whatsappNumber || '').replace(/\D/g, '');
+      const emailAddr = String(contact.email || '').trim();
+      const waGreeting = encodeURIComponent(`Halo ${brandName}, saya ingin berdiskusi mengenai rencana proyek arsitektur/interior.`);
+
+      const waWrap = document.getElementById('contact-wa-wrap');
+      const waLink = document.getElementById('contact-wa-link');
+      const waText = document.getElementById('contact-wa-text');
+      const emailWrap = document.getElementById('contact-email-wrap');
+      const emailLink = document.getElementById('contact-email-link');
+      const emailText = document.getElementById('contact-email-text');
+      const directBlock = document.getElementById('direct-contact-block');
+
+      const footerContacts = document.getElementById('footer-direct-contacts');
+      const footerWa = document.getElementById('footer-wa-link');
+      const footerSep = document.getElementById('footer-contact-sep');
+      const footerEmail = document.getElementById('footer-email-link');
+
+      if (waDigits) {
+        const displayPhone = formatPhoneDisplay(waDigits);
+        const waHref = `https://wa.me/${waDigits}?text=${waGreeting}`;
+        waLink.href = waHref;
+        waText.textContent = displayPhone;
+        waWrap.classList.remove('hidden');
+
+        footerWa.href = waHref;
+        footerWa.textContent = displayPhone;
+        footerWa.classList.remove('hidden');
+      }
+
+      if (emailAddr) {
+        const mailHref = `mailto:${emailAddr}`;
+        emailLink.href = mailHref;
+        emailText.textContent = emailAddr;
+        emailWrap.classList.remove('hidden');
+
+        footerEmail.href = mailHref;
+        footerEmail.textContent = emailAddr;
+        footerEmail.classList.remove('hidden');
+      }
+
+      if (!waDigits && !emailAddr) {
+        directBlock.classList.add('hidden');
+      } else {
+        footerContacts.classList.remove('hidden');
+        footerContacts.classList.add('flex');
+        if (waDigits && emailAddr) {
+          footerSep.classList.remove('hidden');
+        }
+      }
 
       requestAnimationFrame(alignBrandLockup);
     }
@@ -1533,7 +1611,6 @@
     // INIT
     // ==============================
     document.addEventListener('DOMContentLoaded', async () => {
-      // Trigger hero subtle zoom settle
       requestAnimationFrame(() => {
         const heroImg = document.getElementById('hero-image');
         if (heroImg) heroImg.classList.add('is-loaded');
@@ -1549,7 +1626,6 @@
       initScrollSpy();
       initScrollReveal();
 
-      // Ensure brand lockup stays pixel-aligned after fonts load and resize
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(alignBrandLockup);
       }
