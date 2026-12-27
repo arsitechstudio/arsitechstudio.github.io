@@ -49,6 +49,11 @@ content:
       - name: heroImage
         label: Foto Utama Hero
         type: image
+      - name: heroSlides
+        label: "Foto Hero Tambahan (Opsional — aktifkan slideshow halus dengan tombol Pause/Play)"
+        type: image
+        options:
+          multiple: true
       - name: manifestoTitle
         label: Judul Bagian Filosofi / Manifesto
         type: string
@@ -134,6 +139,15 @@ content:
           - name: year
             label: Tahun Proyek (mis. 2026)
             type: string
+          - name: status
+            label: Status Proyek
+            type: select
+            options:
+              values:
+                - { value: Terbangun, label: Terbangun }
+                - { value: Dalam Konstruksi, label: Dalam Konstruksi }
+                - { value: Tahap Desain, label: Tahap Desain }
+                - { value: Studi Konsep, label: Studi Konsep }
           - name: location
             label: Lokasi Proyek
             type: string
@@ -201,6 +215,37 @@ content:
           - name: floorPlanNote
             label: Keterangan Denah / Alur Sirkulasi (Opsional)
             type: text
+          - name: drawingsImages
+            label: "Gambar Teknis & Denah Tambahan (Bisa Upload Banyak Sekaligus: Denah, Potongan, Detail)"
+            type: image
+            options:
+              multiple: true
+          - name: drawings
+            label: "Lembar Gambar Teknis Berjudul (Opsional — untuk denah/potongan dengan keterangan)"
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: Gambar Teknis / Denah
+                type: image
+                required: true
+              - name: title
+                label: Judul Lembar (mis. Denah Lantai 1, Potongan A-A, Detail Joinery)
+                type: string
+              - name: note
+                label: Keterangan Teknis
+                type: text
+          - name: facts
+            label: "Facts & Figures — Data Teknis & Performa (Opsional)"
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Parameter (mis. Orientasi Termal, Struktur, Sistem MEP, Kontrol RAB)
+                type: string
+              - name: value
+                label: Nilai / Ringkasan Teknis
+                type: string
 
   - name: ai_dossier
     label: Kajian Melampaui AI
