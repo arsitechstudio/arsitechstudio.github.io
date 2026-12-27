@@ -504,9 +504,27 @@
         alt="Ruang tamu arsitektur modern tropis dengan plafon kayu jati dan dinding batu travertine"
         fetchpriority="high"
         decoding="async"
-        class="absolute inset-0 w-full h-full object-cover object-center opacity-80"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-80 transition-opacity duration-1000 ease-out"
+      />
+      <img
+        id="hero-image-next"
+        src=""
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000 ease-out pointer-events-none"
       />
       <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/45 to-obsidian/30"></div>
+
+      <!-- Minimal Hero Slideshow Control (auto-shown when 2+ hero slides exist) -->
+      <div id="hero-slide-controls" class="hidden absolute top-24 sm:top-28 right-5 sm:right-8 lg:right-12 z-20 flex items-center gap-2.5 px-3 py-1.5 bg-obsidian/55 backdrop-blur-md border border-alabaster/15 text-alabaster/85">
+        <span id="hero-slide-counter" class="font-mono text-[10px] tracking-[0.18em]">01 / 01</span>
+        <span class="w-px h-3 bg-alabaster/20" aria-hidden="true"></span>
+        <button id="hero-play-toggle" type="button" aria-label="Jeda atau lanjutkan slideshow hero" class="inline-flex items-center gap-1.5 text-[10px] font-medium tracking-[0.16em] uppercase hover:text-bronzeLight transition-colors">
+          <i id="hero-play-icon" data-lucide="pause" class="w-3 h-3"></i>
+          <span id="hero-play-label">Jeda</span>
+        </button>
+      </div>
 
       <div id="hero-content" class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full will-change-transform">
         <div class="grid lg:grid-cols-12 gap-7 lg:gap-10 items-end">
@@ -606,13 +624,30 @@
             </h2>
           </div>
 
-          <!-- Swipeable Single-Row Filter Bar on Mobile -->
-          <div role="tablist" aria-label="Filter kategori portofolio" class="flex items-center gap-6 overflow-x-auto no-scrollbar pb-1 -mx-5 px-5 sm:mx-0 sm:px-0 text-[11px] font-medium tracking-[0.18em] uppercase">
-            <button type="button" data-filter="all" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-obsidian border-b border-obsidian pb-1.5 transition-colors">Semua</button>
-            <button type="button" data-filter="residensial" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-muted hover:text-obsidian pb-1.5 transition-colors">Residensial</button>
-            <button type="button" data-filter="dapur" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-muted hover:text-obsidian pb-1.5 transition-colors">Dapur &amp; Dining</button>
-            <button type="button" data-filter="komersial" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-muted hover:text-obsidian pb-1.5 transition-colors">Komersial</button>
-            <button type="button" data-filter="suite" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-muted hover:text-obsidian pb-1.5 transition-colors">Master Suite</button>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+            <!-- Swipeable Single-Row Filter Bar on Mobile -->
+            <div role="tablist" aria-label="Filter kategori portofolio" class="flex items-center gap-6 overflow-x-auto no-scrollbar pb-1 -mx-5 px-5 sm:mx-0 sm:px-0 text-[11px] font-medium tracking-[0.18em] uppercase">
+              <button type="button" data-filter="all" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-obsidian border-b border-obsidian pb-1.5 transition-colors">Semua</button>
+              <button type="button" data-filter="residensial" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-muted hover:text-obsidian pb-1.5 transition-colors">Residensial</button>
+              <button type="button" data-filter="dapur" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-muted hover:text-obsidian pb-1.5 transition-colors">Dapur &amp; Dining</button>
+              <button type="button" data-filter="komersial" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-muted hover:text-obsidian pb-1.5 transition-colors">Komersial</button>
+              <button type="button" data-filter="suite" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-muted hover:text-obsidian pb-1.5 transition-colors">Master Suite</button>
+            </div>
+
+            <!-- Counter + Grid / Index Switcher (MVRDV-inspired) -->
+            <div class="flex items-center justify-between sm:justify-end gap-3 sm:pl-5 sm:border-l sm:border-hairline shrink-0">
+              <span id="portfolio-count" class="font-mono text-[10px] tracking-[0.18em] uppercase text-muted">04 Karya</span>
+              <div class="inline-flex items-center border border-hairline bg-limestone/40 p-0.5" role="group" aria-label="Mode tampilan portofolio">
+                <button type="button" data-view="grid" aria-pressed="true" class="portfolio-view-btn inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-medium tracking-[0.16em] uppercase bg-obsidian text-alabaster transition-colors">
+                  <i data-lucide="layout-grid" class="w-3 h-3"></i>
+                  <span>Grid</span>
+                </button>
+                <button type="button" data-view="list" aria-pressed="false" class="portfolio-view-btn inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-medium tracking-[0.16em] uppercase text-muted hover:text-obsidian transition-colors">
+                  <i data-lucide="list" class="w-3 h-3"></i>
+                  <span>Indeks</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -895,9 +930,15 @@
         </div>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] text-alabaster/45 font-light">
+      <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[11px] text-alabaster/45 font-light">
         <span id="footer-copyright">&copy; 2026 ARS-ITECH STUDIO. Architecture, Interior &amp; Intelligent Build.</span>
-        <span>Indonesia &mdash; Design &amp; Build Terintegrasi</span>
+        <div class="flex items-center justify-between sm:justify-end gap-6">
+          <span>Indonesia &mdash; Design &amp; Build Terintegrasi</span>
+          <a href="#hero" id="back-to-top-btn" class="nav-anchor inline-flex items-center gap-1.5 text-[10px] font-medium tracking-[0.2em] uppercase text-alabaster/70 hover:text-bronzeLight transition-colors">
+            <span>Ke Atas</span>
+            <i data-lucide="arrow-up" class="w-3 h-3"></i>
+          </a>
+        </div>
       </div>
     </div>
   </footer>
@@ -973,19 +1014,31 @@
           </div>
         </div>
 
-        <!-- View 3: Floor Plan / Technical Drawing -->
-        <div id="modal-view-floorplan" class="hidden bg-alabaster p-4 sm:p-7">
-          <div class="border border-hairline bg-white overflow-hidden">
+        <!-- View 3: Multi-Slide Drawings (Denah, Potongan & Detail Teknis) -->
+        <div id="modal-view-floorplan" class="hidden bg-alabaster p-4 sm:p-7 space-y-3">
+          <div class="relative border border-hairline bg-white overflow-hidden">
             <img id="modal-floorplan-img" src="" alt="Denah teknis proyek" class="w-full max-h-[460px] object-contain mx-auto" />
+            <div id="modal-drawing-badge" class="hidden absolute top-3 left-3 px-2.5 py-1 bg-obsidian/80 text-[10px] tracking-[0.18em] uppercase text-bronzeLight"></div>
+            <div id="modal-drawing-count" class="hidden absolute top-3 right-3 px-2.5 py-1 bg-obsidian/80 text-[10px] font-mono tracking-[0.16em] text-alabaster"></div>
+            <button id="modal-drawing-prev" type="button" aria-label="Gambar teknis sebelumnya" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 bg-obsidian/75 hover:bg-obsidian text-alabaster border border-alabaster/20 flex items-center justify-center transition-colors">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button id="modal-drawing-next" type="button" aria-label="Gambar teknis berikutnya" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 bg-obsidian/75 hover:bg-obsidian text-alabaster border border-alabaster/20 flex items-center justify-center transition-colors">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
           </div>
-          <p id="modal-floorplan-note" class="text-xs text-muted font-light leading-relaxed mt-3"></p>
+          <p id="modal-floorplan-note" class="text-xs text-muted font-light leading-relaxed"></p>
+          <div id="modal-drawing-thumbs" class="hidden flex items-center gap-2.5 overflow-x-auto no-scrollbar pt-1"></div>
         </div>
       </div>
 
       <!-- Dossier Content -->
       <div class="p-5 sm:p-8 lg:p-10 space-y-7">
         <div>
-          <p id="modal-category" class="text-[10px] font-medium tracking-[0.22em] uppercase text-bronze"></p>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <p id="modal-category" class="text-[10px] font-medium tracking-[0.22em] uppercase text-bronze"></p>
+            <span id="modal-status-badge" class="hidden px-2 py-0.5 text-[9.5px] font-medium tracking-[0.18em] uppercase border border-bronze/40 text-bronze bg-limestone/60"></span>
+          </div>
           <h3 id="modal-title" class="font-editorial text-3xl sm:text-4xl font-normal text-obsidian mt-1.5"></h3>
           <p id="modal-subtitle" class="text-sm text-muted font-light leading-relaxed mt-2.5"></p>
         </div>
@@ -1020,6 +1073,12 @@
             <div class="text-[10px] font-medium tracking-[0.2em] uppercase text-bronze">Resolusi Arsitektural Studio</div>
             <p id="modal-solution" class="text-sm text-obsidian font-light leading-[1.8]"></p>
           </div>
+        </div>
+
+        <!-- Facts & Figures (Foster + Partners inspired) -->
+        <div id="modal-facts-wrap" class="hidden pt-5 border-t border-hairline">
+          <div class="text-[10px] font-medium tracking-[0.22em] uppercase text-bronze mb-3.5">Facts &amp; Figures &mdash; Data Teknis</div>
+          <div id="modal-facts-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
 
         <!-- Materials -->
@@ -1193,10 +1252,10 @@
 
     const DEFAULT_PORTFOLIO = {
       projects: [
-        { id: 'villa-courtyard', featured: true, year: '2026', title: 'Villa Courtyard Tropis', category: 'residensial', categoryLabel: 'Residensial', location: 'BSD / Serpong', area: '380 m²', duration: '9 Bulan', scope: 'Architecture & Interior Build', image: 'assets/images/hero-courtyard.jpg', subtitle: 'Hunian dua lantai dengan ruang tamu double-height dan taman dalam berventilasi silang.', challenge: 'Klien membawa referensi visual bergaya kaca penuh yang berisiko memicu panas berlebih (solar heat gain) di sisi barat serta gema suara pada plafon tinggi 6,2 meter.', solution: 'Kami merancang overstek terukur, mengganti kaca biasa dengan laminated Low-E glass berbingkai baja tipis, serta mengintegrasikan plafon kisi kayu jati berpelapis peredam akustik tersembunyi.', materials: ['Batu Travertine Honed', 'Kayu Jati Kiln-Dried', 'Baja Hitam Matte', 'Kaca Low-E Laminated'] },
-        { id: 'monolith-kitchen', year: '2026', title: 'Monolith Travertine Kitchen', category: 'dapur', categoryLabel: 'Dapur & Dining', location: 'Menteng, Jakarta', area: '64 m²', duration: '10 Minggu', scope: 'Interior, MEP & Custom Joinery', image: 'assets/images/portfolio-kitchen.jpg', subtitle: 'Dapur bersih sekaligus ruang makan keluarga dengan pulau batu monolitik dan kabinet fluted oak.', challenge: 'Penempatan sink pada island tengah lantai dua membutuhkan elevasi drainase baru tanpa merusak pelat beton eksisting dan tetap menyembunyikan saluran exhaust cooker hood.', solution: 'Kami merekayasa jalur pipa bergradien presisi melalui coring terukur dengan waterproofing berlapis, sistem exhaust ducting tersembunyi di drop ceiling, serta sealer anti-noda khusus batu alam.', materials: ['Travertine Vein-Cut', 'Fluted White Oak Veneer', 'Hidden Linear LED 3000K', 'Hardware Blum Soft-Close'] },
-        { id: 'executive-atelier', year: '2026', title: 'Executive Atelier & Boardroom', category: 'komersial', categoryLabel: 'Komersial', location: 'SCBD, Jakarta', area: '210 m²', duration: '14 Minggu', scope: 'Workspace Design & Build', image: 'assets/images/portfolio-office.jpg', subtitle: 'Ruang kerja eksekutif dan ruang rapat strategis dengan privasi akustik kelas tinggi.', challenge: 'Ruang eksisting gedung bertingkat memiliki kebocoran suara antar ruangan dan keterbatasan tinggi plafon akibat jalur sprinkler serta ducting AC sentral.', solution: 'Kami menerapkan partisi kaca double-glazed akustik, dinding kisi walnut dengan insulasi rockwool, serta profil cove ceiling yang menyamarkan jalur MEP sambil menjaga kesan ruang tetap lega.', materials: ['American Walnut Veneer', 'Partisi Kaca Akustik', 'Batu Travertine Sculptural', 'Karpet Wool Tenun'] },
-        { id: 'sanctuary-suite', year: '2026', title: 'Sanctuary Master Suite', category: 'suite', categoryLabel: 'Master Suite', location: 'Kemang, Jakarta', area: '58 m²', duration: '8 Minggu', scope: 'Bespoke Interior Build', image: 'assets/images/portfolio-suite.jpg', subtitle: 'Kamar tidur utama bergaya tenang dengan pencahayaan sirkadian dan nakas batu monolitik.', challenge: 'Klien menginginkan suasana hotel butik yang tenang tanpa silau lampu saat berbaring, dengan integrasi kontrol tirai otomatis dan penyimpanan tersembunyi.', solution: 'Kami mengintegrasikan sistem pencahayaan tidak langsung (indirect cove) 2700K yang dapat diredupkan, panel headboard walnut presisi dengan sakelar hotel-grade, serta rel tirai bermotor tersembunyi di saku plafon.', materials: ['Plaster Tekstur Limewash', 'Walnut Solid & Veneer', 'Travertine Plinth', 'Linen Organik Natural'] }
+        { id: 'villa-courtyard', featured: true, year: '2026', status: 'Terbangun', facts: [{ label: 'Kinerja Termal', value: 'Kaca Low-E + overstek 1,8 m kurangi beban panas barat' }, { label: 'Akustik Ruang', value: 'Plafon kisi jati berperedam rockwool 50 mm' }, { label: 'Kontrol Mutu', value: 'Koordinasi struktur & MEP 100% sesuai DED' }], title: 'Villa Courtyard Tropis', category: 'residensial', categoryLabel: 'Residensial', location: 'BSD / Serpong', area: '380 m²', duration: '9 Bulan', scope: 'Architecture & Interior Build', image: 'assets/images/hero-courtyard.jpg', subtitle: 'Hunian dua lantai dengan ruang tamu double-height dan taman dalam berventilasi silang.', challenge: 'Klien membawa referensi visual bergaya kaca penuh yang berisiko memicu panas berlebih (solar heat gain) di sisi barat serta gema suara pada plafon tinggi 6,2 meter.', solution: 'Kami merancang overstek terukur, mengganti kaca biasa dengan laminated Low-E glass berbingkai baja tipis, serta mengintegrasikan plafon kisi kayu jati berpelapis peredam akustik tersembunyi.', materials: ['Batu Travertine Honed', 'Kayu Jati Kiln-Dried', 'Baja Hitam Matte', 'Kaca Low-E Laminated'] },
+        { id: 'monolith-kitchen', year: '2026', status: 'Terbangun', facts: [{ label: 'Rekayasa MEP', value: 'Coring terukur & waterproofing 3 lapis' }, { label: 'Presisi Joinery', value: 'Toleransi sambungan workshop ≤ 1 mm' }, { label: 'Proteksi Batu', value: 'Impregnating sealer anti-noda food-grade' }], title: 'Monolith Travertine Kitchen', category: 'dapur', categoryLabel: 'Dapur & Dining', location: 'Menteng, Jakarta', area: '64 m²', duration: '10 Minggu', scope: 'Interior, MEP & Custom Joinery', image: 'assets/images/portfolio-kitchen.jpg', subtitle: 'Dapur bersih sekaligus ruang makan keluarga dengan pulau batu monolitik dan kabinet fluted oak.', challenge: 'Penempatan sink pada island tengah lantai dua membutuhkan elevasi drainase baru tanpa merusak pelat beton eksisting dan tetap menyembunyikan saluran exhaust cooker hood.', solution: 'Kami merekayasa jalur pipa bergradien presisi melalui coring terukur dengan waterproofing berlapis, sistem exhaust ducting tersembunyi di drop ceiling, serta sealer anti-noda khusus batu alam.', materials: ['Travertine Vein-Cut', 'Fluted White Oak Veneer', 'Hidden Linear LED 3000K', 'Hardware Blum Soft-Close'] },
+        { id: 'executive-atelier', year: '2026', status: 'Terbangun', facts: [{ label: 'Privasi Akustik', value: 'Partisi kaca double-glazed + insulasi dinding' }, { label: 'Integrasi Plafon', value: 'Cove ceiling samarkan sprinkler & ducting AC' }, { label: 'Jadwal Eksekusi', value: 'Selesai tepat waktu 14 minggu kerja' }], title: 'Executive Atelier & Boardroom', category: 'komersial', categoryLabel: 'Komersial', location: 'SCBD, Jakarta', area: '210 m²', duration: '14 Minggu', scope: 'Workspace Design & Build', image: 'assets/images/portfolio-office.jpg', subtitle: 'Ruang kerja eksekutif dan ruang rapat strategis dengan privasi akustik kelas tinggi.', challenge: 'Ruang eksisting gedung bertingkat memiliki kebocoran suara antar ruangan dan keterbatasan tinggi plafon akibat jalur sprinkler serta ducting AC sentral.', solution: 'Kami menerapkan partisi kaca double-glazed akustik, dinding kisi walnut dengan insulasi rockwool, serta profil cove ceiling yang menyamarkan jalur MEP sambil menjaga kesan ruang tetap lega.', materials: ['American Walnut Veneer', 'Partisi Kaca Akustik', 'Batu Travertine Sculptural', 'Karpet Wool Tenun'] },
+        { id: 'sanctuary-suite', year: '2026', status: 'Terbangun', facts: [{ label: 'Tata Cahaya', value: 'Indirect cove 2700K dimmable tanpa silau' }, { label: 'Automasi Ruang', value: 'Rel tirai bermotor tersembunyi di saku plafon' }, { label: 'Material Alami', value: 'Limewash mineral & walnut kiln-dried' }], title: 'Sanctuary Master Suite', category: 'suite', categoryLabel: 'Master Suite', location: 'Kemang, Jakarta', area: '58 m²', duration: '8 Minggu', scope: 'Bespoke Interior Build', image: 'assets/images/portfolio-suite.jpg', subtitle: 'Kamar tidur utama bergaya tenang dengan pencahayaan sirkadian dan nakas batu monolitik.', challenge: 'Klien menginginkan suasana hotel butik yang tenang tanpa silau lampu saat berbaring, dengan integrasi kontrol tirai otomatis dan penyimpanan tersembunyi.', solution: 'Kami mengintegrasikan sistem pencahayaan tidak langsung (indirect cove) 2700K yang dapat diredupkan, panel headboard walnut presisi dengan sakelar hotel-grade, serta rel tirai bermotor tersembunyi di saku plafon.', materials: ['Plaster Tekstur Limewash', 'Walnut Solid & Veneer', 'Travertine Plinth', 'Linen Organik Natural'] }
       ]
     };
 
@@ -1246,11 +1305,18 @@
 
     let activeAiId = 'struktur';
     let activeFilter = 'all';
+    let activePortfolioView = 'grid';
     let activeProcessIdx = 0;
     let currentModalProject = null;
     let currentModalSlides = [];
     let currentSlideIdx = 0;
+    let currentModalDrawings = [];
+    let currentDrawingIdx = 0;
     let currentArticle = null;
+    let heroSlidesList = [];
+    let heroSlideIdx = 0;
+    let heroSlideTimer = null;
+    let heroSlidesPaused = false;
     let estState = { type: 'residensial', scope: 'build', area: 120, tier: 'signature' };
 
     // ==============================
@@ -1581,12 +1647,18 @@
     // ==============================
     function renderPortfolio() {
       const grid = document.getElementById('portfolio-grid');
+      const countEl = document.getElementById('portfolio-count');
       const allProjects = portfolioData.projects || [];
       const items = activeFilter === 'all'
         ? allProjects
         : allProjects.filter(p => p.category === activeFilter);
 
+      if (countEl) {
+        countEl.textContent = `${String(items.length).padStart(2, '0')} Karya`;
+      }
+
       if (!items.length) {
+        grid.className = 'grid md:grid-cols-2 gap-x-10 lg:gap-x-12 gap-y-12 sm:gap-y-16 stagger-group reveal-on-scroll is-visible';
         grid.innerHTML = `
           <div class="md:col-span-2 py-14 px-6 border border-hairline bg-limestone/40 text-center space-y-3 panel-reveal">
             <p class="font-editorial text-2xl text-obsidian">Karya kategori ini sedang dalam tahap kurasi dokumentasi.</p>
@@ -1596,6 +1668,52 @@
         return;
       }
 
+      // INDEX LIST MODE (MVRDV-inspired architectural archive index)
+      if (activePortfolioView === 'list') {
+        grid.className = 'divide-y divide-hairline border-y border-hairline panel-reveal';
+        grid.innerHTML = `
+          <div class="hidden md:grid md:grid-cols-12 gap-4 py-3 px-2 text-[10px] font-medium tracking-[0.2em] uppercase text-muted">
+            <div class="col-span-1">Tahun</div>
+            <div class="col-span-4">Proyek</div>
+            <div class="col-span-2">Kategori</div>
+            <div class="col-span-2">Lokasi</div>
+            <div class="col-span-1">Luas</div>
+            <div class="col-span-2 text-right">Status</div>
+          </div>
+          ${items.map(p => {
+            const imgSrc = normalizeAssetPath(p.image);
+            return `
+              <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn group w-full text-left py-4 sm:py-5 px-2 hover:bg-limestone/65 transition-colors grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4 items-center">
+                <div class="hidden md:block md:col-span-1 font-mono text-xs text-muted">${escapeHtml(p.year || '—')}</div>
+                <div class="md:col-span-4 flex items-center gap-3.5 min-w-0">
+                  <span class="w-14 h-10 shrink-0 overflow-hidden bg-limestone hidden sm:block">
+                    <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  </span>
+                  <div class="min-w-0">
+                    <div class="font-editorial text-xl sm:text-2xl text-obsidian group-hover:text-bronze transition-colors truncate">${escapeHtml(p.title)}</div>
+                    <div class="text-[11px] text-muted font-light truncate md:hidden mt-0.5">${escapeHtml(p.categoryLabel)} &bull; ${escapeHtml(p.location)} &bull; ${escapeHtml(p.area)}</div>
+                  </div>
+                </div>
+                <div class="hidden md:block md:col-span-2 text-xs text-muted font-light">${escapeHtml(p.categoryLabel)}</div>
+                <div class="hidden md:block md:col-span-2 text-xs text-obsidian/80 font-light">${escapeHtml(p.location)}</div>
+                <div class="hidden md:block md:col-span-1 font-mono text-xs text-muted">${escapeHtml(p.area)}</div>
+                <div class="md:col-span-2 flex items-center justify-between md:justify-end gap-3">
+                  ${p.status ? `<span class="px-2 py-0.5 text-[9.5px] font-medium tracking-[0.16em] uppercase border border-hairline text-bronze bg-alabaster">${escapeHtml(p.status)}</span>` : '<span></span>'}
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-bronze transition-colors shrink-0"></i>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        `;
+        grid.querySelectorAll('.open-project-btn').forEach(btn => {
+          btn.addEventListener('click', () => openProjectModal(btn.dataset.projectId));
+        });
+        lucide.createIcons();
+        return;
+      }
+
+      // EDITORIAL ASYMMETRIC GRID MODE
+      grid.className = 'grid md:grid-cols-2 gap-x-10 lg:gap-x-12 gap-y-12 sm:gap-y-16 stagger-group reveal-on-scroll';
       const featuredId = activeFilter === 'all' && items.length > 2
         ? ((items.find(p => p.featured) || items[0]).id)
         : (items.length === 1 ? items[0].id : null);
@@ -1607,16 +1725,18 @@
           `<span class="text-[10px] px-2 py-0.5 border border-hairline text-muted font-light">${escapeHtml(m)}</span>`
         ).join('');
         const totalPhotos = getProjectSlides(p).length;
+        const totalDrawings = getProjectDrawings(p).length;
         const extraBadges = [];
         if (totalPhotos > 1) extraBadges.push(`${totalPhotos} Foto`);
         if (p.beforeImage && p.afterImage) extraBadges.push('Before–After');
-        if (p.floorPlanImage) extraBadges.push('Denah');
+        if (totalDrawings > 0) extraBadges.push(totalDrawings > 1 ? `${totalDrawings} Denah` : 'Denah');
 
         if (isWide) {
           return `
             <article class="group md:col-span-2 grid md:grid-cols-12 gap-7 lg:gap-12 items-center pb-10 sm:pb-12 border-b border-hairline panel-reveal">
               <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn img-curtain md:col-span-7 relative block text-left overflow-hidden aspect-[4/3] sm:aspect-[16/10] bg-limestone cursor-pointer focus:outline-none">
                 <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out" />
+                ${p.status ? `<span class="absolute top-3 left-3 px-2.5 py-1 bg-obsidian/75 backdrop-blur-sm text-[9.5px] tracking-[0.16em] uppercase text-bronzeLight border border-alabaster/15">${escapeHtml(p.status)}</span>` : ''}
                 ${extraBadges.length ? `<span class="absolute bottom-3 left-3 px-2.5 py-1 bg-obsidian/75 backdrop-blur-sm text-[10px] tracking-[0.14em] uppercase text-alabaster">${escapeHtml(extraBadges.join(' • '))}</span>` : ''}
               </button>
               <div class="md:col-span-5 space-y-4">
@@ -1643,10 +1763,11 @@
           <article class="group flex flex-col panel-reveal">
             <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn img-curtain relative block text-left overflow-hidden aspect-[4/3] bg-limestone mb-5 cursor-pointer focus:outline-none">
               <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out" />
+              ${p.status ? `<span class="absolute top-3 left-3 px-2.5 py-1 bg-obsidian/75 backdrop-blur-sm text-[9.5px] tracking-[0.16em] uppercase text-bronzeLight border border-alabaster/15">${escapeHtml(p.status)}</span>` : ''}
               ${extraBadges.length ? `<span class="absolute bottom-3 left-3 px-2.5 py-1 bg-obsidian/75 backdrop-blur-sm text-[10px] tracking-[0.14em] uppercase text-alabaster">${escapeHtml(extraBadges.join(' • '))}</span>` : ''}
             </button>
             <div class="flex items-baseline justify-between gap-4 text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-muted">
-              <span>${escapeHtml(p.categoryLabel)} &bull; ${escapeHtml(p.location)}</span>
+              <span>${p.year ? `${escapeHtml(p.year)} &bull; ` : ''}${escapeHtml(p.categoryLabel)} &bull; ${escapeHtml(p.location)}</span>
               <span>${escapeHtml(p.area)}</span>
             </div>
             <h3 class="font-editorial text-2xl sm:text-3xl font-normal text-obsidian mt-2 group-hover:text-bronze transition-colors">
@@ -1711,6 +1832,70 @@
         });
       }
       return slides;
+    }
+
+    function getProjectDrawings(project) {
+      const seen = new Set();
+      const items = [];
+      const addDrawing = (img, title, note) => {
+        const norm = normalizeAssetPath(img);
+        if (!norm || seen.has(norm)) return;
+        seen.add(norm);
+        items.push({ image: norm, title: title || 'Gambar Teknis', note: note || '' });
+      };
+      if (project.floorPlanImage) {
+        addDrawing(project.floorPlanImage, 'Denah Utama', project.floorPlanNote || 'Denah skematik tata ruang dan alur sirkulasi proyek.');
+      }
+      const multi = Array.isArray(project.drawingsImages)
+        ? project.drawingsImages
+        : (typeof project.drawingsImages === 'string' && project.drawingsImages.trim() ? [project.drawingsImages] : []);
+      multi.forEach((imgPath, i) => addDrawing(imgPath, `Lembar Teknis ${i + 1}`, ''));
+      if (Array.isArray(project.drawings)) {
+        project.drawings.forEach((d, i) => {
+          if (d && d.image) addDrawing(d.image, d.title || `Gambar Teknis ${i + 1}`, d.note || '');
+        });
+      }
+      return items;
+    }
+
+    function setActiveDrawingSlide(drawings, index) {
+      if (!drawings.length) return;
+      currentDrawingIdx = (index + drawings.length) % drawings.length;
+      const item = drawings[currentDrawingIdx];
+      const imgEl = document.getElementById('modal-floorplan-img');
+      imgEl.src = item.image;
+      imgEl.alt = item.title || 'Denah teknis proyek';
+
+      const badgeEl = document.getElementById('modal-drawing-badge');
+      if (item.title) {
+        badgeEl.textContent = item.title;
+        badgeEl.classList.remove('hidden');
+      } else {
+        badgeEl.classList.add('hidden');
+      }
+
+      const countEl = document.getElementById('modal-drawing-count');
+      const prevBtn = document.getElementById('modal-drawing-prev');
+      const nextBtn = document.getElementById('modal-drawing-next');
+      if (drawings.length > 1) {
+        countEl.textContent = `${currentDrawingIdx + 1} / ${drawings.length}`;
+        countEl.classList.remove('hidden');
+        prevBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+      } else {
+        countEl.classList.add('hidden');
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+      }
+
+      const noteEl = document.getElementById('modal-floorplan-note');
+      noteEl.textContent = item.note || 'Dokumen skematik tata ruang, potongan, dan koordinasi teknis.';
+
+      document.querySelectorAll('.modal-drawing-thumb-btn').forEach((btn, idx) => {
+        btn.classList.toggle('ring-2', idx === currentDrawingIdx);
+        btn.classList.toggle('ring-bronze', idx === currentDrawingIdx);
+        btn.classList.toggle('opacity-55', idx !== currentDrawingIdx);
+      });
     }
 
     function setActiveGallerySlide(slides, index) {
@@ -1791,10 +1976,14 @@
 
       // Before / After & Floor Plan Tabs
       const hasCompare = Boolean(project.beforeImage && project.afterImage);
-      const hasFloorPlan = Boolean(project.floorPlanImage);
+      const drawings = getProjectDrawings(project);
+      currentModalDrawings = drawings;
+      const hasFloorPlan = drawings.length > 0;
       const mediaTabsBar = document.getElementById('modal-media-tabs');
       document.getElementById('modal-tab-compare').classList.toggle('hidden', !hasCompare);
-      document.getElementById('modal-tab-floorplan').classList.toggle('hidden', !hasFloorPlan);
+      const fpTabBtn = document.getElementById('modal-tab-floorplan');
+      fpTabBtn.classList.toggle('hidden', !hasFloorPlan);
+      fpTabBtn.textContent = drawings.length > 1 ? `Denah & Teknis (${drawings.length})` : 'Denah & Teknis';
       mediaTabsBar.classList.toggle('hidden', !(hasCompare || hasFloorPlan));
 
       if (hasCompare) {
@@ -1804,15 +1993,36 @@
         document.getElementById('ba-after-label').textContent = project.afterLabel || 'Hasil Terbangun';
         setBaPosition(50);
       }
+      const dThumbsEl = document.getElementById('modal-drawing-thumbs');
       if (hasFloorPlan) {
-        document.getElementById('modal-floorplan-img').src = normalizeAssetPath(project.floorPlanImage);
-        document.getElementById('modal-floorplan-note').textContent = project.floorPlanNote || 'Denah skematik tata ruang dan alur sirkulasi proyek.';
+        if (drawings.length > 1) {
+          dThumbsEl.innerHTML = drawings.map((d, i) => `
+            <button type="button" data-drawing-idx="${i}" class="modal-drawing-thumb-btn shrink-0 w-16 h-12 overflow-hidden border border-hairline bg-white transition-opacity">
+              <img src="${escapeHtml(d.image)}" alt="${escapeHtml(d.title)}" class="w-full h-full object-cover" />
+            </button>
+          `).join('');
+          dThumbsEl.classList.remove('hidden');
+          dThumbsEl.querySelectorAll('.modal-drawing-thumb-btn').forEach(btn => {
+            btn.addEventListener('click', () => setActiveDrawingSlide(drawings, Number(btn.dataset.drawingIdx)));
+          });
+        } else {
+          dThumbsEl.innerHTML = '';
+          dThumbsEl.classList.add('hidden');
+        }
+        setActiveDrawingSlide(drawings, 0);
       }
       setModalMediaTab('gallery');
 
       // Specs & Editorial Copy
       const yearStr = project.year ? `${project.year} — ` : '';
       document.getElementById('modal-category').textContent = `${yearStr}${project.categoryLabel} — ${project.location}`;
+      const statusBadge = document.getElementById('modal-status-badge');
+      if (project.status) {
+        statusBadge.textContent = project.status;
+        statusBadge.classList.remove('hidden');
+      } else {
+        statusBadge.classList.add('hidden');
+      }
       document.getElementById('modal-title').textContent = project.title;
       document.getElementById('modal-subtitle').textContent = project.subtitle || '';
       document.getElementById('modal-area').textContent = project.area || '-';
@@ -1821,6 +2031,22 @@
       document.getElementById('modal-location').textContent = project.location || '-';
       document.getElementById('modal-challenge').textContent = project.challenge || '';
       document.getElementById('modal-solution').textContent = project.solution || '';
+
+      const factsWrap = document.getElementById('modal-facts-wrap');
+      const factsGrid = document.getElementById('modal-facts-grid');
+      const facts = Array.isArray(project.facts) ? project.facts.filter(f => f && (f.label || f.value)) : [];
+      if (facts.length) {
+        factsGrid.innerHTML = facts.map(f => `
+          <div class="p-3.5 border border-hairline bg-limestone/45">
+            <div class="text-[9.5px] font-medium tracking-[0.18em] uppercase text-muted">${escapeHtml(f.label)}</div>
+            <div class="text-xs text-obsidian font-normal leading-relaxed mt-1.5">${escapeHtml(f.value)}</div>
+          </div>
+        `).join('');
+        factsWrap.classList.remove('hidden');
+      } else {
+        factsGrid.innerHTML = '';
+        factsWrap.classList.add('hidden');
+      }
 
       document.getElementById('modal-materials').innerHTML = (project.materials || []).map(m =>
         `<span class="px-3 py-1.5 text-xs font-light border border-hairline bg-white text-obsidian">${escapeHtml(m)}</span>`
@@ -2207,6 +2433,81 @@
     }
 
     // ==============================
+    // HERO SLIDESHOW WITH PAUSE / PLAY
+    // ==============================
+    function initHeroSlideshow() {
+      const seen = new Set();
+      const list = [];
+      const add = (p) => {
+        const n = normalizeAssetPath(p);
+        if (!n || seen.has(n)) return;
+        seen.add(n);
+        list.push(n);
+      };
+      add(siteData.heroImage || 'assets/images/hero-courtyard.jpg');
+      const extra = Array.isArray(siteData.heroSlides)
+        ? siteData.heroSlides
+        : (typeof siteData.heroSlides === 'string' && siteData.heroSlides.trim() ? [siteData.heroSlides] : []);
+      extra.forEach(add);
+      heroSlidesList = list;
+
+      const controls = document.getElementById('hero-slide-controls');
+      const counterEl = document.getElementById('hero-slide-counter');
+      const toggleBtn = document.getElementById('hero-play-toggle');
+      const playLabel = document.getElementById('hero-play-label');
+      const heroMain = document.getElementById('hero-image');
+      const heroNext = document.getElementById('hero-image-next');
+
+      if (!controls || list.length <= 1) {
+        if (controls) controls.classList.add('hidden');
+        return;
+      }
+
+      controls.classList.remove('hidden');
+      const updateCounter = () => {
+        counterEl.textContent = `${String(heroSlideIdx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+      };
+      updateCounter();
+
+      const advanceSlide = () => {
+        if (heroSlidesPaused || list.length <= 1) return;
+        const nextIdx = (heroSlideIdx + 1) % list.length;
+        heroNext.src = list[nextIdx];
+        heroNext.style.opacity = '0.8';
+        setTimeout(() => {
+          heroMain.src = list[nextIdx];
+          heroNext.style.opacity = '0';
+          heroSlideIdx = nextIdx;
+          updateCounter();
+        }, 950);
+      };
+
+      const startTimer = () => {
+        if (heroSlideTimer) clearInterval(heroSlideTimer);
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReduced && !heroSlidesPaused) {
+          heroSlideTimer = setInterval(advanceSlide, 7000);
+        }
+      };
+
+      toggleBtn.addEventListener('click', () => {
+        heroSlidesPaused = !heroSlidesPaused;
+        playLabel.textContent = heroSlidesPaused ? 'Putar' : 'Jeda';
+        const iconEl = document.getElementById('hero-play-icon');
+        if (iconEl) iconEl.setAttribute('data-lucide', heroSlidesPaused ? 'play' : 'pause');
+        lucide.createIcons();
+        if (heroSlidesPaused && heroSlideTimer) {
+          clearInterval(heroSlideTimer);
+          heroSlideTimer = null;
+        } else {
+          startTimer();
+        }
+      });
+
+      startTimer();
+    }
+
+    // ==============================
     // INIT
     // ==============================
     document.addEventListener('DOMContentLoaded', async () => {
@@ -2218,6 +2519,7 @@
       renderJournal();
       calculateEstimate();
       initBeforeAfterSlider();
+      initHeroSlideshow();
       lucide.createIcons();
 
       // Adaptive Header, Scroll Progress, Subtle Hero Parallax & Active Chapter Sync
@@ -2346,6 +2648,21 @@
         scrollToConsultation('ai', 'Saya memiliki referensi gambar desain AI dan ingin mengevaluasi kelayakan struktur, MEP, serta kisaran investasinya bersama arsitek.');
       });
 
+      // Portfolio View Mode Switcher (Grid / Index List)
+      document.querySelectorAll('.portfolio-view-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePortfolioView = btn.dataset.view;
+          document.querySelectorAll('.portfolio-view-btn').forEach(b => {
+            const sel = b.dataset.view === activePortfolioView;
+            b.setAttribute('aria-pressed', String(sel));
+            b.className = sel
+              ? 'portfolio-view-btn inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-medium tracking-[0.16em] uppercase bg-obsidian text-alabaster transition-colors'
+              : 'portfolio-view-btn inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-medium tracking-[0.16em] uppercase text-muted hover:text-obsidian transition-colors';
+          });
+          renderPortfolio();
+        });
+      });
+
       // Portfolio Filter
       document.querySelectorAll('.portfolio-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2369,6 +2686,8 @@
       document.getElementById('modal-prev-btn').addEventListener('click', () => stepProjectModal(-1));
       document.getElementById('modal-slide-prev').addEventListener('click', () => setActiveGallerySlide(currentModalSlides, currentSlideIdx - 1));
       document.getElementById('modal-slide-next').addEventListener('click', () => setActiveGallerySlide(currentModalSlides, currentSlideIdx + 1));
+      document.getElementById('modal-drawing-prev').addEventListener('click', () => setActiveDrawingSlide(currentModalDrawings, currentDrawingIdx - 1));
+      document.getElementById('modal-drawing-next').addEventListener('click', () => setActiveDrawingSlide(currentModalDrawings, currentDrawingIdx + 1));
       document.getElementById('modal-next-btn').addEventListener('click', () => stepProjectModal(1));
       document.getElementById('project-modal').addEventListener('click', (e) => {
         if (e.target.id === 'project-modal') closeProjectModal();
