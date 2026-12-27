@@ -1,4 +1,4 @@
-# Konfigurasi Pages CMS untuk Web Profile Arsitektur & Interior Design-Build
+# Konfigurasi Pages CMS — ARS-ITECH STUDIO
 # Dokumentasi: https://pagescms.org/docs/configuration/
 
 media:
@@ -7,7 +7,7 @@ media:
 
 content:
   - name: site
-    label: Identitas & Beranda
+    label: Identitas, Studio & Beranda
     type: file
     path: content/site.json
     fields:
@@ -72,6 +72,33 @@ content:
           - name: description
             label: Penjelasan Singkat
             type: text
+      - name: studioNote
+        label: Pengantar Seksi Studio & Prinsipal
+        type: text
+      - name: principals
+        label: Profil Prinsipal & Tim Inti
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Nama Lengkap
+            type: string
+            required: true
+          - name: role
+            label: Peran / Jabatan (mis. Principal Architect)
+            type: string
+          - name: specialty
+            label: Fokus Keahlian (mis. Arsitektur Tropis & Struktur)
+            type: string
+          - name: credentials
+            label: Kredensial / Pengalaman (opsional, mis. IAI / 8+ Tahun)
+            type: string
+          - name: bio
+            label: Profil Singkat
+            type: text
+          - name: photo
+            label: Foto Potret Asli (opsional, kosongkan jika belum ada)
+            type: image
       - name: contact
         label: Kontak & Footer
         type: object
@@ -82,6 +109,9 @@ content:
           - name: email
             label: Email Studio
             type: string
+          - name: studioAddress
+            label: Alamat Studio / Workshop (opsional)
+            type: text
           - name: serviceArea
             label: Wilayah Layanan
             type: text
@@ -96,7 +126,7 @@ content:
             type: string
 
   - name: portfolio
-    label: Portofolio Karya
+    label: Portofolio Karya (Dossier)
     type: file
     path: content/portfolio.json
     fields:
@@ -106,13 +136,16 @@ content:
         list: true
         fields:
           - name: id
-            label: ID Unik Proyek (huruf kecil, tanpa spasi)
+            label: ID Unik Proyek (huruf kecil, tanda hubung, tanpa spasi — dipakai untuk tautan ?project=id)
             type: string
             required: true
           - name: title
             label: Nama Proyek
             type: string
             required: true
+          - name: featured
+            label: Tampilkan sebagai Karya Unggulan (Lebar Penuh Editorial)
+            type: boolean
           - name: category
             label: Kategori Filter
             type: select
@@ -124,6 +157,9 @@ content:
                 - { value: suite, label: Master Suite }
           - name: categoryLabel
             label: Label Kategori Tampilan
+            type: string
+          - name: year
+            label: Tahun Proyek (mis. 2026)
             type: string
           - name: location
             label: Lokasi Proyek
@@ -138,7 +174,7 @@ content:
             label: Lingkup Layanan
             type: string
           - name: image
-            label: Foto Proyek
+            label: Foto Utama Proyek
             type: image
             required: true
           - name: subtitle
@@ -154,6 +190,39 @@ content:
             label: Kurasi Material Terpakai
             type: string
             list: true
+          - name: gallery
+            label: Galeri Multi-Foto & Detail (Opsional — tambah 2–6 foto ruang/detail/progres)
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: Foto Galeri
+                type: image
+                required: true
+              - name: type
+                label: Jenis Foto (mis. Interior, Eksterior, Detail Material, Progres Lapangan)
+                type: string
+              - name: caption
+                label: Keterangan Foto
+                type: text
+          - name: beforeImage
+            label: Foto Before / Konsep Awal / Render AI (Opsional — aktifkan slider Before-After)
+            type: image
+          - name: beforeLabel
+            label: "Label Before (default: Konsep Awal / Eksisting)"
+            type: string
+          - name: afterImage
+            label: Foto After / Hasil Terbangun (Opsional — pasangan slider Before-After)
+            type: image
+          - name: afterLabel
+            label: "Label After (default: Hasil Terbangun)"
+            type: string
+          - name: floorPlanImage
+            label: Gambar Denah / Skematik Teknis (Opsional)
+            type: image
+          - name: floorPlanNote
+            label: Keterangan Denah / Alur Sirkulasi (Opsional)
+            type: text
 
   - name: ai_dossier
     label: Kajian Melampaui AI
@@ -235,6 +304,49 @@ content:
             type: string
           - name: description
             label: Peran & Fokus Divisi
+            type: text
+
+  - name: journal
+    label: Jurnal & Wawasan Arsitektur
+    type: file
+    path: content/journal.json
+    fields:
+      - name: sectionTitle
+        label: Judul Seksi Jurnal
+        type: string
+      - name: sectionSubtitle
+        label: Pengantar Seksi Jurnal
+        type: text
+      - name: articles
+        label: Daftar Artikel / Panduan
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID Unik Artikel (huruf kecil, tanda hubung — untuk tautan ?article=id)
+            type: string
+            required: true
+          - name: category
+            label: Kategori (mis. Panduan Klien, Iklim Tropis, Biaya & RAB)
+            type: string
+          - name: date
+            label: Tanggal Terbit (mis. Desember 2026)
+            type: string
+          - name: readTime
+            label: Estimasi Waktu Baca (mis. 4 Menit Baca)
+            type: string
+          - name: title
+            label: Judul Artikel
+            type: string
+            required: true
+          - name: excerpt
+            label: Ringkasan Singkat
+            type: text
+          - name: coverImage
+            label: Foto Sampul Artikel (opsional)
+            type: image
+          - name: body
+            label: Isi Artikel (pisahkan paragraf dengan baris kosong)
             type: text
 
   - name: estimator
