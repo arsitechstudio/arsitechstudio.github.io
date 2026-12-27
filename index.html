@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
@@ -250,6 +251,128 @@
       .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
       .panel-reveal { animation: none; }
     }
+
+    /* Architectural Scroll Progress & Active Nav */
+    #scroll-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1.5px;
+      background: linear-gradient(90deg, #967751 0%, #C9AE8B 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+      pointer-events: none;
+    }
+    .nav-anchor.is-active-nav {
+      color: #C9AE8B !important;
+      position: relative;
+    }
+    #site-header.is-scrolled .nav-anchor.is-active-nav {
+      color: #967751 !important;
+    }
+
+    /* Architectural Hairline Draw & Choreographed Stagger */
+    .hairline-draw {
+      height: 1px;
+      background: currentColor;
+      opacity: 0.22;
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .is-visible .hairline-draw,
+    .hairline-draw.is-visible {
+      transform: scaleX(1);
+    }
+
+    .stagger-group > * {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stagger-group.is-visible > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .stagger-group.is-visible > *:nth-child(1) { transition-delay: 0ms; }
+    .stagger-group.is-visible > *:nth-child(2) { transition-delay: 95ms; }
+    .stagger-group.is-visible > *:nth-child(3) { transition-delay: 190ms; }
+    .stagger-group.is-visible > *:nth-child(4) { transition-delay: 285ms; }
+    .stagger-group.is-visible > *:nth-child(5) { transition-delay: 340ms; }
+    .stagger-group.is-visible > *:nth-child(6) { transition-delay: 400ms; }
+
+    /* Editorial Image Curtain Reveal */
+    .img-curtain {
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .is-visible .img-curtain,
+    .img-curtain.is-visible {
+      clip-path: inset(0 0 0% 0);
+    }
+    .img-curtain img {
+      transform: scale(1.07);
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .is-visible .img-curtain img,
+    .img-curtain.is-visible img {
+      transform: scale(1);
+    }
+    .group:hover .img-curtain img {
+      transform: scale(1.035);
+    }
+
+    /* Section Connector Plumb Line */
+    .section-bridge {
+      position: relative;
+    }
+    .section-bridge::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(180deg, rgba(150, 119, 81, 0.55) 0%, rgba(150, 119, 81, 0) 100%);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    /* Floating Desktop Chapter Rail */
+    #chapter-rail {
+      transition: opacity 0.35s ease, color 0.35s ease;
+    }
+    #chapter-rail .rail-dot {
+      width: 10px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.35;
+      transition: width 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
+    }
+    #chapter-rail .rail-item.is-active .rail-dot {
+      width: 24px;
+      opacity: 1;
+      background: #967751;
+    }
+    #chapter-rail.is-dark .rail-item.is-active .rail-dot {
+      background: #C9AE8B;
+    }
+    #chapter-rail .rail-item.is-active .rail-num {
+      opacity: 1;
+      color: #967751;
+    }
+    #chapter-rail.is-dark .rail-item.is-active .rail-num {
+      color: #C9AE8B;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hairline-draw { transform: scaleX(1); transition: none; }
+      .stagger-group > * { opacity: 1; transform: none; transition: none; }
+      .img-curtain { clip-path: none; transition: none; }
+      .img-curtain img { transform: none; transition: none; }
+    }
   </style>
 </head>
 <body class="selection:bg-bronze/20 selection:text-obsidian">
@@ -291,7 +414,39 @@
         </div>
       </div>
     </div>
+    <div id="scroll-progress" aria-hidden="true"></div>
   </header>
+  <!-- ARCHITECTURAL CHAPTER RAIL (DESKTOP 2XL+) -->
+  <aside id="chapter-rail" aria-label="Indikator bab halaman" class="hidden 2xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-3 text-obsidian opacity-0 pointer-events-none">
+    <a href="#filosofi" data-rail="filosofi" class="rail-item nav-anchor flex items-center gap-2.5 group">
+      <span class="rail-num font-mono text-[9px] tracking-[0.18em] opacity-40 group-hover:opacity-100 transition-opacity">01</span>
+      <span class="rail-dot"></span>
+    </a>
+    <a href="#ai-reality" data-rail="ai-reality" class="rail-item nav-anchor flex items-center gap-2.5 group">
+      <span class="rail-num font-mono text-[9px] tracking-[0.18em] opacity-40 group-hover:opacity-100 transition-opacity">02</span>
+      <span class="rail-dot"></span>
+    </a>
+    <a href="#portofolio" data-rail="portofolio" class="rail-item nav-anchor flex items-center gap-2.5 group">
+      <span class="rail-num font-mono text-[9px] tracking-[0.18em] opacity-40 group-hover:opacity-100 transition-opacity">03</span>
+      <span class="rail-dot"></span>
+    </a>
+    <a href="#proses" data-rail="proses" class="rail-item nav-anchor flex items-center gap-2.5 group">
+      <span class="rail-num font-mono text-[9px] tracking-[0.18em] opacity-40 group-hover:opacity-100 transition-opacity">04</span>
+      <span class="rail-dot"></span>
+    </a>
+    <a href="#estimator" data-rail="estimator" class="rail-item nav-anchor flex items-center gap-2.5 group">
+      <span class="rail-num font-mono text-[9px] tracking-[0.18em] opacity-40 group-hover:opacity-100 transition-opacity">05</span>
+      <span class="rail-dot"></span>
+    </a>
+    <a href="#jurnal" data-rail="jurnal" class="rail-item nav-anchor flex items-center gap-2.5 group">
+      <span class="rail-num font-mono text-[9px] tracking-[0.18em] opacity-40 group-hover:opacity-100 transition-opacity">06</span>
+      <span class="rail-dot"></span>
+    </a>
+    <a href="#konsultasi" data-rail="konsultasi" class="rail-item nav-anchor flex items-center gap-2.5 group">
+      <span class="rail-num font-mono text-[9px] tracking-[0.18em] opacity-40 group-hover:opacity-100 transition-opacity">07</span>
+      <span class="rail-dot"></span>
+    </a>
+  </aside>
 
   <!-- FULL-SCREEN OBSIDIAN MOBILE DRAWER -->
   <div id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu navigasi mobile" class="fixed inset-0 z-50 hidden bg-obsidian text-alabaster flex flex-col justify-between px-6 pt-5 pb-8 overflow-y-auto">
@@ -354,7 +509,7 @@
       />
       <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/45 to-obsidian/30"></div>
 
-      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full">
+      <div id="hero-content" class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full will-change-transform">
         <div class="grid lg:grid-cols-12 gap-7 lg:gap-10 items-end">
           <div class="lg:col-span-8">
             <p id="hero-eyebrow" class="text-[10px] sm:text-[11px] font-medium tracking-[0.24em] sm:tracking-[0.28em] uppercase text-bronzeLight mb-4 sm:mb-5">
@@ -385,11 +540,11 @@
     </section>
 
     <!-- 01 — FILOSOFI & MANIFESTO -->
-    <section id="filosofi" class="py-16 sm:py-24 lg:py-32 bg-alabaster border-b border-hairline">
+    <section id="filosofi" class="relative z-10 shadow-[0_-24px_60px_rgba(18,18,16,0.28)] py-16 sm:py-24 lg:py-32 bg-alabaster border-b border-hairline">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start reveal-on-scroll">
           <div class="lg:col-span-5">
-            <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">01 &mdash; Manifesto</span>
+            <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">01 &mdash; Manifesto</span><div class="hairline-draw mt-3 w-20 text-bronze"></div>
             <h2 id="manifesto-title" class="font-editorial text-3xl sm:text-5xl font-normal text-obsidian leading-[1.12] mt-4">
               Keindahan Tanpa Rekayasa Hanyalah Ilusi Piksel.
             </h2>
@@ -401,15 +556,15 @@
           </div>
         </div>
 
-        <div id="pillars-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mt-14 sm:mt-20 pt-10 sm:pt-12 border-t border-hairline reveal-on-scroll"></div>
+        <div id="pillars-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mt-14 sm:mt-20 pt-10 sm:pt-12 border-t border-hairline stagger-group reveal-on-scroll"></div>
       </div>
     </section>
 
     <!-- 02 — MELAMPAUI AI -->
-    <section id="ai-reality" class="py-16 sm:py-24 lg:py-32 bg-obsidian text-alabaster">
+    <section id="ai-reality" class="section-bridge relative z-10 py-16 sm:py-24 lg:py-32 bg-obsidian text-alabaster">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div class="max-w-3xl mb-12 sm:mb-16 reveal-on-scroll">
-          <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronzeLight">02 &mdash; Kajian Teknis</span>
+          <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronzeLight">02 &mdash; Kajian Teknis</span><div class="hairline-draw mt-3 w-20 text-bronze"></div>
           <h2 id="ai-section-title" class="font-editorial text-3xl sm:text-5xl font-normal text-alabaster leading-[1.12] mt-4">
             Mengapa Referensi AI Tetap Membutuhkan Arsitek &amp; Tim Build?
           </h2>
@@ -442,11 +597,11 @@
     </section>
 
     <!-- 03 — PORTOFOLIO KARYA (EDITORIAL ASYMMETRIC GRID) -->
-    <section id="portofolio" class="py-16 sm:py-24 lg:py-32 bg-alabaster border-b border-hairline">
+    <section id="portofolio" class="section-bridge relative z-10 py-16 sm:py-24 lg:py-32 bg-alabaster border-b border-hairline">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14 reveal-on-scroll">
           <div>
-            <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">03 &mdash; Karya Terkurasi</span>
+            <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">03 &mdash; Karya Terkurasi</span><div class="hairline-draw mt-3 w-20 text-bronze"></div>
             <h2 class="font-editorial text-3xl sm:text-5xl font-normal text-obsidian leading-[1.12] mt-4">
               Dossier Ruang &amp; Realisasi.
             </h2>
@@ -462,15 +617,15 @@
           </div>
         </div>
 
-        <div id="portfolio-grid" class="grid md:grid-cols-2 gap-x-10 lg:gap-x-12 gap-y-12 sm:gap-y-16"></div>
+        <div id="portfolio-grid" class="grid md:grid-cols-2 gap-x-10 lg:gap-x-12 gap-y-12 sm:gap-y-16 stagger-group reveal-on-scroll"></div>
       </div>
     </section>
 
     <!-- 04 — METODOLOGI & DIVISI AHLI -->
-    <section id="proses" class="py-16 sm:py-24 lg:py-32 bg-limestone border-b border-hairline">
+    <section id="proses" class="section-bridge relative z-10 py-16 sm:py-24 lg:py-32 bg-limestone border-b border-hairline">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div class="max-w-3xl mb-12 sm:mb-16 reveal-on-scroll">
-          <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">04 &mdash; Metodologi Satu Pintu</span>
+          <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">04 &mdash; Metodologi Satu Pintu</span><div class="hairline-draw mt-3 w-20 text-bronze"></div>
           <h2 class="font-editorial text-3xl sm:text-5xl font-normal text-obsidian leading-[1.12] mt-4">
             Enam Tahap Terukur dari Sketsa hingga Serah Terima.
           </h2>
@@ -494,16 +649,16 @@
             <span class="text-[10px] font-medium tracking-[0.24em] uppercase text-bronze">Sinergi Disiplin Internal</span>
             <h3 class="font-editorial text-2xl sm:text-4xl font-normal text-obsidian mt-2">Empat Divisi dalam Satu Meja Koordinasi.</h3>
           </div>
-          <div id="divisions-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+          <div id="divisions-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 stagger-group reveal-on-scroll"></div>
         </div>
       </div>
     </section>
 
     <!-- 05 — SIMULASI INVESTASI -->
-    <section id="estimator" class="py-16 sm:py-24 lg:py-32 bg-alabaster border-b border-hairline">
+    <section id="estimator" class="section-bridge relative z-10 py-16 sm:py-24 lg:py-32 bg-alabaster border-b border-hairline">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div class="max-w-3xl mb-12 sm:mb-14 reveal-on-scroll">
-          <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">05 &mdash; Simulasi Investasi</span>
+          <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">05 &mdash; Simulasi Investasi</span><div class="hairline-draw mt-3 w-20 text-bronze"></div>
           <h2 class="font-editorial text-3xl sm:text-5xl font-normal text-obsidian leading-[1.12] mt-4">
             Transparansi Kisaran Anggaran Sebelum Memulai.
           </h2>
@@ -514,7 +669,7 @@
 
         <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <!-- Controls -->
-          <div class="lg:col-span-7 space-y-8 bg-limestone/45 border border-hairline p-5 sm:p-8 lg:p-10">
+          <div class="lg:col-span-7 space-y-8 bg-alabaster border border-hairline p-5 sm:p-8 lg:p-10">
             <!-- 1. Tipologi -->
             <div>
               <label class="block text-[10px] font-medium tracking-[0.22em] uppercase text-bronze mb-3">1. Tipologi Ruang</label>
@@ -606,28 +761,28 @@
     </section>
 
     <!-- 06 — JURNAL & WAWASAN ARSITEKTUR -->
-    <section id="jurnal" class="py-16 sm:py-24 lg:py-32 bg-stonewarm border-b border-hairline">
+    <section id="jurnal" class="section-bridge relative z-10 py-16 sm:py-24 lg:py-32 bg-stonewarm border-b border-hairline">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div class="max-w-3xl mb-12 sm:mb-14 reveal-on-scroll">
-          <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">06 &mdash; Jurnal &amp; Wawasan</span>
+          <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">06 &mdash; Jurnal &amp; Wawasan</span><div class="hairline-draw mt-3 w-20 text-bronze"></div>
           <h2 id="journal-section-title" class="font-editorial text-3xl sm:text-5xl font-normal text-obsidian leading-[1.12] mt-4">
             Catatan Teknis &amp; Panduan Klien.
           </h2>
           <p id="journal-section-subtitle" class="text-sm sm:text-[15px] text-muted font-light leading-relaxed mt-4"></p>
         </div>
 
-        <div id="journal-grid" class="grid md:grid-cols-3 gap-8 lg:gap-10 reveal-on-scroll"></div>
+        <div id="journal-grid" class="grid md:grid-cols-3 gap-8 lg:gap-10 stagger-group reveal-on-scroll"></div>
       </div>
     </section>
 
     <!-- 07 — KONSULTASI & KORESPONDENSI -->
-    <section id="konsultasi" class="py-16 sm:py-24 lg:py-32 bg-alabaster">
+    <section id="konsultasi" class="section-bridge relative z-10 py-16 sm:py-24 lg:py-32 bg-alabaster">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <!-- Contact Details -->
           <div class="lg:col-span-5 space-y-8 reveal-on-scroll">
             <div>
-              <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">07 &mdash; Korespondensi</span>
+              <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">07 &mdash; Korespondensi</span><div class="hairline-draw mt-3 w-20 text-bronze"></div>
               <h2 class="font-editorial text-3xl sm:text-5xl font-normal text-obsidian leading-[1.12] mt-4">
                 Mulai Diskusi Ruang Anda.
               </h2>
@@ -658,7 +813,7 @@
           </div>
 
           <!-- Consultation Form -->
-          <div class="lg:col-span-7 bg-limestone/45 border border-hairline p-5 sm:p-8 lg:p-10 reveal-on-scroll">
+          <div class="lg:col-span-7 bg-alabaster border border-hairline p-5 sm:p-8 lg:p-10 reveal-on-scroll">
             <div class="flex items-center gap-6 border-b border-hairline mb-7">
               <button id="tab-brief-proyek" type="button" class="pb-3 text-[11px] font-medium tracking-[0.18em] uppercase text-obsidian border-b-2 border-obsidian transition-colors">
                 Brief Proyek Baru
@@ -987,6 +1142,33 @@
         { roman: 'III.', title: 'Fabrikasi Workshop In-House', description: 'Kontrol ketelitian joinery hingga toleransi milimeter untuk furnitur built-in dan panel dinding presisi.' },
         { roman: 'IV.', title: 'Transparansi & Garansi', description: 'RAB tertulis tanpa biaya tersembunyi, pelaporan berkala, dan jaminan retensi pemeliharaan resmi.' }
       ],
+      studioNote: 'ARS-ITECH STUDIO dibangun oleh kolaborasi tiga disiplin inti—arsitektur, tata interior, dan rekayasa konstruksi—yang mengawal langsung setiap proyek dari meja konsep hingga serah terima kunci.',
+      principals: [
+        {
+          name: 'Asep',
+          role: 'Principal — Architecture & Planning',
+          specialty: 'Tata Massa Tropis, Struktur & Kelayakan Lahan',
+          credentials: 'Perencanaan Arsitektur & Koordinasi Teknis',
+          bio: 'Memimpin strategi ruang, orientasi cahaya alami, ventilasi silang, dan menerjemahkan referensi visual klien menjadi arsitektur yang berdiri kokoh.',
+          photo: ''
+        },
+        {
+          name: 'Rizky',
+          role: 'Principal — Engineering & Intelligent Build',
+          specialty: 'Konstruksi Lapangan, MEP & Kontrol RAB',
+          credentials: 'Manajemen Proyek Design-Build & QA/QC',
+          bio: 'Mengawal sinkronisasi gambar kerja (DED), rekayasa mekanikal-elektrikal, serta ketepatan jadwal dan anggaran di lapangan.',
+          photo: ''
+        },
+        {
+          name: 'Salsabila',
+          role: 'Principal — Interior & Material Curation',
+          specialty: 'Tata Ruang Dalam, Lighting & Custom Joinery',
+          credentials: 'Desain Interior & Kurasi Material Tropis',
+          bio: 'Merancang pengalaman ruang dalam, komposisi pencahayaan arsitektural, pemilihan material jujur, dan presisi fabrikasi furnitur built-in.',
+          photo: ''
+        }
+      ],
       contact: {
         whatsappNumber: '62817362020',
         email: 'studio@arsitech.id',
@@ -1158,6 +1340,7 @@
           ...DEFAULT_SITE,
           ...site,
           pillars: Array.isArray(site.pillars) && site.pillars.length ? site.pillars : DEFAULT_SITE.pillars,
+          principals: Array.isArray(site.principals) && site.principals.length ? site.principals : DEFAULT_SITE.principals,
           contact: { ...DEFAULT_SITE.contact, ...(site.contact || {}) }
         };
       }
@@ -1230,7 +1413,7 @@
     }
 
     // ==============================
-    // RENDER: SITE CHROME
+    // RENDER: SITE CHROME & STUDIO
     // ==============================
     function renderSiteChrome() {
       const brand = siteData.brandName || 'ARS-ITECH STUDIO';
@@ -1264,6 +1447,7 @@
 
       document.getElementById('ai-section-title').textContent = aiDossierData.sectionTitle || '';
       document.getElementById('ai-section-subtitle').textContent = aiDossierData.sectionSubtitle || '';
+
 
       // Contact & Footer
       const contact = siteData.contact || {};
@@ -1305,6 +1489,7 @@
       const active = chapters.find(x => x.id === activeAiId) || chapters[0];
       activeAiId = active.id;
 
+      // Desktop Tabs
       const tabsEl = document.getElementById('ai-tabs');
       tabsEl.innerHTML = chapters.map(item => {
         const isActive = item.id === activeAiId;
@@ -1346,6 +1531,7 @@
         </div>
       `;
 
+      // Mobile Inline Accordion
       const accEl = document.getElementById('ai-accordion-mobile');
       accEl.innerHTML = chapters.map(item => {
         const isOpen = item.id === activeAiId;
@@ -1430,7 +1616,7 @@
         if (isWide) {
           return `
             <article class="group md:col-span-2 grid md:grid-cols-12 gap-7 lg:gap-12 items-center pb-10 sm:pb-12 border-b border-hairline panel-reveal">
-              <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn md:col-span-7 relative block text-left overflow-hidden aspect-[4/3] sm:aspect-[16/10] bg-limestone cursor-pointer focus:outline-none">
+              <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn img-curtain md:col-span-7 relative block text-left overflow-hidden aspect-[4/3] sm:aspect-[16/10] bg-limestone cursor-pointer focus:outline-none">
                 <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out" />
                 ${extraBadges.length ? `<span class="absolute bottom-3 left-3 px-2.5 py-1 bg-obsidian/75 backdrop-blur-sm text-[10px] tracking-[0.14em] uppercase text-alabaster">${escapeHtml(extraBadges.join(' • '))}</span>` : ''}
               </button>
@@ -1456,7 +1642,7 @@
 
         return `
           <article class="group flex flex-col panel-reveal">
-            <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn relative block text-left overflow-hidden aspect-[4/3] bg-limestone mb-5 cursor-pointer focus:outline-none">
+            <button type="button" data-project-id="${escapeHtml(p.id)}" class="open-project-btn img-curtain relative block text-left overflow-hidden aspect-[4/3] bg-limestone mb-5 cursor-pointer focus:outline-none">
               <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out" />
               ${extraBadges.length ? `<span class="absolute bottom-3 left-3 px-2.5 py-1 bg-obsidian/75 backdrop-blur-sm text-[10px] tracking-[0.14em] uppercase text-alabaster">${escapeHtml(extraBadges.join(' • '))}</span>` : ''}
             </button>
@@ -1483,10 +1669,14 @@
         btn.addEventListener('click', () => openProjectModal(btn.dataset.projectId));
       });
       lucide.createIcons();
+      requestAnimationFrame(() => {
+        grid.classList.add('is-visible');
+        grid.querySelectorAll('.img-curtain').forEach(el => el.classList.add('is-visible'));
+      });
     }
 
     // ==============================
-    // PROJECT DOSSIER MODAL (MULTI-PHOTO + BEFORE/AFTER + FLOOR PLAN + DEEP LINK)
+    // PROJECT DOSSIER MODAL (GALLERY + BEFORE/AFTER + FLOOR PLAN + DEEP LINK)
     // ==============================
     function setModalMediaTab(tabName) {
       document.getElementById('modal-view-gallery').classList.toggle('hidden', tabName !== 'gallery');
@@ -1576,8 +1766,10 @@
       const project = projects[idx];
       currentModalProject = project;
 
+      // Counter
       document.getElementById('modal-counter').textContent = `${String(idx + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}`;
 
+      // Build Gallery Slides (supports image + galleryImages multi-upload + gallery with captions)
       const slides = getProjectSlides(project);
       currentModalSlides = slides;
 
@@ -1598,6 +1790,7 @@
       }
       setActiveGallerySlide(slides, 0);
 
+      // Before / After & Floor Plan Tabs
       const hasCompare = Boolean(project.beforeImage && project.afterImage);
       const hasFloorPlan = Boolean(project.floorPlanImage);
       const mediaTabsBar = document.getElementById('modal-media-tabs');
@@ -1618,6 +1811,7 @@
       }
       setModalMediaTab('gallery');
 
+      // Specs & Editorial Copy
       const yearStr = project.year ? `${project.year} — ` : '';
       document.getElementById('modal-category').textContent = `${yearStr}${project.categoryLabel} — ${project.location}`;
       document.getElementById('modal-title').textContent = project.title;
@@ -1666,6 +1860,7 @@
       openProjectModal(projects[nextIdx].id);
     }
 
+    // Before-After Slider Drag Handler
     function setBaPosition(pct) {
       const clamped = Math.max(4, Math.min(96, pct));
       document.getElementById('ba-after-wrap').style.clipPath = `inset(0 0 0 ${clamped}%)`;
@@ -1706,6 +1901,7 @@
       if (!phases.length) return;
       if (activeProcessIdx >= phases.length) activeProcessIdx = 0;
 
+      // Desktop Steps
       const stepsEl = document.getElementById('process-steps');
       stepsEl.innerHTML = phases.map((phase, idx) => {
         const isActive = idx === activeProcessIdx;
@@ -1752,6 +1948,7 @@
         </div>
       `;
 
+      // Mobile Inline Accordion
       const accEl = document.getElementById('process-accordion-mobile');
       accEl.innerHTML = phases.map((phase, idx) => {
         const isOpen = idx === activeProcessIdx;
@@ -2024,12 +2221,72 @@
       initBeforeAfterSlider();
       lucide.createIcons();
 
-      // Adaptive Header on Scroll
+      // Adaptive Header, Scroll Progress, Subtle Hero Parallax & Active Chapter Sync
       const header = document.getElementById('site-header');
-      const syncHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
-      syncHeader();
-      window.addEventListener('scroll', syncHeader, { passive: true });
-      window.addEventListener('resize', alignBrandLockup);
+      const progressBar = document.getElementById('scroll-progress');
+      const heroImg = document.getElementById('hero-image');
+      const heroContent = document.getElementById('hero-content');
+      const chapterRail = document.getElementById('chapter-rail');
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const chapterSections = ['filosofi', 'ai-reality', 'portofolio', 'proses', 'estimator', 'jurnal', 'konsultasi']
+        .map(id => document.getElementById(id)).filter(Boolean);
+
+      let scrollTicking = false;
+      const syncScrollChoreography = () => {
+        scrollTicking = false;
+        const y = window.scrollY || 0;
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docH > 0 ? Math.min(1, Math.max(0, y / docH)) : 0;
+
+        header.classList.toggle('is-scrolled', y > 40);
+        if (progressBar) progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+
+        // Subtle Hero Parallax & Curtain Drift
+        if (!prefersReduced && heroImg && heroContent) {
+          const heroH = window.innerHeight || 800;
+          if (y < heroH * 1.15) {
+            const pShift = Math.min(140, y * 0.16);
+            heroImg.style.transform = `translate3d(0, ${pShift.toFixed(1)}px, 0) scale(1.05)`;
+            const fadeRatio = Math.max(0, 1 - y / (heroH * 0.78));
+            heroContent.style.transform = `translate3d(0, ${(-y * 0.08).toFixed(1)}px, 0)`;
+            heroContent.style.opacity = fadeRatio.toFixed(3);
+          }
+        }
+
+        // Active Chapter Detection (Header Nav + Floating Rail)
+        const probeY = y + window.innerHeight * 0.36;
+        let currentId = '';
+        for (const sec of chapterSections) {
+          if (probeY >= sec.offsetTop) currentId = sec.id;
+        }
+
+        if (chapterRail) {
+          const showRail = y > window.innerHeight * 0.45;
+          chapterRail.classList.toggle('opacity-0', !showRail);
+          chapterRail.classList.toggle('pointer-events-none', !showRail);
+          chapterRail.classList.toggle('is-dark', currentId === 'ai-reality');
+          chapterRail.classList.toggle('text-alabaster', currentId === 'ai-reality');
+          chapterRail.classList.toggle('text-obsidian', currentId !== 'ai-reality');
+          chapterRail.querySelectorAll('.rail-item').forEach(item => {
+            item.classList.toggle('is-active', item.dataset.rail === currentId);
+          });
+        }
+
+        document.querySelectorAll('#site-header nav a.nav-anchor').forEach(a => {
+          const targetId = (a.getAttribute('href') || '').replace('#', '');
+          a.classList.toggle('is-active-nav', Boolean(currentId) && targetId === currentId);
+        });
+      };
+
+      const onScrollFrame = () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          window.requestAnimationFrame(syncScrollChoreography);
+        }
+      };
+      syncScrollChoreography();
+      window.addEventListener('scroll', onScrollFrame, { passive: true });
+      window.addEventListener('resize', () => { alignBrandLockup(); onScrollFrame(); });
 
       // Clean Hash-Free Smooth Anchor Navigation
       document.querySelectorAll('.nav-anchor').forEach(link => {
@@ -2111,9 +2368,9 @@
       document.getElementById('close-modal-btn').addEventListener('click', closeProjectModal);
       document.getElementById('modal-close-secondary').addEventListener('click', closeProjectModal);
       document.getElementById('modal-prev-btn').addEventListener('click', () => stepProjectModal(-1));
-      document.getElementById('modal-next-btn').addEventListener('click', () => stepProjectModal(1));
       document.getElementById('modal-slide-prev').addEventListener('click', () => setActiveGallerySlide(currentModalSlides, currentSlideIdx - 1));
       document.getElementById('modal-slide-next').addEventListener('click', () => setActiveGallerySlide(currentModalSlides, currentSlideIdx + 1));
+      document.getElementById('modal-next-btn').addEventListener('click', () => stepProjectModal(1));
       document.getElementById('project-modal').addEventListener('click', (e) => {
         if (e.target.id === 'project-modal') closeProjectModal();
       });
@@ -2312,3 +2569,4 @@
   </script>
 </body>
 </html>
+```
