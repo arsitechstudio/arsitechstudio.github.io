@@ -72,33 +72,6 @@ content:
           - name: description
             label: Penjelasan Singkat
             type: text
-      - name: studioNote
-        label: Pengantar Seksi Studio & Prinsipal
-        type: text
-      - name: principals
-        label: Profil Prinsipal & Tim Inti
-        type: object
-        list: true
-        fields:
-          - name: name
-            label: Nama Lengkap
-            type: string
-            required: true
-          - name: role
-            label: Peran / Jabatan (mis. Principal Architect)
-            type: string
-          - name: specialty
-            label: Fokus Keahlian (mis. Arsitektur Tropis & Struktur)
-            type: string
-          - name: credentials
-            label: Kredensial / Pengalaman (opsional, mis. IAI / 8+ Tahun)
-            type: string
-          - name: bio
-            label: Profil Singkat
-            type: text
-          - name: photo
-            label: Foto Potret Asli (opsional, kosongkan jika belum ada)
-            type: image
       - name: contact
         label: Kontak & Footer
         type: object
@@ -174,9 +147,14 @@ content:
             label: Lingkup Layanan
             type: string
           - name: image
-            label: Foto Utama Proyek
+            label: Foto Utama Proyek (Sampul)
             type: image
             required: true
+          - name: galleryImages
+            label: Galeri Multi-Foto Proyek (Bisa Upload Banyak Foto Sekaligus)
+            type: image
+            options:
+              multiple: true
           - name: subtitle
             label: Ringkasan Proyek
             type: text
