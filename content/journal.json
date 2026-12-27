@@ -1,0 +1,36 @@
+{
+  "sectionTitle": "Catatan Teknis & Panduan Klien.",
+  "sectionSubtitle": "Ringkasan praktis dari meja arsitek dan lapangan—membantu Anda mengambil keputusan ruang, material, dan anggaran secara jernih sebelum konstruksi dimulai.",
+  "articles": [
+    {
+      "id": "membawa-referensi-ai-ke-meja-arsitek",
+      "category": "AI & Perencanaan",
+      "date": "Desember 2026",
+      "readTime": "4 Menit Baca",
+      "title": "Cara Tepat Membawa Referensi Gambar AI ke Meja Arsitek",
+      "excerpt": "Gambar dari AI adalah titik awal diskusi rasa yang sangat baik—selama kita tahu bagian mana yang bisa dipertahankan dan mana yang wajib direkayasa ulang.",
+      "coverImage": "",
+      "body": "Banyak calon klien kini datang ke sesi konsultasi pertama dengan folder berisi puluhan gambar hasil AI. Di ARS-ITECH STUDIO, kami justru menyambut baik kebiasaan ini: referensi visual mempercepat kami memahami palet warna, suasana cahaya, dan proporsi ruang yang Anda impikan.\n\nNamun ada tiga hal yang selalu kami bedah ulang sebelum sebuah gambar AI bisa masuk tahap gambar kerja (DED). Pertama, proporsi ruang dan struktur aktual: AI sering menggambar bukaan kaca 6 meter tanpa kolom atau balok induk yang nyata. Di lapangan, bentang tersebut harus dihitung terhadap beban pelat, angin, dan gempa.\n\nKedua, perilaku iklim tropis Indonesia. Fasad kaca penuh yang menghadap barat memang dramatis di layar, tetapi akan menjadi oven alami pukul 14.00–17.00 jika tidak dikompensasi dengan overstek terukur, kisi-kisi pelindung panas, atau spesifikasi kaca Low-E.\n\nKetiga, ketersediaan material dan logika anggaran. Tekstur batu atau kayu monolitik tanpa sambungan di gambar AI sering kali tidak realistis secara ukuran slab di pasar lokal. Peran kami adalah menerjemahkan esensi visualnya ke dalam material jujur yang tersedia, mudah dirawat, dan masuk dalam batas anggaran yang Anda tetapkan sejak awal."
+    },
+    {
+      "id": "mengapa-design-build-satu-pintu-mencegah-pembengkakan",
+      "category": "Biaya & Konstruksi",
+      "date": "Desember 2026",
+      "readTime": "5 Menit Baca",
+      "title": "Mengapa Skema Design & Build Satu Pintu Mencegah Pembengkakan Biaya",
+      "excerpt": "Pemisahan antara desainer dan pelaksana lapangan sering memicu gambar tidak sinkron, revisi mendadak, dan biaya tambah-kurang di tengah proyek.",
+      "coverImage": "",
+      "body": "Penyebab paling umum dari pembengkakan biaya renovasi atau bangun rumah bukanlah kenaikan harga material semata, melainkan jeda komunikasi antara pihak yang menggambar dan pihak yang membangun.\n\nKetika desain dikerjakan tanpa mempertimbangkan ketersediaan material, urutan kerja MEP (mekanikal, elektrikal, perpipaan), serta harga pasar aktual, kontraktor terpaksa melakukan penyesuaian sepihak di lapangan. Akibatnya, hasil akhir melenceng dari gambar, atau muncul daftar pekerjaan tambah-kurang yang menguras anggaran.\n\nDalam sistem Design & Build terintegrasi, arsitek, desainer interior, insinyur MEP, dan tim workshop joinery duduk di meja yang sama sejak tahap konsep. Setiap garis yang digambar sudah diuji kelayakan teknis dan estimasi biayanya sebelum Anda menyetujui RAB final—sehingga jadwal, mutu sambungan, dan akuntabilitas garansi berada di satu pintu yang jelas."
+    },
+    {
+      "id": "memilih-material-tahan-lembap-iklim-tropis",
+      "category": "Iklim Tropis",
+      "date": "Desember 2026",
+      "readTime": "4 Menit Baca",
+      "title": "Panduan Memilih Kayu, Batu Alam, dan Finishing untuk Iklim Tropis Lembap",
+      "excerpt": "Material mewah akan cepat kusam atau melengkung bila salah penempatan. Berikut prinsip kurasi material yang awet menghadapi panas dan hujan Indonesia.",
+      "coverImage": "",
+      "body": "Kelembapan udara di Indonesia sering melampaui 75% sepanjang tahun. Kondisi ini membuat pemilihan material interior dan eksterior tidak bisa hanya mengandalkan referensi rumah-rumah di Eropa atau Jepang yang beriklim empat musim.\n\nUntuk elemen kayu, pastikan kadar air kayu sudah melalui proses pengeringan oven (kiln-dried) dengan toleransi muai-susut yang diperhitungkan pada detail sambungan. Untuk area dapur bersih atau kamar mandi, hindari MDF standar dan beralih ke plywood berinti padat dengan lapisan tahan lembap serta pelapis tepi (edging) yang rapat.\n\nUntuk batu alam seperti travertine atau marmer berpori, gunakan finishing honed yang tidak licin serta aplikasikan impregnating sealer khusus anti-noda secara berkala. Kombinasi material yang jujur dan detail pemasangan yang tepat memastikan ruang tetap menua dengan anggun selama bertahun-tahun."
+    }
+  ]
+}
