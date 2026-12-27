@@ -616,26 +616,18 @@
     <!-- 03 — PORTOFOLIO KARYA (EDITORIAL ASYMMETRIC GRID) -->
     <section id="portofolio" class="section-bridge relative z-10 py-16 sm:py-24 lg:py-32 bg-alabaster border-b border-hairline">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14 reveal-on-scroll">
-          <div>
-            <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">03 &mdash; Karya Terkurasi</span><div class="hairline-draw mt-3 w-20 text-bronze"></div>
-            <h2 class="font-editorial text-3xl sm:text-5xl font-normal text-obsidian leading-[1.12] mt-4">
-              Dossier Ruang &amp; Realisasi.
-            </h2>
-          </div>
-
-          <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-            <!-- Swipeable Single-Row Filter Bar on Mobile -->
-            <div role="tablist" aria-label="Filter kategori portofolio" class="flex items-center gap-6 overflow-x-auto no-scrollbar pb-1 -mx-5 px-5 sm:mx-0 sm:px-0 text-[11px] font-medium tracking-[0.18em] uppercase">
-              <button type="button" data-filter="all" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-obsidian border-b border-obsidian pb-1.5 transition-colors">Semua</button>
-              <button type="button" data-filter="residensial" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-muted hover:text-obsidian pb-1.5 transition-colors">Residensial</button>
-              <button type="button" data-filter="dapur" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-muted hover:text-obsidian pb-1.5 transition-colors">Dapur &amp; Dining</button>
-              <button type="button" data-filter="komersial" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-muted hover:text-obsidian pb-1.5 transition-colors">Komersial</button>
-              <button type="button" data-filter="suite" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-muted hover:text-obsidian pb-1.5 transition-colors">Master Suite</button>
+        <div class="space-y-6 sm:space-y-8 mb-10 sm:mb-14 reveal-on-scroll">
+          <!-- Row 1: Section Title + Counter & Grid/Index Switcher -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+            <div>
+              <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-bronze">03 &mdash; Karya Terkurasi</span><div class="hairline-draw mt-3 w-20 text-bronze"></div>
+              <h2 class="font-editorial text-3xl sm:text-5xl font-normal text-obsidian leading-[1.12] mt-4">
+                Dossier Ruang &amp; Realisasi.
+              </h2>
             </div>
 
             <!-- Counter + Grid / Index Switcher (MVRDV-inspired) -->
-            <div class="flex items-center justify-between sm:justify-end gap-3 sm:pl-5 sm:border-l sm:border-hairline shrink-0">
+            <div class="flex items-center justify-between sm:justify-end gap-3.5 shrink-0 sm:pb-1">
               <span id="portfolio-count" class="font-mono text-[10px] tracking-[0.18em] uppercase text-muted">04 Karya</span>
               <div class="inline-flex items-center border border-hairline bg-limestone/40 p-0.5" role="group" aria-label="Mode tampilan portofolio">
                 <button type="button" data-view="grid" aria-pressed="true" class="portfolio-view-btn inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-medium tracking-[0.16em] uppercase bg-obsidian text-alabaster transition-colors">
@@ -648,6 +640,15 @@
                 </button>
               </div>
             </div>
+          </div>
+
+          <!-- Row 2: Full-Width Architectural Category Filter Bar (Never Clipped) -->
+          <div role="tablist" aria-label="Filter kategori portofolio" class="flex items-center gap-6 sm:gap-8 overflow-x-auto sm:overflow-visible sm:flex-wrap no-scrollbar pt-4 border-t border-hairline pb-1 -mx-5 px-5 sm:mx-0 sm:px-0 text-[11px] font-medium tracking-[0.18em] uppercase">
+            <button type="button" data-filter="all" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-obsidian border-b border-obsidian pb-1.5 transition-colors">Semua</button>
+            <button type="button" data-filter="residensial" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-muted hover:text-obsidian pb-1.5 transition-colors">Residensial</button>
+            <button type="button" data-filter="dapur" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-muted hover:text-obsidian pb-1.5 transition-colors">Dapur &amp; Dining</button>
+            <button type="button" data-filter="komersial" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-muted hover:text-obsidian pb-1.5 transition-colors">Komersial</button>
+            <button type="button" data-filter="suite" class="portfolio-filter-btn whitespace-nowrap shrink-0 text-muted hover:text-obsidian pb-1.5 transition-colors">Master Suite</button>
           </div>
         </div>
 
